@@ -1542,6 +1542,8 @@ adminResetCatalogBtn?.addEventListener('click', () => {
 /* ---------- Live Order / Commission Builder ---------- */
 const clientName = document.getElementById('clientName');
 const clientEmail = document.getElementById('clientEmail');
+const clientPhone = document.getElementById('clientPhone');
+const honeypot = document.getElementById('website');
 const clientCity = document.getElementById('clientCity');
 const selectedArticlePrice = document.getElementById('selectedArticlePrice');
 const garmentType = document.getElementById('garmentType');
@@ -1569,8 +1571,9 @@ document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((btn) => {
 });
 
 function buildOrderPayload() {
-  const name = sanitizeText(clientName.value, 60) || 'Guest';
-  const email = sanitizeText(clientEmail.value, 80) || (currentSession.email || 'Not provided');
+  const name = sanitizeText(clientName.value, 60);
+  const email = sanitizeText(clientEmail.value, 120).toLowerCase();
+  const phone = sanitizeText(clientPhone?.value, 24);
   const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
   const priceText = sanitizeText(selectedArticlePrice.value, 40);
   const garment = sanitizeText(garmentType.value, 40);
@@ -1582,7 +1585,7 @@ function buildOrderPayload() {
     ? `${attachedOrderImages.length} image(s) attached (${attachedOrderImages.map((x) => x.name).join(', ')})`
     : 'None';
 
-  return { name, email, city, priceText, garment, wash, themeMain, placement, idea, refNote };
+  return { name, email, phone, city, priceText, garment, wash, themeMain, placement, idea, refNote };
 }
 
 function updateCommissionBrief() {
@@ -1591,6 +1594,7 @@ function updateCommissionBrief() {
     `Canvas & Clothes Order Brief`,
     `Name: ${p.name}`,
     `Email: ${p.email}`,
+    `WhatsApp: ${p.phone}`,
     `Location: ${p.city}`,
     `Garment: ${p.garment} (${p.wash})`,
     `Price: ${p.priceText}`,
@@ -1609,7 +1613,7 @@ function updateCommissionBrief() {
   emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
 }
 
-[clientName, clientEmail, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
+[clientName, clientEmail, clientPhone, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
   el?.addEventListener('input', updateCommissionBrief);
   el?.addEventListener('change', updateCommissionBrief);
 });
@@ -1647,12 +1651,67 @@ function shakeIfEmptyBrief() {
   }
 }
 
-submitDirectOrderBtn?.addEventListener('click', () => {
-  shakeIfEmptyBrief();
-  const ord = recordDirectOrder('Direct Order Form');
-  copyToast.textContent = `Order ${ord.id} saved for ${ord.customerName}.`;
+let inquirySubmitting = false;
+let inquiryIdempotencyKey = '';
+
+function createInquiryKey() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+  });
+}
+
+function showInquiryStatus(message, isError = false) {
+  copyToast.textContent = message;
+  copyToast.style.borderColor = isError ? '#c92a2a' : '';
+  copyToast.style.color = isError ? '#c92a2a' : '';
   copyToast.classList.add('visible');
-  setTimeout(() => copyToast.classList.remove('visible'), 4000);
+}
+
+submitDirectOrderBtn?.addEventListener('click', async () => {
+  if (inquirySubmitting) return;
+  const p = buildOrderPayload();
+  const emailValid = isValidEmail(p.email);
+  const phoneDigits = p.phone.replace(/[^0-9]/g, '');
+  if (!p.name || !emailValid || phoneDigits.length < 10 || !p.city || !p.idea ||
+      !p.garment || !p.wash || !p.themeMain || !p.placement) {
+    showInquiryStatus('Please enter your name, valid email, WhatsApp number and design details.', true);
+    ( !p.name ? clientName : !emailValid ? clientEmail : phoneDigits.length < 10 ? clientPhone : designIdea ).focus();
+    return;
+  }
+  if (honeypot?.value) return;
+  inquirySubmitting = true;
+  submitDirectOrderBtn.disabled = true;
+  submitDirectOrderBtn.textContent = 'Submitting…';
+  if (!inquiryIdempotencyKey) inquiryIdempotencyKey = createInquiryKey();
+  try {
+    const response = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: p.name, email: p.email, phone: p.phone, city: p.city,
+        garment: p.garment, wash: p.wash, theme: p.themeMain, placement: p.placement,
+        budget: p.priceText, payment: selectedPayment, designBrief: p.idea,
+        referenceImages: attachedOrderImages.map(img => ({ name: img.name })),
+        idempotencyKey: inquiryIdempotencyKey,
+        website: honeypot?.value || ''
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || 'Submission failed.');
+    const ord = recordDirectOrder('Website Inquiry');
+    ord.id = result.inquiryNumber || ord.id;
+    saveStudioOrder(ord);
+    inquiryIdempotencyKey = '';
+    showInquiryStatus('Inquiry ' + (result.inquiryNumber || '') + ' saved. We will contact you after reviewing your request.');
+  } catch (error) {
+    showInquiryStatus(error.message || 'We could not submit your inquiry. Please try again.', true);
+  } finally {
+    inquirySubmitting = false;
+    submitDirectOrderBtn.disabled = false;
+    submitDirectOrderBtn.textContent = 'Save & Record Order in Studio';
+  }
 });
 
 whatsappOrderBtn?.addEventListener('click', () => {
@@ -1682,6 +1741,9 @@ copyBriefBtn?.addEventListener('click', async () => {
 resetFormBtn?.addEventListener('click', () => {
   clientName.value = '';
   clientEmail.value = currentSession.email || '';
+  if (clientPhone) clientPhone.value = '';
+  if (honeypot) honeypot.value = '';
+  inquiryIdempotencyKey = '';
   clientCity.value = 'Lahore, Pakistan';
   selectedArticlePrice.selectedIndex = 0;
   garmentType.selectedIndex = 0;
