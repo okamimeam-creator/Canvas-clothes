@@ -2827,3 +2827,30 @@ html[data-theme="dark"] #adminStudioPanel .btn-outline-dark:hover {
     background: #dceeff !important;
   }
 }
+
+
+/* FINAL DARK-MODE TEXT OVERRIDE
+   Keep every piece of website text bright and readable in both manually
+   selected Dark mode and the device-following System dark appearance. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body * {
+  color: #f4f7fc !important;
+}
+html[data-theme="dark"] body input::placeholder,
+html[data-theme="dark"] body textarea::placeholder,
+html[data-theme="dark"] body select:invalid {
+  color: #c7d4e3 !important;
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body,
+  html:not([data-theme]) body * {
+    color: #f4f7fc !important;
+  }
+  html:not([data-theme]) body input::placeholder,
+  html:not([data-theme]) body textarea::placeholder,
+  html:not([data-theme]) body select:invalid {
+    color: #c7d4e3 !important;
+    opacity: 1;
+  }
+}
