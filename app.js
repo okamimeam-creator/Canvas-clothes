@@ -1,10 +1,14 @@
 /* ==========================================================================
-   CANVAS & CLOTHES: Studio Storefront, Process Order, Auth & Admin Studio
+   CANVAS & CLOTHES: Search, Cart, Single-Style, Reference Images & Admin Analytics
    ========================================================================== */
 
-const STORAGE_CATALOG_KEY = 'cc_catalog_v2';
-const STORAGE_NOTICE_KEY = 'cc_notice_v2';
-const STORAGE_SESSION_KEY = 'cc_session_v2';
+const STORAGE_CATALOG_KEY = 'cc_catalog_v3';
+const STORAGE_NOTICE_KEY = 'cc_notice_v3';
+const STORAGE_SESSION_KEY = 'cc_session_v3';
+const STORAGE_CART_KEY = 'cc_cart_v3';
+const STORAGE_CART_STATS_KEY = 'cc_cart_stats_v3';
+const STORAGE_ORDERS_KEY = 'cc_orders_v3';
+const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
 
 const ADMIN_EMAIL = 'okamimeam@gmail.com';
 const ADMIN_PASSCODE_SHA256 = '19436af72f995980aba0b6a0b601f4142d53ef6f769f5efc8de795769b8ed884';
@@ -31,44 +35,7 @@ const DEFAULT_ARTWORKS = [
     summary: 'Classic washed-blue denim jacket featuring layered cobalt jellyfish brushwork, floating bubbles, and Japanese Kurage lettering.',
     description:
       'Hand-painted on the center back panel of a classic washed-blue denim jacket. Built over an opaque white primer base with layered periwinkle, cyan, purple, and white rim highlights alongside "JELLY FISH / クラゲ KURAGE" typography.',
-    stages: [
-      {
-        label: 'Base',
-        title: 'Opaque White Base Coat',
-        note: 'Initial white silhouette and "JELLY FISH / クラゲ KURAGE" lettering blocked cleanly to prime the blue denim weave.',
-        img: 'assets/images/jellyfish-wip-base.jpg'
-      },
-      {
-        label: 'Wash',
-        title: 'Flat Blue Wash & Studio Palette',
-        note: 'Mixing periwinkle and light-blue Sakura acrylics over the primed white silhouette with flat and liner brushes.',
-        img: 'assets/images/jellyfish-studio-tools.jpg'
-      },
-      {
-        label: 'Shading',
-        title: 'Cobalt & Cyan Gradient Shading',
-        note: 'Blending cyan, deep indigo, and violet shading into the jellyfish bell and undulating tentacles.',
-        img: 'assets/images/jellyfish-wip-shading.jpg'
-      },
-      {
-        label: 'Glow',
-        title: 'Tendril Rim Dots & Bubbles',
-        note: 'Adding the purple companion motif, crisp white stippled rim dots, and cyan bubbles.',
-        img: 'assets/images/jellyfish-wip-glow.jpg'
-      },
-      {
-        label: 'Detail',
-        title: 'Close-Up Inspection',
-        note: 'Close check of the shaded bell, fine tentacles, and lettering prior to final curing.',
-        img: 'assets/images/jellyfish-closeup.jpg'
-      },
-      {
-        label: 'Final',
-        title: 'Varnished & Heat-Set Jacket',
-        note: 'Completed denim jacket sealed with protective varnish and heat-cured for manual washing.',
-        img: 'assets/images/jellyfish-final.jpg'
-      }
-    ]
+    image: 'assets/images/jellyfish-final.jpg'
   },
   {
     id: 'celestial',
@@ -87,44 +54,7 @@ const DEFAULT_ARTWORKS = [
     summary: 'Mid-indigo seamed flare jeans detailed along the front leg seam with crisp sunbursts, ringed planets, and stars.',
     description:
       'Hand-painted along the vertical front seam of mid-indigo flare jeans. Taped cleanly along the seam and executed in crisp white fabric pigment with radiating solar rays, cratered moons, ringed Saturn geometry, and fine starlight.',
-    stages: [
-      {
-        label: 'Tape',
-        title: 'Seam Masking Tape Framing',
-        note: 'Framing a narrow vertical painting window aligned beside the front leg seam.',
-        img: 'assets/images/celestial-wip-tape.jpg'
-      },
-      {
-        label: 'Outline',
-        title: 'Planetary Sphere Outlines',
-        note: 'Spacing and painting balanced circles down the vertical axis with a fine round brush.',
-        img: 'assets/images/celestial-wip-outline.jpg'
-      },
-      {
-        label: 'Brushwork',
-        title: 'Sunburst & Ring Detailing',
-        note: 'Adding solar rays, crater shading, Saturn rings, and small orbital stars.',
-        img: 'assets/images/celestial-wip-brushes.jpg'
-      },
-      {
-        label: 'Pre-Seal',
-        title: 'Pre-Varnish Alignment Check',
-        note: 'Checking crisp white contrast inside the taped frame before removing tape and sealing.',
-        img: 'assets/images/celestial-wip-preseal.jpg'
-      },
-      {
-        label: 'Detail',
-        title: 'Cured Linework Detail',
-        note: 'Inspecting clean edges and star dots along the indigo denim weave.',
-        img: 'assets/images/celestial-closeup.jpg'
-      },
-      {
-        label: 'Final',
-        title: 'Final Sealed Indigo Flares',
-        note: 'Completed indigo flare jeans sealed and heat-set for daily wear.',
-        img: 'assets/images/celestial-final.jpg'
-      }
-    ]
+    image: 'assets/images/celestial-final.jpg'
   },
   {
     id: 'spidey',
@@ -143,44 +73,7 @@ const DEFAULT_ARTWORKS = [
     summary: 'Light-wash wide-leg grey jeans with pocket-wrap spiderwebs, crimson-edged spider shading, and bilingual lettering.',
     description:
       'Custom graphic design anchored around the front pocket and belt loops of light grey wide-leg denim, combining freehand radial web lines, a crimson-highlighted spider, and "SPIDEY / ANANSI / عنكبوت" lettering.',
-    stages: [
-      {
-        label: 'Sketch',
-        title: 'Pencil Layout on Denim',
-        note: 'Mapping the web curves across the front pocket, belt loops, and upper thigh directly on grey denim.',
-        img: 'assets/images/spidey-wip-sketch.jpg'
-      },
-      {
-        label: 'Web Ink',
-        title: 'Pocket Web Linework',
-        note: 'Inking radial web lines wrapping over the front pocket seam and down the drop thread.',
-        img: 'assets/images/spidey-wip-web.jpg'
-      },
-      {
-        label: 'Spider',
-        title: 'Spider Silhouette Fill',
-        note: 'Blocking the angular spider body and legs in matte black fabric pigment.',
-        img: 'assets/images/spidey-wip-spider.jpg'
-      },
-      {
-        label: 'Crimson',
-        title: 'Crimson Accents & Lettering',
-        note: 'Adding crimson highlights around the spider legs alongside hand-lettered "SPIDEY", "ANANSI", and "عنكبوت".',
-        img: 'assets/images/spidey-wip-crimson.jpg'
-      },
-      {
-        label: 'Detail',
-        title: 'Macro Texture Check',
-        note: 'Inspecting line sharpness and crimson shading across the twill grain before heat-setting.',
-        img: 'assets/images/spidey-closeup.jpg'
-      },
-      {
-        label: 'Final',
-        title: 'Sealed Wide-Leg Jeans',
-        note: 'Varnished and heat-cured finished garment ready to wear.',
-        img: 'assets/images/spidey-final.jpg'
-      }
-    ]
+    image: 'assets/images/spidey-final.jpg'
   },
   {
     id: 'sunflower',
@@ -191,7 +84,7 @@ const DEFAULT_ARTWORKS = [
     wash: 'Jet Black Denim',
     garment: 'Denim Jeans',
     tags: ['jeans', 'botanical'],
-    theme: 'Floral & Botanical',
+    theme: 'Floral',
     placement: 'Single Leg / Pocket Motif',
     fitDetail: 'Raw-hem flare black denim, full thigh-to-knee placement',
     medium: 'Opaque white primer, botanical acrylics, gloss varnish',
@@ -199,51 +92,25 @@ const DEFAULT_ARTWORKS = [
     summary: 'Jet-black raw-hem flare jeans primed in white and layered with warm amber sunflowers, green foliage, and gloss varnish.',
     description:
       'Hand-painted botanical composition running down the left leg of jet-black flare jeans. Primed in opaque white so warm orange and golden yellow petals stay vivid against dark denim, finished with gloss picture varnish and heat curing.',
-    stages: [
-      {
-        label: 'Raw',
-        title: 'Chalk Sketch on Black Denim',
-        note: 'Light freehand chalk flower outlines mapped onto blank jet-black flare denim prior to taping.',
-        img: 'assets/images/sunflower-wip-blank.jpg'
-      },
-      {
-        label: 'Primer',
-        title: 'Opaque White Primer',
-        note: 'Blocking every petal and leaf in white primer so yellow and orange pigments read clearly over black denim.',
-        img: 'assets/images/sunflower-wip-base.jpg'
-      },
-      {
-        label: 'Orange',
-        title: 'Warm Orange Shading',
-        note: 'Blending burnt-orange petal bases outward toward lighter tips.',
-        img: 'assets/images/sunflower-wip-shading.jpg'
-      },
-      {
-        label: 'Yellow',
-        title: 'Golden Yellow Layering',
-        note: 'Adding warm yellow highlights across the petals and fine leaf structure.',
-        img: 'assets/images/sunflower-wip-yellow.jpg'
-      },
-      {
-        label: 'Varnish',
-        title: 'Protective Gloss Varnish',
-        note: 'Applying gloss varnish over the green stems, leaves, and dark flower centers.',
-        img: 'assets/images/sunflower-wip-varnish.jpg'
-      },
-      {
-        label: 'Detail',
-        title: 'Botanical Close-Up',
-        note: 'Detailed check of cured petal gradients and dark-wash contrast.',
-        img: 'assets/images/sunflower-closeup.jpg'
-      },
-      {
-        label: 'Final',
-        title: 'Final Heat-Set Flares',
-        note: 'Finished raw-hem jet-black flare jeans ready for delivery.',
-        img: 'assets/images/sunflower-final.jpg'
-      }
-    ]
+    image: 'assets/images/sunflower-final.jpg'
   }
+];
+
+const STYLE_CATALOG = [
+  { name: 'Abstract', tag: 'STYLE', desc: 'Fluid brushwork, expressive color blocking, and layered organic shapes.' },
+  { name: 'Landscape', tag: 'SCENE', desc: 'Skies, mountains, ocean waves, and full scenic horizons across jacket backs.' },
+  { name: 'Pocket Paint', tag: 'DETAIL', desc: 'Custom artwork wrapped around front coin pockets, back pockets, and belt loops.' },
+  { name: 'Motifs', tag: 'ICON', desc: 'Koi fish, jellyfish, butterflies, cultural symbols, and personal emblems.' },
+  { name: 'Music Theme', tag: 'AUDIO', desc: 'Album covers, vinyl records, cassettes, lyric lettering, and band marks.' },
+  { name: 'Cybersigilism', tag: 'NEW IN', desc: 'Fine razor-sharp organic thorns, neo-tribal symmetry, and metallic linework.' },
+  { name: 'Floral', tag: 'POPULAR', desc: 'Sunflowers, wild roses, cherry blossoms, and trailing flower stems.' },
+  { name: 'Botanical', tag: 'FLORA', desc: 'Ferns, olive branches, pressed leaves, and natural vine placements.' },
+  { name: 'Cosmic / Celestial', tag: 'CLASSIC', desc: 'Sunbursts, moons, ringed planets, constellations, and fine white starlight.' },
+  { name: 'Characters', tag: 'CUSTOM', desc: 'Anime frames, comic heroes, cartoon figures, and stylized character portraits.' },
+  { name: 'Doodle', tag: 'SKETCH', desc: 'Hand-drawn stars, sketchbook margins, playful icons, and spontaneous line art.' },
+  { name: 'Pattern', tag: 'REPEAT', desc: 'Repeating checkerboards, tile geometry, stars, or full-seam border repeats.' },
+  { name: 'Kanji & Calligraphy', tag: 'SCRIPT', desc: 'Japanese kanji, Urdu or Arabic script, custom quotes, and initials.' },
+  { name: 'Gothic & Graphic', tag: 'BOLD', desc: 'Spider webs, sharp contrast motifs, crimson highlights, and dark-wash art.' }
 ];
 
 /* ---------- Security & Storage Helpers ---------- */
@@ -270,38 +137,68 @@ async function sha256Hex(text) {
   return '';
 }
 
-function loadCatalog() {
+function readJson(key, fallback) {
   try {
-    const raw = localStorage.getItem(STORAGE_CATALOG_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    }
+    const raw = localStorage.getItem(key);
+    if (raw) return JSON.parse(raw);
   } catch {
-    // fallback to defaults
+    // ignore storage errors
   }
-  const initial = DEFAULT_ARTWORKS.map((item) => ({
-    ...item,
-    price: randomDummyPrice()
-  }));
-  saveCatalog(initial);
-  return initial;
+  return fallback;
 }
 
-function saveCatalog(list) {
+function writeJson(key, value) {
   try {
-    localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(list));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // ignore quota errors
   }
 }
 
+function getVisitorId() {
+  let vid = '';
+  try {
+    vid = localStorage.getItem(STORAGE_VISITOR_ID_KEY) || '';
+    if (!vid) {
+      vid = `guest-${Math.random().toString(36).slice(2, 8)}`;
+      localStorage.setItem(STORAGE_VISITOR_ID_KEY, vid);
+    }
+  } catch {
+    vid = 'guest-session';
+  }
+  return vid;
+}
+
+function loadCatalog() {
+  const saved = readJson(STORAGE_CATALOG_KEY, null);
+  if (Array.isArray(saved) && saved.length > 0) {
+    return saved;
+  }
+  const initial = DEFAULT_ARTWORKS.map((item) => ({
+    ...item,
+    price: randomDummyPrice()
+  }));
+  writeJson(STORAGE_CATALOG_KEY, initial);
+  return initial;
+}
+
 let catalog = loadCatalog();
+let cart = readJson(STORAGE_CART_KEY, []);
+let cartStats = readJson(STORAGE_CART_STATS_KEY, {});
+let studioOrders = readJson(STORAGE_ORDERS_KEY, []);
+let currentSession = readJson(STORAGE_SESSION_KEY, { role: 'guest', email: '' });
 
 function getArtworkById(id) {
   return catalog.find((item) => item.id === id) || null;
+}
+
+function getArtworkImage(piece) {
+  if (!piece) return '';
+  if (piece.image) return piece.image;
+  if (Array.isArray(piece.stages) && piece.stages.length > 0) {
+    return piece.stages[piece.stages.length - 1].img;
+  }
+  return 'assets/images/jellyfish-final.jpg';
 }
 
 /* ---------- Header & Mobile Drawer ---------- */
@@ -309,6 +206,8 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const siteHeader = document.getElementById('siteHeader');
 const headerLoginBtn = document.getElementById('headerLoginBtn');
 const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+const headerCartBtn = document.getElementById('headerCartBtn');
+const mobileCartBtn = document.getElementById('mobileCartBtn');
 
 function syncHeaderScroll() {
   if (siteHeader) {
@@ -333,6 +232,208 @@ mobileDrawer?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+/* ---------- Cart Logic & Per-Product Cart Person Tracking ---------- */
+function recordCartEngagement(pieceId) {
+  const actor = currentSession.email || getVisitorId();
+  if (!cartStats[pieceId]) {
+    cartStats[pieceId] = { actors: [] };
+  }
+  if (!cartStats[pieceId].actors.includes(actor)) {
+    cartStats[pieceId].actors.push(actor);
+  }
+  writeJson(STORAGE_CART_STATS_KEY, cartStats);
+  if (isAdminAuthenticated()) {
+    renderAdminCartStats();
+  }
+}
+
+function addToCart(pieceId) {
+  const piece = getArtworkById(pieceId);
+  if (!piece) return;
+
+  const existing = cart.find((c) => c.id === piece.id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: piece.id,
+      title: piece.title,
+      garment: piece.garment,
+      wash: piece.wash,
+      price: Number(piece.price) || 500,
+      image: getArtworkImage(piece),
+      qty: 1
+    });
+  }
+  writeJson(STORAGE_CART_KEY, cart);
+  recordCartEngagement(piece.id);
+  renderCart();
+}
+
+function updateCartQty(id, delta) {
+  const item = cart.find((c) => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter((c) => c.id !== id);
+  }
+  writeJson(STORAGE_CART_KEY, cart);
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter((c) => c.id !== id);
+  writeJson(STORAGE_CART_KEY, cart);
+  renderCart();
+}
+
+const cartItemsContainer = document.getElementById('cartItemsContainer');
+const cartTotalDisplay = document.getElementById('cartTotalDisplay');
+
+function renderCart() {
+  const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+  if (headerCartBtn) headerCartBtn.textContent = `Cart (${totalCount})`;
+  if (mobileCartBtn) mobileCartBtn.textContent = `Cart (${totalCount})`;
+
+  const totalPkr = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+  if (cartTotalDisplay) cartTotalDisplay.textContent = `${totalPkr} PKR`;
+
+  if (!cartItemsContainer) return;
+  cartItemsContainer.textContent = '';
+
+  if (cart.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'cart-empty-state';
+    const p = document.createElement('p');
+    p.textContent = 'Your cart is currently empty. Add any New Arrival or Collection garment to begin.';
+    empty.appendChild(p);
+    cartItemsContainer.appendChild(empty);
+    return;
+  }
+
+  cart.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'cart-item-row';
+
+    const img = document.createElement('img');
+    img.className = 'cart-item-thumb';
+    img.src = item.image;
+    img.alt = item.title;
+
+    const info = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const meta = document.createElement('div');
+    meta.style.fontSize = '13px';
+    meta.style.color = '#525D6D';
+    meta.textContent = `${item.garment} · ${item.wash} · ${item.price} PKR each`;
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    const controls = document.createElement('div');
+    controls.className = 'cart-qty-controls';
+
+    const decBtn = document.createElement('button');
+    decBtn.type = 'button';
+    decBtn.className = 'qty-btn';
+    decBtn.setAttribute('aria-label', `Decrease quantity of ${item.title}`);
+    decBtn.textContent = '-';
+    decBtn.addEventListener('click', () => updateCartQty(item.id, -1));
+
+    const qtySpan = document.createElement('span');
+    qtySpan.style.minWidth = '24px';
+    qtySpan.style.textAlign = 'center';
+    qtySpan.style.fontWeight = '600';
+    qtySpan.textContent = String(item.qty);
+
+    const incBtn = document.createElement('button');
+    incBtn.type = 'button';
+    incBtn.className = 'qty-btn';
+    incBtn.setAttribute('aria-label', `Increase quantity of ${item.title}`);
+    incBtn.textContent = '+';
+    incBtn.addEventListener('click', () => updateCartQty(item.id, 1));
+
+    const remBtn = document.createElement('button');
+    remBtn.type = 'button';
+    remBtn.className = 'btn btn-outline-dark btn-sm';
+    remBtn.textContent = 'Remove';
+    remBtn.addEventListener('click', () => removeFromCart(item.id));
+
+    controls.appendChild(decBtn);
+    controls.appendChild(qtySpan);
+    controls.appendChild(incBtn);
+    controls.appendChild(remBtn);
+
+    row.appendChild(img);
+    row.appendChild(info);
+    row.appendChild(controls);
+    cartItemsContainer.appendChild(row);
+  });
+}
+
+let cartPaymentMethod = 'JazzCash';
+document.querySelectorAll('.cart-pay-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    cartPaymentMethod = btn.dataset.cartPayment;
+    document.querySelectorAll('.cart-pay-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+const cartCustomerName = document.getElementById('cartCustomerName');
+const cartCustomerEmail = document.getElementById('cartCustomerEmail');
+const cartNotes = document.getElementById('cartNotes');
+const checkoutCartBtn = document.getElementById('checkoutCartBtn');
+const cartCheckoutToast = document.getElementById('cartCheckoutToast');
+
+function saveStudioOrder(orderRecord) {
+  studioOrders.unshift(orderRecord);
+  writeJson(STORAGE_ORDERS_KEY, studioOrders);
+  if (isAdminAuthenticated()) {
+    renderAdminOrdersList();
+  }
+}
+
+checkoutCartBtn?.addEventListener('click', () => {
+  if (cart.length === 0) {
+    cartCheckoutToast.textContent = 'Please add at least one garment to your cart first.';
+    cartCheckoutToast.classList.add('visible');
+    return;
+  }
+  const cName = sanitizeText(cartCustomerName.value, 60) || 'Guest Customer';
+  const cEmail = sanitizeText(cartCustomerEmail.value, 80) || currentSession.email || 'Not provided';
+  const notes = sanitizeText(cartNotes.value, 300) || 'Cart checkout order';
+  const totalPkr = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+  const itemsText = cart.map((i) => `${i.title} x${i.qty} (${i.price} PKR)`).join(', ');
+
+  const order = {
+    id: `ORD-${Date.now().toString().slice(-5)}`,
+    createdAt: new Date().toLocaleString(),
+    source: 'Cart Checkout',
+    customerName: cName,
+    customerEmail: cEmail,
+    city: 'Lahore, Pakistan',
+    itemsSummary: itemsText,
+    garment: cart.map((i) => i.title).join(', '),
+    wash: cart.map((i) => i.wash).join(', '),
+    theme: 'Ready Articles',
+    price: `${totalPkr} PKR`,
+    payment: cartPaymentMethod,
+    description: notes,
+    refImages: []
+  };
+
+  saveStudioOrder(order);
+  cart = [];
+  writeJson(STORAGE_CART_KEY, cart);
+  cartNotes.value = '';
+  renderCart();
+
+  cartCheckoutToast.textContent = `Order ${order.id} (${totalPkr} PKR) recorded via ${cartPaymentMethod}.`;
+  cartCheckoutToast.classList.add('visible');
+  setTimeout(() => cartCheckoutToast.classList.remove('visible'), 5000);
+});
+
 /* ---------- Order Pre-fill Helper ---------- */
 function startOrderForPiece(piece) {
   if (!piece) return;
@@ -343,12 +444,7 @@ function startOrderForPiece(piece) {
       washSelect.value = opt.value;
     }
   });
-  const themeSelect = document.getElementById('primaryTheme');
-  Array.from(themeSelect.options).forEach((opt) => {
-    if (opt.value.toUpperCase() === (piece.theme || '').toUpperCase()) {
-      themeSelect.value = opt.value;
-    }
-  });
+  setSingleStyle(piece.theme || '');
   const priceSelect = document.getElementById('selectedArticlePrice');
   const priceVal = `${piece.price} PKR`;
   Array.from(priceSelect.options).forEach((opt) => {
@@ -375,15 +471,16 @@ function renderNewArrivals() {
   const displayList = arrivals.length > 0 ? arrivals : catalog.slice(0, 2);
 
   displayList.forEach((piece) => {
-    const finalStage = piece.stages[piece.stages.length - 1] || piece.stages[0];
+    const imgSrc = getArtworkImage(piece);
 
     const card = document.createElement('article');
     card.className = 'arrival-card';
 
     const media = document.createElement('div');
     media.className = 'arrival-media';
+    media.addEventListener('click', () => openArtworkModal(piece.id));
     const img = document.createElement('img');
-    img.src = finalStage.img;
+    img.src = imgSrc;
     img.alt = `${piece.title} completed product`;
     img.loading = 'lazy';
     media.appendChild(img);
@@ -437,20 +534,38 @@ function renderNewArrivals() {
 
     const actions = document.createElement('div');
     actions.className = 'card-action-stack';
+    const btnRow = document.createElement('div');
+    btnRow.className = 'card-btn-row';
+
+    const cartBtn = document.createElement('button');
+    cartBtn.type = 'button';
+    cartBtn.className = 'btn btn-primary btn-sm';
+    cartBtn.textContent = 'Add to Cart';
+    cartBtn.addEventListener('click', () => {
+      addToCart(piece.id);
+      cartBtn.textContent = 'Added to Cart';
+      setTimeout(() => {
+        cartBtn.textContent = 'Add to Cart';
+      }, 1400);
+    });
+
     const orderBtn = document.createElement('button');
     orderBtn.type = 'button';
     orderBtn.className = 'btn btn-order-bright btn-sm';
     orderBtn.textContent = `Place Order · ${piece.price} PKR`;
     orderBtn.addEventListener('click', () => startOrderForPiece(piece));
 
-    const processBtn = document.createElement('button');
-    processBtn.type = 'button';
-    processBtn.className = 'btn btn-outline-dark btn-sm';
-    processBtn.textContent = 'View Painting Process';
-    processBtn.addEventListener('click', () => openArtworkModal(piece.id, 0));
+    btnRow.appendChild(cartBtn);
+    btnRow.appendChild(orderBtn);
 
-    actions.appendChild(orderBtn);
-    actions.appendChild(processBtn);
+    const detailsBtn = document.createElement('button');
+    detailsBtn.type = 'button';
+    detailsBtn.className = 'btn btn-outline-dark btn-sm';
+    detailsBtn.textContent = 'View Piece Details';
+    detailsBtn.addEventListener('click', () => openArtworkModal(piece.id));
+
+    actions.appendChild(btnRow);
+    actions.appendChild(detailsBtn);
 
     body.appendChild(topSection);
     body.appendChild(actions);
@@ -466,7 +581,7 @@ function renderCollectionGrid() {
   galleryGrid.textContent = '';
 
   catalog.forEach((piece) => {
-    const finalStage = piece.stages[piece.stages.length - 1] || piece.stages[0];
+    const imgSrc = getArtworkImage(piece);
     const tags = piece.tags || [];
     const show = activeCollectionFilter === 'all' || tags.includes(activeCollectionFilter);
 
@@ -477,9 +592,9 @@ function renderCollectionGrid() {
 
     const media = document.createElement('div');
     media.className = 'art-card-media';
-    media.addEventListener('click', () => openArtworkModal(piece.id, 0));
+    media.addEventListener('click', () => openArtworkModal(piece.id));
     const img = document.createElement('img');
-    img.src = finalStage.img;
+    img.src = imgSrc;
     img.alt = `Full view of ${piece.title}`;
     img.loading = 'lazy';
     media.appendChild(img);
@@ -515,6 +630,20 @@ function renderCollectionGrid() {
 
     const actions = document.createElement('div');
     actions.className = 'card-action-stack';
+
+    const cartBtn = document.createElement('button');
+    cartBtn.type = 'button';
+    cartBtn.className = 'btn btn-primary btn-sm';
+    cartBtn.style.width = '100%';
+    cartBtn.textContent = 'Add to Cart';
+    cartBtn.addEventListener('click', () => {
+      addToCart(piece.id);
+      cartBtn.textContent = 'Added to Cart';
+      setTimeout(() => {
+        cartBtn.textContent = 'Add to Cart';
+      }, 1400);
+    });
+
     const orderBtn = document.createElement('button');
     orderBtn.type = 'button';
     orderBtn.className = 'btn btn-order-bright btn-sm';
@@ -522,15 +651,16 @@ function renderCollectionGrid() {
     orderBtn.textContent = `Place Order · ${piece.price} PKR`;
     orderBtn.addEventListener('click', () => startOrderForPiece(piece));
 
-    const processBtn = document.createElement('button');
-    processBtn.type = 'button';
-    processBtn.className = 'btn btn-outline-dark btn-sm';
-    processBtn.style.width = '100%';
-    processBtn.textContent = 'View Process & Details';
-    processBtn.addEventListener('click', () => openArtworkModal(piece.id, 0));
+    const detailsBtn = document.createElement('button');
+    detailsBtn.type = 'button';
+    detailsBtn.className = 'btn btn-outline-dark btn-sm';
+    detailsBtn.style.width = '100%';
+    detailsBtn.textContent = 'View Details';
+    detailsBtn.addEventListener('click', () => openArtworkModal(piece.id));
 
+    actions.appendChild(cartBtn);
     actions.appendChild(orderBtn);
-    actions.appendChild(processBtn);
+    actions.appendChild(detailsBtn);
 
     info.appendChild(titleRow);
     info.appendChild(priceRow);
@@ -543,7 +673,128 @@ function renderCollectionGrid() {
   });
 }
 
-/* ---------- Collection Filter Tabs & Sliding Indicator ---------- */
+/* ---------- Search Styles & Articles ---------- */
+const siteSearchForm = document.getElementById('siteSearchForm');
+const siteSearchInput = document.getElementById('siteSearchInput');
+const siteSearchClearBtn = document.getElementById('siteSearchClearBtn');
+const searchResultsBox = document.getElementById('searchResultsBox');
+const searchResultsSummary = document.getElementById('searchResultsSummary');
+const searchResultsGrid = document.getElementById('searchResultsGrid');
+const closeSearchResultsBtn = document.getElementById('closeSearchResultsBtn');
+
+function runSiteSearch() {
+  const q = sanitizeText(siteSearchInput.value, 80).toLowerCase();
+  if (!q) {
+    searchResultsBox.classList.remove('open');
+    return;
+  }
+
+  const matchingPieces = catalog.filter((p) => {
+    const hay = `${p.title} ${p.garment} ${p.wash} ${p.theme} ${p.description} ${p.summary}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const matchingStyles = STYLE_CATALOG.filter((s) => {
+    const hay = `${s.name} ${s.tag} ${s.desc}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  searchResultsGrid.textContent = '';
+  const total = matchingPieces.length + matchingStyles.length;
+  searchResultsSummary.textContent = total
+    ? `Found ${matchingPieces.length} article(s) and ${matchingStyles.length} style(s) for "${q}"`
+    : `No matching articles or styles found for "${q}".`;
+
+  matchingPieces.forEach((p) => {
+    const card = document.createElement('div');
+    card.className = 'search-result-card';
+
+    const img = document.createElement('img');
+    img.className = 'search-result-thumb';
+    img.src = getArtworkImage(p);
+    img.alt = p.title;
+
+    const title = document.createElement('strong');
+    title.textContent = `${p.title} (${p.price} PKR)`;
+    const desc = document.createElement('p');
+    desc.style.fontSize = '13px';
+    desc.style.margin = '4px 0';
+    desc.textContent = `${p.garment} · ${p.wash} · ${p.theme}`;
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'card-btn-row';
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn btn-primary btn-sm';
+    addBtn.textContent = 'Add to Cart';
+    addBtn.addEventListener('click', () => addToCart(p.id));
+
+    const ordBtn = document.createElement('button');
+    ordBtn.type = 'button';
+    ordBtn.className = 'btn btn-order-bright btn-sm';
+    ordBtn.textContent = 'Place Order';
+    ordBtn.addEventListener('click', () => startOrderForPiece(p));
+
+    btnRow.appendChild(addBtn);
+    btnRow.appendChild(ordBtn);
+
+    card.appendChild(img);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(btnRow);
+    searchResultsGrid.appendChild(card);
+  });
+
+  matchingStyles.forEach((s) => {
+    const card = document.createElement('div');
+    card.className = 'search-result-card';
+
+    const badge = document.createElement('span');
+    badge.className = 'signal-badge';
+    badge.style.alignSelf = 'flex-start';
+    badge.textContent = `THEME · ${s.tag}`;
+
+    const title = document.createElement('strong');
+    title.textContent = s.name;
+    const desc = document.createElement('p');
+    desc.style.fontSize = '13px';
+    desc.style.margin = '4px 0';
+    desc.textContent = s.desc;
+
+    const selectBtn = document.createElement('button');
+    selectBtn.type = 'button';
+    selectBtn.className = 'btn btn-order-bright btn-sm';
+    selectBtn.textContent = 'Select Style & Order';
+    selectBtn.addEventListener('click', () => {
+      setSingleStyle(s.name);
+      document.getElementById('commission')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    card.appendChild(badge);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(selectBtn);
+    searchResultsGrid.appendChild(card);
+  });
+
+  searchResultsBox.classList.add('open');
+}
+
+siteSearchForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  runSiteSearch();
+});
+
+siteSearchClearBtn?.addEventListener('click', () => {
+  siteSearchInput.value = '';
+  searchResultsBox.classList.remove('open');
+});
+
+closeSearchResultsBtn?.addEventListener('click', () => {
+  searchResultsBox.classList.remove('open');
+});
+
+/* ---------- Collection Filter Tabs ---------- */
 const filterBar = document.getElementById('filterBar');
 const filterIndicator = document.getElementById('filterIndicator');
 
@@ -579,22 +830,18 @@ window.addEventListener('resize', () => {
   moveFilterIndicator(document.querySelector('.filter-tab.active'));
 });
 
-/* ---------- Chronological Process Modal & Lightbox (Zero Step Counts) ---------- */
+/* ---------- Product Detail Modal & Lightbox (Finished Garments Only) ---------- */
 const artworkModal = document.getElementById('artworkModal');
 const modalCloseBtn = document.getElementById('modalCloseBtn');
 const modalDoneBtn = document.getElementById('modalDoneBtn');
 const modalMainImg = document.getElementById('modalMainImg');
-const modalStages = document.getElementById('modalStages');
 const modalWashBadge = document.getElementById('modalWashBadge');
 const modalPriceTag = document.getElementById('modalPriceTag');
 const modalTitle = document.getElementById('modalTitle');
 const modalDesc = document.getElementById('modalDesc');
 const modalSpecs = document.getElementById('modalSpecs');
-const modalStageNote = document.getElementById('modalStageNote');
-const modalStageCounter = document.getElementById('modalStageCounter');
-const modalPrevStageBtn = document.getElementById('modalPrevStageBtn');
-const modalNextStageBtn = document.getElementById('modalNextStageBtn');
 const modalCommissionBtn = document.getElementById('modalCommissionBtn');
+const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
 const modalFullscreenBtn = document.getElementById('modalFullscreenBtn');
 
 const lightboxModal = document.getElementById('lightboxModal');
@@ -602,40 +849,8 @@ const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
 
 let currentModalPiece = null;
-let currentStageIdx = 0;
 
-function renderModalStage(idx) {
-  if (!currentModalPiece) return;
-  const stages = currentModalPiece.stages;
-  currentStageIdx = (idx + stages.length) % stages.length;
-  const st = stages[currentStageIdx];
-
-  modalMainImg.src = st.img;
-  modalMainImg.alt = `${currentModalPiece.title}: ${st.title}`;
-  if (!prefersReducedMotion) {
-    modalMainImg.classList.remove('stage-animate-in');
-    void modalMainImg.offsetWidth;
-    modalMainImg.classList.add('stage-animate-in');
-  }
-
-  modalStageCounter.textContent = `Stage: ${st.label}`;
-
-  modalStageNote.textContent = '';
-  const strongTitle = document.createElement('strong');
-  strongTitle.textContent = st.title;
-  strongTitle.style.display = 'block';
-  strongTitle.style.marginBottom = '4px';
-  const noteText = document.createElement('span');
-  noteText.textContent = st.note;
-  modalStageNote.appendChild(strongTitle);
-  modalStageNote.appendChild(noteText);
-
-  modalStages.querySelectorAll('.modal-stage-thumb').forEach((btn, i) => {
-    btn.classList.toggle('active', i === currentStageIdx);
-  });
-}
-
-function openArtworkModal(id, startIndex = 0) {
+function openArtworkModal(id) {
   const piece = getArtworkById(id);
   if (!piece) return;
   currentModalPiece = piece;
@@ -644,6 +859,8 @@ function openArtworkModal(id, startIndex = 0) {
   modalPriceTag.textContent = `${piece.price} PKR`;
   modalTitle.textContent = piece.title;
   modalDesc.textContent = piece.description;
+  modalMainImg.src = getArtworkImage(piece);
+  modalMainImg.alt = `${piece.title} finished garment`;
 
   modalSpecs.textContent = '';
   const specRows = [
@@ -667,23 +884,6 @@ function openArtworkModal(id, startIndex = 0) {
     modalSpecs.appendChild(row);
   });
 
-  modalStages.textContent = '';
-  piece.stages.forEach((st, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'modal-stage-thumb';
-    const img = document.createElement('img');
-    img.src = st.img;
-    img.alt = `${piece.title}: ${st.label}`;
-    const span = document.createElement('span');
-    span.textContent = st.label;
-    btn.appendChild(img);
-    btn.appendChild(span);
-    btn.addEventListener('click', () => renderModalStage(idx));
-    modalStages.appendChild(btn);
-  });
-
-  renderModalStage(startIndex);
   artworkModal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -705,11 +905,9 @@ function closeLightbox() {
 }
 
 document.querySelectorAll('[data-open-piece]').forEach((el) => {
-  el.addEventListener('click', () => openArtworkModal(el.dataset.openPiece, 0));
+  el.addEventListener('click', () => openArtworkModal(el.dataset.openPiece));
 });
 
-modalPrevStageBtn?.addEventListener('click', () => renderModalStage(currentStageIdx - 1));
-modalNextStageBtn?.addEventListener('click', () => renderModalStage(currentStageIdx + 1));
 modalMainImg?.addEventListener('click', openLightbox);
 modalFullscreenBtn?.addEventListener('click', openLightbox);
 lightboxCloseBtn?.addEventListener('click', closeLightbox);
@@ -730,9 +928,6 @@ document.addEventListener('keydown', (e) => {
     } else if (artworkModal.classList.contains('open')) {
       closeArtworkModal();
     }
-  } else if (artworkModal.classList.contains('open') && !lightboxModal.classList.contains('open')) {
-    if (e.key === 'ArrowLeft') renderModalStage(currentStageIdx - 1);
-    if (e.key === 'ArrowRight') renderModalStage(currentStageIdx + 1);
   }
 });
 
@@ -742,99 +937,66 @@ modalCommissionBtn?.addEventListener('click', () => {
   startOrderForPiece(piece);
 });
 
-/* ---------- 14 Custom Painting Themes Synced with Order Form ---------- */
-const selectedStyles = new Set();
+modalAddToCartBtn?.addEventListener('click', () => {
+  if (!currentModalPiece) return;
+  addToCart(currentModalPiece.id);
+  modalAddToCartBtn.textContent = 'Added to Cart';
+  setTimeout(() => {
+    modalAddToCartBtn.textContent = 'Add to Cart';
+  }, 1400);
+});
+
+/* ---------- Single-Select Artwork Style Picker (One Style at a Time) ---------- */
+let activeSelectedStyle = '';
 const stylesSelectedSummary = document.getElementById('stylesSelectedSummary');
-const formSelectedThemesWrap = document.getElementById('formSelectedThemesWrap');
-const formSelectedThemes = document.getElementById('formSelectedThemes');
 const clearStylesBtn = document.getElementById('clearStylesBtn');
 const applyStylesBtn = document.getElementById('applyStylesBtn');
+const primaryThemeSelect = document.getElementById('primaryTheme');
 
-function renderSelectedStyles() {
-  const list = Array.from(selectedStyles);
-  stylesSelectedSummary.textContent = list.length
-    ? `${list.length} selected: ${list.join(', ')}`
-    : 'None selected yet. Click any theme card above.';
+function setSingleStyle(styleName) {
+  activeSelectedStyle = styleName || '';
+  stylesSelectedSummary.textContent = activeSelectedStyle
+    ? `Selected Style: ${activeSelectedStyle}`
+    : 'None selected yet. Click one theme card above.';
 
   document.querySelectorAll('.style-chip-card').forEach((card) => {
-    card.classList.toggle('selected', selectedStyles.has(card.dataset.style));
+    card.classList.toggle('selected', card.dataset.style === activeSelectedStyle);
   });
 
-  formSelectedThemes.textContent = '';
-  if (list.length > 0) {
-    formSelectedThemesWrap.style.display = 'block';
-    list.forEach((styleName) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'theme-pill-mini';
-      btn.textContent = `${styleName} ×`;
-      btn.addEventListener('click', () => {
-        selectedStyles.delete(styleName);
-        renderSelectedStyles();
-        updateCommissionBrief();
-      });
-      formSelectedThemes.appendChild(btn);
-    });
-    const firstStyle = list[0];
-    const themeSelect = document.getElementById('primaryTheme');
-    Array.from(themeSelect.options).forEach((opt) => {
-      if (opt.value.toLowerCase().includes(firstStyle.toLowerCase().split(' ')[0])) {
-        themeSelect.value = opt.value;
+  if (activeSelectedStyle && primaryThemeSelect) {
+    Array.from(primaryThemeSelect.options).forEach((opt) => {
+      if (opt.value.toLowerCase() === activeSelectedStyle.toLowerCase()) {
+        primaryThemeSelect.value = opt.value;
       }
     });
-  } else {
-    formSelectedThemesWrap.style.display = 'none';
   }
+  updateCommissionBrief();
 }
 
 document.querySelectorAll('.style-chip-card').forEach((card) => {
   card.addEventListener('click', () => {
     const s = card.dataset.style;
-    if (selectedStyles.has(s)) {
-      selectedStyles.delete(s);
-    } else {
-      selectedStyles.add(s);
-    }
-    renderSelectedStyles();
-    updateCommissionBrief();
+    setSingleStyle(activeSelectedStyle === s ? '' : s);
   });
 });
 
 clearStylesBtn?.addEventListener('click', () => {
-  selectedStyles.clear();
-  renderSelectedStyles();
-  updateCommissionBrief();
+  setSingleStyle('');
 });
 
 applyStylesBtn?.addEventListener('click', () => {
   updateCommissionBrief();
 });
 
-/* ---------- Before / After Comparison Slider ---------- */
-const COMPARE_SETS = {
-  sunflower: {
-    id: 'sunflower',
-    title: 'Golden Sunflower Flares',
-    before: 'assets/images/sunflower-wip-blank.jpg',
-    after: 'assets/images/sunflower-final.jpg'
-  },
-  celestial: {
-    id: 'celestial',
-    title: 'Celestial Orbit Flares',
-    before: 'assets/images/celestial-wip-tape.jpg',
-    after: 'assets/images/celestial-final.jpg'
-  }
-};
+primaryThemeSelect?.addEventListener('change', () => {
+  setSingleStyle(primaryThemeSelect.value);
+});
 
-let activeCompareKey = 'sunflower';
+/* ---------- Single-Piece Cosmic Before/After Slider ---------- */
 const compareRange = document.getElementById('compareRange');
 const compareAfterLayer = document.getElementById('compareAfterLayer');
 const compareDivider = document.getElementById('compareDivider');
 const compareHandle = document.getElementById('compareHandle');
-const compareBeforeImg = document.getElementById('compareBeforeImg');
-const compareAfterImg = document.getElementById('compareAfterImg');
-const compareTitle = document.getElementById('compareTitle');
-const compareOpenModalBtn = document.getElementById('compareOpenModalBtn');
 
 function setComparePosition(pct) {
   compareAfterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
@@ -844,25 +1006,6 @@ function setComparePosition(pct) {
 
 compareRange?.addEventListener('input', (e) => {
   setComparePosition(e.target.value);
-});
-
-document.querySelectorAll('[data-compare]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const set = COMPARE_SETS[btn.dataset.compare];
-    if (!set) return;
-    activeCompareKey = set.id;
-    document.querySelectorAll('[data-compare]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    compareTitle.textContent = set.title;
-    compareBeforeImg.src = set.before;
-    compareAfterImg.src = set.after;
-    compareRange.value = 50;
-    setComparePosition(50);
-  });
-});
-
-compareOpenModalBtn?.addEventListener('click', () => {
-  openArtworkModal(activeCompareKey, 0);
 });
 
 /* ---------- FAQ Accordion ---------- */
@@ -895,6 +1038,59 @@ toggleAllFaqsBtn?.addEventListener('click', () => {
   toggleAllFaqsBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
 });
 
+/* ---------- Customer Reference Image Upload in Order Form ---------- */
+const designRefImages = document.getElementById('designRefImages');
+const designRefPreviews = document.getElementById('designRefPreviews');
+let attachedOrderImages = [];
+
+function renderAttachedOrderImages() {
+  if (!designRefPreviews) return;
+  designRefPreviews.textContent = '';
+
+  attachedOrderImages.forEach((imgObj, idx) => {
+    const item = document.createElement('div');
+    item.className = 'ref-thumb-item';
+
+    const img = document.createElement('img');
+    img.src = imgObj.dataUrl;
+    img.alt = imgObj.name;
+
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'ref-thumb-remove';
+    rm.textContent = 'Remove';
+    rm.addEventListener('click', () => {
+      attachedOrderImages.splice(idx, 1);
+      renderAttachedOrderImages();
+      updateCommissionBrief();
+    });
+
+    item.appendChild(img);
+    item.appendChild(rm);
+    designRefPreviews.appendChild(item);
+  });
+}
+
+designRefImages?.addEventListener('change', (e) => {
+  const files = Array.from(e.target.files || []).slice(0, 4);
+  files.forEach((file) => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        attachedOrderImages.push({
+          name: sanitizeText(file.name, 40) || 'reference.jpg',
+          dataUrl: reader.result
+        });
+        attachedOrderImages = attachedOrderImages.slice(0, 4);
+        renderAttachedOrderImages();
+        updateCommissionBrief();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
 /* ---------- Auth System: Client (Email Only) vs Admin Studio ---------- */
 const clientRoleTab = document.getElementById('clientRoleTab');
 const adminRoleTab = document.getElementById('adminRoleTab');
@@ -910,26 +1106,6 @@ const sessionHeading = document.getElementById('sessionHeading');
 const sessionDesc = document.getElementById('sessionDesc');
 const logoutBtn = document.getElementById('logoutBtn');
 const adminStudioPanel = document.getElementById('adminStudioPanel');
-
-function loadSession() {
-  try {
-    const raw = localStorage.getItem(STORAGE_SESSION_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // ignore
-  }
-  return { role: 'guest', email: '' };
-}
-
-function saveSession(session) {
-  try {
-    localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(session));
-  } catch {
-    // ignore
-  }
-}
-
-let currentSession = loadSession();
 
 function showAuthError(msg) {
   authErrorMsg.textContent = msg;
@@ -948,23 +1124,29 @@ function setLoginRoleTab(mode) {
 clientRoleTab?.addEventListener('click', () => setLoginRoleTab('client'));
 adminRoleTab?.addEventListener('click', () => setLoginRoleTab('admin'));
 
+function isAdminAuthenticated() {
+  return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
+}
+
 function renderSessionUI() {
-  const isAdmin = currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
+  const isAdmin = isAdminAuthenticated();
   const isClient = currentSession.role === 'client' && isValidEmail(currentSession.email);
 
   if (isAdmin) {
     sessionRoleBadge.textContent = 'STUDIO ADMIN';
     sessionHeading.textContent = `Signed in as Admin (${currentSession.email})`;
-    sessionDesc.textContent = 'You have access to the Admin Editable Studio below. Add, update, or remove garments and edit the announcement banner.';
+    sessionDesc.textContent = 'Admin controls unlocked. Manage products, check how many people carted each item, and review customer orders with reference images.';
     logoutBtn.style.display = 'inline-flex';
     adminStudioPanel.classList.add('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Admin Studio';
     if (mobileLoginBtn) mobileLoginBtn.textContent = 'Admin Studio';
     renderAdminProductList();
+    renderAdminCartStats();
+    renderAdminOrdersList();
   } else if (isClient) {
     sessionRoleBadge.textContent = 'CLIENT ACCOUNT';
     sessionHeading.textContent = `Signed in: ${currentSession.email}`;
-    sessionDesc.textContent = 'Your email is saved on your commission orders below. Only Studio Admin accounts can access the editable catalog area.';
+    sessionDesc.textContent = 'Your email is linked to your cart and commission orders. Only Studio Admin accounts can access the editable dashboard.';
     logoutBtn.style.display = 'inline-flex';
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Account';
@@ -974,10 +1156,13 @@ function renderSessionUI() {
       orderEmailInput.value = currentSession.email;
       updateCommissionBrief();
     }
+    if (cartCustomerEmail && !cartCustomerEmail.value) {
+      cartCustomerEmail.value = currentSession.email;
+    }
   } else {
     sessionRoleBadge.textContent = 'NOT SIGNED IN';
     sessionHeading.textContent = 'Guest Mode';
-    sessionDesc.textContent = 'Sign in with your email to save your customer details on orders, or sign in as Studio Admin to add and edit products, prices, and New Arrivals.';
+    sessionDesc.textContent = 'Sign in with your email to link your cart and orders, or sign in as Studio Admin to edit products and review cart and order details.';
     logoutBtn.style.display = 'none';
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Login';
@@ -993,13 +1178,14 @@ clientLoginForm?.addEventListener('submit', (e) => {
     return;
   }
   if (email === ADMIN_EMAIL) {
-    showAuthError('For Studio Admin editing, switch to the Admin Login tab and enter your passcode.');
+    showAuthError('For Studio Admin access, switch to the Admin Login tab and enter your passcode.');
     return;
   }
   showAuthError('');
   currentSession = { role: 'client', email };
-  saveSession(currentSession);
+  writeJson(STORAGE_SESSION_KEY, currentSession);
   document.getElementById('clientEmail').value = email;
+  if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
 });
@@ -1020,19 +1206,122 @@ adminLoginForm?.addEventListener('submit', async (e) => {
   showAuthError('');
   adminLoginPasscode.value = '';
   currentSession = { role: 'admin', email };
-  saveSession(currentSession);
+  writeJson(STORAGE_SESSION_KEY, currentSession);
   document.getElementById('clientEmail').value = email;
+  if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
 });
 
 logoutBtn?.addEventListener('click', () => {
   currentSession = { role: 'guest', email: '' };
-  saveSession(currentSession);
+  writeJson(STORAGE_SESSION_KEY, currentSession);
   renderSessionUI();
 });
 
-/* ---------- Admin Editable Studio Controls (Guarded by Admin Session) ---------- */
+/* ---------- Admin Analytics: Cart Counts & Customer Orders ---------- */
+const adminCartStatsList = document.getElementById('adminCartStatsList');
+const adminOrdersList = document.getElementById('adminOrdersList');
+const adminClearOrdersBtn = document.getElementById('adminClearOrdersBtn');
+
+function renderAdminCartStats() {
+  if (!adminCartStatsList || !isAdminAuthenticated()) return;
+  adminCartStatsList.textContent = '';
+
+  catalog.forEach((piece) => {
+    const stat = cartStats[piece.id] || { actors: [] };
+    const count = stat.actors.length;
+
+    const row = document.createElement('div');
+    row.className = 'admin-item-row';
+
+    const left = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = `${piece.title} (${piece.price} PKR)`;
+    const who = document.createElement('div');
+    who.style.fontSize = '12.5px';
+    who.style.color = '#525D6D';
+    who.textContent = count > 0
+      ? `Carted by: ${stat.actors.join(', ')}`
+      : 'No clients have carted this product yet.';
+    left.appendChild(title);
+    left.appendChild(who);
+
+    const badge = document.createElement('span');
+    badge.className = 'price-tag';
+    badge.textContent = `${count} ${count === 1 ? 'person' : 'people'} carted`;
+
+    row.appendChild(left);
+    row.appendChild(badge);
+    adminCartStatsList.appendChild(row);
+  });
+}
+
+function renderAdminOrdersList() {
+  if (!adminOrdersList || !isAdminAuthenticated()) return;
+  adminOrdersList.textContent = '';
+
+  if (studioOrders.length === 0) {
+    const p = document.createElement('p');
+    p.style.fontSize = '14px';
+    p.style.color = '#525D6D';
+    p.style.margin = '12px 0 0';
+    p.textContent = 'No customer orders recorded yet. Any order placed via the Cart or Commission Builder appears here with full details.';
+    adminOrdersList.appendChild(p);
+    return;
+  }
+
+  studioOrders.forEach((ord) => {
+    const card = document.createElement('div');
+    card.className = 'admin-order-card';
+
+    const head = document.createElement('div');
+    head.style.display = 'flex';
+    head.style.justifyContent = 'space-between';
+    head.style.flexWrap = 'wrap';
+    head.style.gap = '8px';
+
+    const left = document.createElement('strong');
+    left.textContent = `${ord.id} · ${ord.customerName} (${ord.customerEmail})`;
+    const right = document.createElement('span');
+    right.className = 'signal-badge';
+    right.textContent = `${ord.price} · ${ord.payment}`;
+    head.appendChild(left);
+    head.appendChild(right);
+
+    const details = document.createElement('div');
+    details.style.fontSize = '13.5px';
+    details.style.marginTop = '8px';
+    details.style.lineHeight = '1.55';
+    details.textContent = `${ord.source} | ${ord.createdAt} | Items/Garment: ${ord.itemsSummary || ord.garment} | Wash: ${ord.wash} | Theme: ${ord.theme} | Details: ${ord.description}`;
+
+    card.appendChild(head);
+    card.appendChild(details);
+
+    if (Array.isArray(ord.refImages) && ord.refImages.length > 0) {
+      const thumbs = document.createElement('div');
+      thumbs.className = 'admin-order-thumbs';
+      ord.refImages.forEach((imgObj) => {
+        const im = document.createElement('img');
+        im.src = imgObj.dataUrl;
+        im.alt = imgObj.name || 'Customer reference';
+        thumbs.appendChild(im);
+      });
+      card.appendChild(thumbs);
+    }
+
+    adminOrdersList.appendChild(card);
+  });
+}
+
+adminClearOrdersBtn?.addEventListener('click', () => {
+  if (!isAdminAuthenticated()) return;
+  studioOrders = [];
+  writeJson(STORAGE_ORDERS_KEY, studioOrders);
+  renderAdminOrdersList();
+});
+
+/* ---------- Admin Editable Catalog Controls ---------- */
 const adminProductForm = document.getElementById('adminProductForm');
 const adminFormHeading = document.getElementById('adminFormHeading');
 const adminEditId = document.getElementById('adminEditId');
@@ -1056,16 +1345,10 @@ const adminSaveNoticeBtn = document.getElementById('adminSaveNoticeBtn');
 
 let uploadedDataUrl = '';
 
-function isAdminAuthenticated() {
-  return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
-}
-
 function loadStudioNotice() {
   try {
     const saved = localStorage.getItem(STORAGE_NOTICE_KEY);
-    if (saved) {
-      studioNoticeText.textContent = saved;
-    }
+    if (saved) studioNoticeText.textContent = saved;
   } catch {
     // ignore
   }
@@ -1148,13 +1431,12 @@ adminProductForm?.addEventListener('submit', (e) => {
       existing.summary = desc;
       existing.tags = tags;
       if (uploadedDataUrl) {
-        existing.stages[existing.stages.length - 1].img = uploadedDataUrl;
+        existing.image = uploadedDataUrl;
       }
     }
   } else {
-    const newId = `custom-${Date.now()}`;
     catalog.unshift({
-      id: newId,
+      id: `custom-${Date.now()}`,
       title,
       badge,
       isNewArrival,
@@ -1169,22 +1451,16 @@ adminProductForm?.addEventListener('submit', (e) => {
       care: 'Gentle manual cold wash; do not iron directly',
       summary: desc,
       description: desc,
-      stages: [
-        {
-          label: 'Final',
-          title: `${title} Studio Piece`,
-          note: desc,
-          img: imgSrc
-        }
-      ]
+      image: imgSrc
     });
   }
 
-  saveCatalog(catalog);
+  writeJson(STORAGE_CATALOG_KEY, catalog);
   clearAdminForm();
   renderNewArrivals();
   renderCollectionGrid();
   renderAdminProductList();
+  renderAdminCartStats();
 });
 
 function renderAdminProductList() {
@@ -1233,10 +1509,11 @@ function renderAdminProductList() {
     delBtn.addEventListener('click', () => {
       if (catalog.length <= 1) return;
       catalog = catalog.filter((item) => item.id !== piece.id);
-      saveCatalog(catalog);
+      writeJson(STORAGE_CATALOG_KEY, catalog);
       renderNewArrivals();
       renderCollectionGrid();
       renderAdminProductList();
+      renderAdminCartStats();
     });
 
     actions.appendChild(editBtn);
@@ -1254,14 +1531,15 @@ adminResetCatalogBtn?.addEventListener('click', () => {
     ...item,
     price: randomDummyPrice()
   }));
-  saveCatalog(catalog);
+  writeJson(STORAGE_CATALOG_KEY, catalog);
   clearAdminForm();
   renderNewArrivals();
   renderCollectionGrid();
   renderAdminProductList();
+  renderAdminCartStats();
 });
 
-/* ---------- Live Order / Commission Brief Builder (JazzCash & EasyPaisa Only) ---------- */
+/* ---------- Live Order / Commission Builder ---------- */
 const clientName = document.getElementById('clientName');
 const clientEmail = document.getElementById('clientEmail');
 const clientCity = document.getElementById('clientCity');
@@ -1272,6 +1550,7 @@ const primaryTheme = document.getElementById('primaryTheme');
 const artworkPlacement = document.getElementById('artworkPlacement');
 const designIdea = document.getElementById('designIdea');
 const briefPreview = document.getElementById('briefPreview');
+const submitDirectOrderBtn = document.getElementById('submitDirectOrderBtn');
 const whatsappOrderBtn = document.getElementById('whatsappOrderBtn');
 const emailOrderBtn = document.getElementById('emailOrderBtn');
 const copyBriefBtn = document.getElementById('copyBriefBtn');
@@ -1280,39 +1559,46 @@ const resetFormBtn = document.getElementById('resetFormBtn');
 
 let selectedPayment = 'JazzCash';
 
-document.querySelectorAll('.payment-btn').forEach((btn) => {
+document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((btn) => {
   btn.addEventListener('click', () => {
     selectedPayment = btn.dataset.payment;
-    document.querySelectorAll('.payment-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     updateCommissionBrief();
   });
 });
 
-function updateCommissionBrief() {
+function buildOrderPayload() {
   const name = sanitizeText(clientName.value, 60) || 'Guest';
   const email = sanitizeText(clientEmail.value, 80) || (currentSession.email || 'Not provided');
   const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
   const priceText = sanitizeText(selectedArticlePrice.value, 40);
   const garment = sanitizeText(garmentType.value, 40);
   const wash = sanitizeText(denimWash.value, 40);
-  const themeMain = sanitizeText(primaryTheme.value, 50);
-  const extraThemes = Array.from(selectedStyles);
-  const themeSummary = extraThemes.length ? `${themeMain} (${extraThemes.join(', ')})` : themeMain;
+  const themeMain = activeSelectedStyle || sanitizeText(primaryTheme.value, 50);
   const placement = sanitizeText(artworkPlacement.value, 50);
   const idea = sanitizeText(designIdea.value, 500) || 'Custom hand-painted artwork (details to follow)';
+  const refNote = attachedOrderImages.length > 0
+    ? `${attachedOrderImages.length} image(s) attached (${attachedOrderImages.map((x) => x.name).join(', ')})`
+    : 'None';
 
+  return { name, email, city, priceText, garment, wash, themeMain, placement, idea, refNote };
+}
+
+function updateCommissionBrief() {
+  const p = buildOrderPayload();
   const message = [
     `Canvas & Clothes Order Brief`,
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Location: ${city}`,
-    `Garment: ${garment} (${wash})`,
-    `Price: ${priceText}`,
-    `Theme: ${themeSummary}`,
-    `Placement: ${placement}`,
+    `Name: ${p.name}`,
+    `Email: ${p.email}`,
+    `Location: ${p.city}`,
+    `Garment: ${p.garment} (${p.wash})`,
+    `Price: ${p.priceText}`,
+    `Theme: ${p.themeMain}`,
+    `Placement: ${p.placement}`,
     `Payment: ${selectedPayment}`,
-    `Details: ${idea}`,
+    `Reference Images: ${p.refNote}`,
+    `Details: ${p.idea}`,
     `Please confirm order availability and timeline.`
   ].join('\n');
 
@@ -1320,7 +1606,7 @@ function updateCommissionBrief() {
 
   const encoded = encodeURIComponent(message);
   whatsappOrderBtn.href = `https://wa.me/923214149899?text=${encoded}`;
-  emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${garment} (${priceText})`)}&body=${encoded}`;
+  emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
 }
 
 [clientName, clientEmail, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
@@ -1328,8 +1614,30 @@ function updateCommissionBrief() {
   el?.addEventListener('change', updateCommissionBrief);
 });
 
+function recordDirectOrder(sourceLabel) {
+  const p = buildOrderPayload();
+  const ord = {
+    id: `ORD-${Date.now().toString().slice(-5)}`,
+    createdAt: new Date().toLocaleString(),
+    source: sourceLabel,
+    customerName: p.name,
+    customerEmail: p.email,
+    city: p.city,
+    itemsSummary: `${p.garment} (${p.themeMain})`,
+    garment: p.garment,
+    wash: p.wash,
+    theme: p.themeMain,
+    price: p.priceText,
+    payment: selectedPayment,
+    description: p.idea,
+    refImages: attachedOrderImages.map((img) => ({ ...img }))
+  };
+  saveStudioOrder(ord);
+  return ord;
+}
+
 function shakeIfEmptyBrief() {
-  if (!designIdea.value.trim() && selectedStyles.size === 0) {
+  if (!designIdea.value.trim() && !activeSelectedStyle && attachedOrderImages.length === 0) {
     if (!prefersReducedMotion) {
       designIdea.classList.remove('motion-shake');
       void designIdea.offsetWidth;
@@ -1339,14 +1647,30 @@ function shakeIfEmptyBrief() {
   }
 }
 
-whatsappOrderBtn?.addEventListener('click', shakeIfEmptyBrief);
-emailOrderBtn?.addEventListener('click', shakeIfEmptyBrief);
+submitDirectOrderBtn?.addEventListener('click', () => {
+  shakeIfEmptyBrief();
+  const ord = recordDirectOrder('Direct Order Form');
+  copyToast.textContent = `Order ${ord.id} saved for ${ord.customerName}.`;
+  copyToast.classList.add('visible');
+  setTimeout(() => copyToast.classList.remove('visible'), 4000);
+});
+
+whatsappOrderBtn?.addEventListener('click', () => {
+  shakeIfEmptyBrief();
+  recordDirectOrder('WhatsApp Order');
+});
+
+emailOrderBtn?.addEventListener('click', () => {
+  shakeIfEmptyBrief();
+  recordDirectOrder('Email Order');
+});
 
 copyBriefBtn?.addEventListener('click', async () => {
   shakeIfEmptyBrief();
+  recordDirectOrder('Instagram DM Order');
   try {
     await navigator.clipboard.writeText(briefPreview.textContent);
-    copyToast.textContent = 'Order copied. Paste directly into @okamimeam on Instagram.';
+    copyToast.textContent = 'Order saved and copied. Paste directly into @okamimeam on Instagram.';
     copyToast.classList.add('visible');
     setTimeout(() => copyToast.classList.remove('visible'), 3600);
   } catch {
@@ -1365,10 +1689,12 @@ resetFormBtn?.addEventListener('click', () => {
   primaryTheme.selectedIndex = 0;
   artworkPlacement.selectedIndex = 0;
   designIdea.value = '';
+  attachedOrderImages = [];
+  if (designRefImages) designRefImages.value = '';
+  renderAttachedOrderImages();
   selectedPayment = 'JazzCash';
-  document.querySelectorAll('.payment-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-  selectedStyles.clear();
-  renderSelectedStyles();
+  document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((b, i) => b.classList.toggle('active', i === 0));
+  setSingleStyle('');
   updateCommissionBrief();
 });
 
@@ -1380,7 +1706,8 @@ document.getElementById('backToTopBtn')?.addEventListener('click', () => {
 loadStudioNotice();
 renderNewArrivals();
 renderCollectionGrid();
-renderSelectedStyles();
+renderCart();
+setSingleStyle('');
 renderSessionUI();
 updateCommissionBrief();
 setTimeout(() => {

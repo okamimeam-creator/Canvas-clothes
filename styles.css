@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CANVAS & CLOTHES: Studio Editorial Stylesheet
+   CANVAS & CLOTHES: Studio Storefront Stylesheet
    Palette: Deep Indigo Denim (#0F223A) · Raw Black (#0D1014) · White (#FFFFFF)
             Cool Stone (#F3F5F8) · Studio Plaster (#EAE7E2) · Signal Blue (#0073FF)
    Rules: Zero brown, full uncropped garments (object-fit: contain), 44px+ targets.
@@ -212,7 +212,7 @@ a {
 }
 
 .section {
-  padding: 72px 0;
+  padding: 68px 0;
   position: relative;
 }
 
@@ -268,7 +268,7 @@ a {
 }
 
 .section-header {
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .section-header.centered {
@@ -324,7 +324,7 @@ a {
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
@@ -354,7 +354,6 @@ a {
   border-color: var(--color-indigo-mid);
 }
 
-/* High-visibility Place Order CTA button */
 .btn-order-bright {
   background-color: var(--color-signal-blue);
   color: var(--color-pure-white);
@@ -396,7 +395,7 @@ a {
 }
 
 /* ==========================================================================
-   HEADER NAVIGATION
+   HEADER NAVIGATION (With Cart, Login, Place Order)
    ========================================================================== */
 
 .site-header {
@@ -406,7 +405,7 @@ a {
   right: 0;
   z-index: 60;
   color: var(--color-pure-white);
-  background: rgba(13, 16, 20, 0.8);
+  background: rgba(13, 16, 20, 0.82);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
@@ -422,7 +421,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   height: 70px;
 }
 
@@ -457,7 +456,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .nav-links a {
@@ -494,7 +493,7 @@ a {
 
 .nav-login-btn {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 13px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -508,7 +507,7 @@ a {
 
 .nav-order-btn {
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -565,8 +564,8 @@ a {
 
 .mobile-drawer-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
 }
 
 /* ==========================================================================
@@ -693,7 +692,69 @@ a {
 }
 
 /* ==========================================================================
-   NEW ARRIVALS & COLLECTION PRODUCT CARDS (Detailed specs + Price + Place Order)
+   EXPLORE SEARCH BAR & RESULTS
+   ========================================================================== */
+
+.search-strip {
+  padding: 28px 0;
+  background: var(--color-pure-white);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.search-form-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-input {
+  height: 46px;
+  padding: 10px 16px;
+  font-size: 15px;
+  color: var(--color-soft-black);
+  background: var(--color-ash-gray);
+  border: 1px solid var(--color-dark-denim);
+}
+
+.search-results-box {
+  margin-top: 20px;
+  border: 1px solid var(--color-dark-denim);
+  background: var(--color-ash-gray);
+  padding: 20px;
+  display: none;
+}
+
+.search-results-box.open {
+  display: block;
+}
+
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.search-result-card {
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-hairline);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.search-result-thumb {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--color-studio-plaster);
+}
+
+/* ==========================================================================
+   NEW ARRIVALS & COLLECTION PRODUCT CARDS
    ========================================================================== */
 
 .arrivals-grid {
@@ -714,6 +775,7 @@ a {
   aspect-ratio: 9 / 14;
   overflow: hidden;
   padding: 6px;
+  cursor: pointer;
 }
 
 .arrival-media img {
@@ -762,6 +824,12 @@ a {
 .card-action-stack {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.card-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -963,7 +1031,7 @@ a {
 }
 
 /* ==========================================================================
-   CUSTOM PAINTING THEMES
+   CUSTOM PAINTING THEMES (Single-Select Only)
    ========================================================================== */
 
 .styles-grid {
@@ -1038,45 +1106,276 @@ a {
 }
 
 /* ==========================================================================
-   STUDIO PROCESS & BEFORE/AFTER SLIDER
+   CART PAGE SECTION
    ========================================================================== */
 
-.process-grid {
+.cart-layout {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 44px;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
   align-items: start;
 }
 
-.compare-controls {
-  display: flex;
+.cart-list-card,
+.cart-summary-card {
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-dark-denim);
+  padding: 26px;
+}
+
+.cart-item-row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 16px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
-.compare-toggle-group {
+.cart-item-row:last-child {
+  border-bottom: none;
+}
+
+.cart-item-thumb {
+  width: 84px;
+  height: 112px;
+  object-fit: contain;
+  background: var(--color-studio-plaster);
+  border: 1px solid var(--color-hairline);
+}
+
+.cart-qty-controls {
   display: inline-flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
-.stage-btn {
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
+.qty-btn {
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--color-dark-denim);
   background: transparent;
   color: var(--color-dark-denim);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-empty-state {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-dark-denim);
+  border-bottom: 1px solid var(--color-hairline);
+  margin: 16px 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   COMMISSION FORM & REFERENCE IMAGE UPLOAD
+   ========================================================================== */
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-card,
+.summary-card {
+  background: var(--color-pure-white);
+  color: var(--color-soft-black);
+  padding: 32px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.field label,
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-soft-black);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  color: var(--color-soft-black);
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-dark-denim);
+}
+
+.field input,
+.field select {
+  height: 46px;
+}
+
+.field select {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.payment-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.payment-btn {
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  color: var(--color-soft-black);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
-.stage-btn.active {
+.payment-btn.active {
   background: var(--color-dark-denim);
   color: var(--color-pure-white);
+  border-color: var(--color-dark-denim);
+}
+
+.ref-upload-box {
+  border: 1px dashed var(--color-dark-denim);
+  background: var(--color-ash-gray);
+  padding: 14px;
+  margin-top: 8px;
+}
+
+.ref-preview-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ref-thumb-item {
+  width: 78px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-pure-white);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ref-thumb-item img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+}
+
+.ref-thumb-remove {
+  font-size: 11px;
+  padding: 4px;
+  border: 1px solid var(--color-hairline);
+  background: transparent;
+  cursor: pointer;
+}
+
+.selected-themes-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.theme-pill-mini {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--color-dark-denim);
+  background: var(--color-ash-gray);
+  color: var(--color-dark-denim);
+  cursor: pointer;
+}
+
+.brief-preview {
+  border: 1px solid var(--color-hairline);
+  background: var(--color-ash-gray);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--color-soft-black);
+  margin: 14px 0 18px;
+  white-space: pre-line;
+}
+
+.channel-links {
+  margin-top: 18px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.channel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-soft-black);
+}
+
+.channel-link:hover {
+  text-decoration: underline;
+}
+
+.toast {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-signal-blue);
+  color: var(--color-signal-blue);
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+.toast.visible {
+  display: block;
+}
+
+/* ==========================================================================
+   SINGLE-PIECE ARTWORK PROCESS SHOWCASE (Cosmic Piece Near End of Page)
+   ========================================================================== */
+
+.single-process-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 44px;
+  align-items: start;
 }
 
 .compare-viewport {
@@ -1169,52 +1468,48 @@ a {
   color: var(--color-pure-white);
 }
 
-.spec-stage-list {
-  margin-top: 26px;
-  border-top: 1px solid var(--color-dark-denim);
-}
-
-.spec-stage-row {
+.cosmic-steps-grid {
   display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--color-hairline);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
 }
 
-.spec-stage-row img {
-  width: 76px;
-  height: 114px;
+.cosmic-step-card {
+  border: 1px solid var(--color-hairline);
+  background: var(--color-pure-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.cosmic-step-card img {
+  width: 100%;
+  aspect-ratio: 9 / 14;
   object-fit: contain;
   background: var(--color-studio-plaster);
 }
 
-.spec-stage-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  color: var(--color-muted);
+.cosmic-step-body {
+  padding: 12px;
+  border-top: 1px solid var(--color-hairline);
 }
 
-.spec-stage-title {
+.cosmic-step-title {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--color-soft-black);
-  margin: 3px 0;
+  margin: 0 0 4px;
 }
 
-.spec-stage-desc {
+.cosmic-step-desc {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.45;
   color: #364150;
 }
 
 /* ==========================================================================
-   COMMISSION WORKFLOW & BRAND EMBLEM
+   CARE, BRAND & FAQS
    ========================================================================== */
 
 .steps-spec-grid {
@@ -1310,10 +1605,6 @@ a {
   color: #364150;
 }
 
-/* ==========================================================================
-   CARE & FAQS
-   ========================================================================== */
-
 .faq-layout {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -1393,156 +1684,7 @@ a {
 }
 
 /* ==========================================================================
-   COMMISSION FORM (JazzCash & EasyPaisa Only)
-   ========================================================================== */
-
-.order-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.form-card,
-.summary-card {
-  background: var(--color-pure-white);
-  color: var(--color-soft-black);
-  padding: 32px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 18px;
-}
-
-.field label,
-.field-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-soft-black);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 11px 14px;
-  font-size: 15px;
-  color: var(--color-soft-black);
-  background: var(--color-pure-white);
-  border: 1px solid var(--color-dark-denim);
-}
-
-.field input,
-.field select {
-  height: 46px;
-}
-
-.field select {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.payment-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.payment-btn {
-  min-height: 46px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid var(--color-hairline);
-  background: transparent;
-  color: var(--color-soft-black);
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.payment-btn.active {
-  background: var(--color-dark-denim);
-  color: var(--color-pure-white);
-  border-color: var(--color-dark-denim);
-}
-
-.selected-themes-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.theme-pill-mini {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 500;
-  border: 1px solid var(--color-dark-denim);
-  background: var(--color-ash-gray);
-  color: var(--color-dark-denim);
-  cursor: pointer;
-}
-
-.brief-preview {
-  border: 1px solid var(--color-hairline);
-  background: var(--color-ash-gray);
-  padding: 16px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--color-soft-black);
-  margin: 14px 0 18px;
-  white-space: pre-line;
-}
-
-.channel-links {
-  margin-top: 18px;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.channel-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-hairline);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-soft-black);
-}
-
-.channel-link:hover {
-  text-decoration: underline;
-}
-
-.toast {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--color-signal-blue);
-  color: var(--color-signal-blue);
-  font-size: 13px;
-  font-weight: 600;
-  display: none;
-}
-
-.toast.visible {
-  display: block;
-}
-
-/* ==========================================================================
-   VISIBLE LOGIN PAGE & ADMIN EDITABLE STUDIO SECTION
+   VISIBLE LOGIN PAGE & ADMIN STUDIO (Catalog + Cart Analytics + Orders Log)
    ========================================================================== */
 
 .login-grid {
@@ -1612,7 +1754,6 @@ a {
   display: block;
 }
 
-/* Admin Editable Studio Area (Unlocked ONLY for Admin) */
 .admin-studio-panel {
   margin-top: 32px;
   background: var(--color-pure-white);
@@ -1651,6 +1792,34 @@ a {
 .admin-item-actions {
   display: flex;
   gap: 8px;
+}
+
+.admin-orders-section {
+  margin-top: 28px;
+  border: 1px solid var(--color-dark-denim);
+  background: var(--color-ash-gray);
+  padding: 22px;
+}
+
+.admin-order-card {
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-hairline);
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.admin-order-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.admin-order-thumbs img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border: 1px solid var(--color-hairline);
 }
 
 /* ==========================================================================
@@ -1711,7 +1880,7 @@ a {
 }
 
 /* ==========================================================================
-   CHRONOLOGICAL PROCESS MODAL + FULLSCREEN LIGHTBOX
+   PRODUCT DETAIL MODAL & LIGHTBOX
    ========================================================================== */
 
 .modal-backdrop {
@@ -1731,7 +1900,7 @@ a {
 
 .modal-dialog {
   width: 100%;
-  max-width: 1020px;
+  max-width: 960px;
   max-height: 92vh;
   overflow-y: auto;
   background: var(--color-pure-white);
@@ -1775,60 +1944,6 @@ a {
   height: 100%;
   object-fit: contain;
   cursor: zoom-in;
-}
-
-.modal-stage-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.modal-stages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.modal-stage-thumb {
-  border: 1px solid var(--color-hairline);
-  padding: 4px;
-  min-height: 44px;
-  background: var(--color-pure-white);
-  cursor: pointer;
-  text-align: center;
-}
-
-.modal-stage-thumb.active {
-  border-color: var(--color-dark-denim);
-  background: var(--color-dark-denim);
-  color: var(--color-pure-white);
-}
-
-.modal-stage-thumb img {
-  width: 100%;
-  aspect-ratio: 9 / 14;
-  object-fit: contain;
-  background: var(--color-studio-plaster);
-}
-
-.modal-stage-thumb span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  margin-top: 4px;
-}
-
-.modal-stage-note {
-  margin-top: 14px;
-  padding: 14px;
-  background: var(--color-ash-gray);
-  border-left: 2px solid var(--color-dark-denim);
-  font-size: 14px;
-  line-height: 1.55;
 }
 
 .modal-specs {
@@ -1887,7 +2002,8 @@ a {
 @media (max-width: 1024px) {
   .hero-layout,
   .arrivals-grid,
-  .process-grid,
+  .cart-layout,
+  .single-process-grid,
   .brand-spec-row,
   .faq-layout,
   .order-grid,
@@ -1899,7 +2015,12 @@ a {
 
   .gallery-grid,
   .styles-grid,
-  .steps-spec-grid {
+  .steps-spec-grid,
+  .search-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cosmic-steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1939,6 +2060,7 @@ a {
     border-top: 1px solid var(--color-hairline);
   }
 
+  .search-form-row,
   .split-grid,
   .brand-spec-table,
   .form-row,
@@ -1956,12 +2078,18 @@ a {
 
   .gallery-grid,
   .styles-grid,
-  .steps-spec-grid {
+  .steps-spec-grid,
+  .search-results-grid,
+  .cosmic-steps-grid {
     grid-template-columns: 1fr;
   }
 
   .step-cell {
     border-right: none;
+  }
+
+  .cart-item-row {
+    grid-template-columns: 64px 1fr;
   }
 
   .hero-actions .btn,

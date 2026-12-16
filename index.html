@@ -18,7 +18,7 @@
 
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Persistent Header with Very Visible Login & Place Order Buttons -->
+  <!-- Persistent Header with Cart, Login & Place Order -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Canvas and Clothes home">
@@ -35,6 +35,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#explore-search">Search</a>
         <a href="#new-arrivals">New Arrivals</a>
         <a href="#collection">Collection</a>
         <a href="#styles">Themes</a>
@@ -43,6 +44,7 @@
       </nav>
 
       <div class="header-cta-group">
+        <a href="#cart" class="nav-login-btn" id="headerCartBtn">Cart (0)</a>
         <a href="#login" class="nav-login-btn" id="headerLoginBtn">Login</a>
         <a href="#commission" class="nav-order-btn">Place Order</a>
       </div>
@@ -58,16 +60,17 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <nav aria-label="Mobile navigation">
+        <a href="#explore-search">Search Styles &amp; Articles</a>
         <a href="#new-arrivals">New Arrivals</a>
         <a href="#collection">Collection</a>
         <a href="#styles">Painting Themes</a>
-        <a href="#process">Studio Process</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#process">Cosmic Artwork Process</a>
         <a href="#faqs">Care &amp; FAQs</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <a href="#login" class="btn btn-outline-dark" id="mobileLoginBtn">Login</a>
-        <a href="#commission" class="btn btn-order-bright">Place Order</a>
+        <a href="#cart" class="btn btn-outline-dark btn-sm" id="mobileCartBtn">Cart (0)</a>
+        <a href="#login" class="btn btn-outline-dark btn-sm" id="mobileLoginBtn">Login</a>
+        <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
       </div>
     </div>
   </header>
@@ -101,34 +104,54 @@
           </div>
 
           <div class="hero-gallery-strip" data-enter aria-label="Finished painted denim garments">
-            <button type="button" class="hero-garment-tile" data-open-piece="jellyfish" aria-label="Inspect Kurage Jellyfish Jacket">
+            <button type="button" class="hero-garment-tile" data-open-piece="jellyfish" aria-label="View Kurage Jellyfish Jacket details">
               <span class="hero-tile-frame">
                 <img src="assets/images/jellyfish-final.jpg" alt="Kurage Jellyfish hand-painted blue denim jacket">
               </span>
               <span class="hero-tile-name">Kurage Jellyfish Jacket</span>
             </button>
 
-            <button type="button" class="hero-garment-tile" data-open-piece="spidey" aria-label="Inspect Anansi and Spidey Jeans">
+            <button type="button" class="hero-garment-tile" data-open-piece="spidey" aria-label="View Anansi and Spidey Jeans details">
               <span class="hero-tile-frame">
                 <img src="assets/images/spidey-final.jpg" alt="Anansi and Spidey hand-painted light grey jeans">
               </span>
               <span class="hero-tile-name">Anansi &amp; Spidey Jeans</span>
             </button>
 
-            <button type="button" class="hero-garment-tile" data-open-piece="sunflower" aria-label="Inspect Golden Sunflower Flares">
+            <button type="button" class="hero-garment-tile" data-open-piece="sunflower" aria-label="View Golden Sunflower Flares details">
               <span class="hero-tile-frame">
                 <img src="assets/images/sunflower-final.jpg" alt="Golden Sunflower hand-painted black flare jeans">
               </span>
               <span class="hero-tile-name">Golden Sunflower Flares</span>
             </button>
 
-            <button type="button" class="hero-garment-tile" data-open-piece="celestial" aria-label="Inspect Celestial Orbit Flares">
+            <button type="button" class="hero-garment-tile" data-open-piece="celestial" aria-label="View Celestial Orbit Flares details">
               <span class="hero-tile-frame">
                 <img src="assets/images/celestial-final.jpg" alt="Celestial Orbit hand-painted indigo flare jeans">
               </span>
               <span class="hero-tile-name">Celestial Orbit Flares</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE SEARCH BAR (Search Articles & Styles) -->
+    <section id="explore-search" class="search-strip">
+      <div class="container">
+        <form class="search-form-row" id="siteSearchForm" novalidate>
+          <label for="siteSearchInput" class="skip-link">Search articles or painting styles</label>
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search styles or articles (e.g., Cybersigilism, Jacket, Sunflower, Music, Landscape)...">
+          <button type="submit" class="btn btn-primary" id="siteSearchBtn">Search</button>
+          <button type="button" class="btn btn-outline-dark" id="siteSearchClearBtn">Reset</button>
+        </form>
+
+        <div class="search-results-box" id="searchResultsBox">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <strong id="searchResultsSummary">Matches</strong>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="closeSearchResultsBtn">Hide Results</button>
+          </div>
+          <div class="search-results-grid" id="searchResultsGrid"></div>
         </div>
       </div>
     </section>
@@ -141,19 +164,22 @@
             <span class="eyebrow">Just Finished</span>
             <h2 class="section-heading">New Arrivals</h2>
           </div>
-          <a href="#commission" class="btn btn-order-bright">Place Custom Order</a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="#cart" class="btn btn-outline-dark">Open Cart</a>
+            <a href="#commission" class="btn btn-order-bright">Place Custom Order</a>
+          </div>
         </div>
 
         <div class="arrivals-grid" id="newArrivalsGrid"></div>
       </div>
     </section>
 
-    <!-- FINISHED COLLECTION (Dynamic grid with prices, details & Place Order) -->
+    <!-- FINISHED COLLECTION -->
     <section id="collection" class="section denim-white seam-top">
       <div class="container">
         <div class="collection-head-row">
           <div class="section-header">
-            <span class="eyebrow">Ready Pieces &amp; Studio Documentation</span>
+            <span class="eyebrow">Ready Articles</span>
             <h2 class="section-heading">Painted Denim Collection</h2>
           </div>
 
@@ -192,14 +218,14 @@
       </div>
     </section>
 
-    <!-- CUSTOM PAINTING THEMES -->
+    <!-- CUSTOM PAINTING THEMES (Single Style Selection Only) -->
     <section id="styles" class="section denim-ash seam-top">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Custom Themes</span>
-          <h2 class="section-heading">Artwork Styles Available for Your Garment</h2>
+          <h2 class="section-heading">Choose One Artwork Style at a Time</h2>
           <p class="body-copy">
-            Pick one or more themes below to add them directly to your order brief.
+            Select a single theme below to apply it directly to your order brief.
           </p>
         </div>
 
@@ -319,91 +345,408 @@
 
         <div class="styles-action-bar">
           <div>
-            <span class="eyebrow" style="margin-bottom: 4px;">Selected Themes</span>
-            <strong id="stylesSelectedSummary" style="font-size: 14px;">None selected yet. Click any theme card above.</strong>
+            <span class="eyebrow" style="margin-bottom: 4px;">Active Theme (One at a Time)</span>
+            <strong id="stylesSelectedSummary" style="font-size: 14px;">None selected yet. Click one theme card above.</strong>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-outline-dark btn-sm" id="clearStylesBtn">Clear Selection</button>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="clearStylesBtn">Clear Theme</button>
             <a href="#commission" class="btn btn-order-bright btn-sm" id="applyStylesBtn">Place Order With Theme</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STUDIO PROCESS & BEFORE/AFTER COMPARISON -->
-    <section id="process" class="section denim-white seam-top">
-      <div class="container process-grid">
-        <div>
-          <div class="compare-controls">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 4px;">Before &amp; After</span>
-              <h2 class="sub-heading" id="compareTitle">Golden Sunflower Flares</h2>
+    <!-- SHOPPING CART PAGE SECTION -->
+    <section id="cart" class="section denim-white seam-top">
+      <div class="container">
+        <div class="collection-head-row">
+          <div class="section-header">
+            <span class="eyebrow">Your Bag</span>
+            <h2 class="section-heading">Shopping Cart</h2>
+          </div>
+          <a href="#collection" class="btn btn-outline-dark btn-sm">Continue Browsing</a>
+        </div>
+
+        <div class="cart-layout">
+          <div class="cart-list-card" id="cartItemsContainer"></div>
+
+          <div class="cart-summary-card">
+            <span class="eyebrow">Cart Checkout</span>
+            <h3 class="sub-heading">Cart Summary</h3>
+
+            <div class="cart-total-row">
+              <span>Total</span>
+              <span id="cartTotalDisplay">0 PKR</span>
             </div>
-            <div class="compare-toggle-group" role="group" aria-label="Choose garment to compare">
-              <button type="button" class="stage-btn active" data-compare="sunflower">Sunflowers</button>
-              <button type="button" class="stage-btn" data-compare="celestial">Celestial</button>
+
+            <div class="field">
+              <label for="cartCustomerName">Customer Name</label>
+              <input type="text" id="cartCustomerName" maxlength="60" placeholder="e.g., Ayesha Khan">
+            </div>
+
+            <div class="field">
+              <label for="cartCustomerEmail">Customer Email</label>
+              <input type="email" id="cartCustomerEmail" maxlength="80" placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <span class="field-label">Payment Method</span>
+              <div class="payment-tabs" role="group" aria-label="Cart payment method">
+                <button type="button" class="payment-btn cart-pay-btn active" data-cart-payment="JazzCash">JazzCash</button>
+                <button type="button" class="payment-btn cart-pay-btn" data-cart-payment="EasyPaisa">EasyPaisa</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cartNotes">Order Notes (Optional)</label>
+              <textarea id="cartNotes" rows="2" maxlength="300" placeholder="Size, delivery area in Lahore, or special notes..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-order-bright" id="checkoutCartBtn" style="width: 100%;">Place Cart Order</button>
+            <div class="toast" id="cartCheckoutToast" role="status">Cart order saved and prepared for WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER / COMMISSION BUILDER (With Reference Image Upload + JazzCash & EasyPaisa Only) -->
+    <section id="commission" class="section denim-indigo seam-top">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Place Your Order</span>
+          <h2 class="section-heading">Order &amp; Commission Builder</h2>
+          <p class="body-copy">
+            Choose a ready article or build a custom piece, attach reference images in your description, select JazzCash or EasyPaisa, and place your order.
+          </p>
+        </div>
+
+        <div class="order-grid">
+          <form class="form-card" id="commissionForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientName">Your Name</label>
+                <input type="text" id="clientName" maxlength="60" placeholder="e.g., Ayesha Khan">
+              </div>
+              <div class="field">
+                <label for="clientEmail">Your Email</label>
+                <input type="email" id="clientEmail" maxlength="80" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="clientCity">City / Area</label>
+                <input type="text" id="clientCity" maxlength="60" value="Lahore, Pakistan">
+              </div>
+              <div class="field">
+                <label for="selectedArticlePrice">Estimated Article Price</label>
+                <select id="selectedArticlePrice">
+                  <option value="500 PKR">500 PKR</option>
+                  <option value="1000 PKR">1000 PKR</option>
+                  <option value="Quote Based on Custom Detail">Quote Based on Custom Detail</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="garmentType">Garment Type</label>
+                <select id="garmentType">
+                  <option value="Denim Jeans">Denim Jeans</option>
+                  <option value="Denim Jacket">Denim Jacket</option>
+                  <option value="Other Suitable Clothing">Other Clothing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="denimWash">Denim Wash</label>
+                <select id="denimWash">
+                  <option value="Classic Blue Denim">Classic Blue Denim</option>
+                  <option value="Light Grey / Acid Wash">Light Grey / Acid Wash</option>
+                  <option value="Deep Indigo Denim">Deep Indigo Denim</option>
+                  <option value="Jet Black Denim">Jet Black Denim</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="primaryTheme">Artwork Theme (One Style)</label>
+                <select id="primaryTheme">
+                  <option value="Cosmic / Celestial">Cosmic / Celestial</option>
+                  <option value="Floral">Floral</option>
+                  <option value="Botanical">Botanical</option>
+                  <option value="Abstract">Abstract</option>
+                  <option value="Landscape">Landscape</option>
+                  <option value="Pocket Paint">Pocket Paint</option>
+                  <option value="Motifs">Motifs</option>
+                  <option value="Music Theme">Music Theme</option>
+                  <option value="Cybersigilism">Cybersigilism</option>
+                  <option value="Characters">Characters</option>
+                  <option value="Doodle">Doodle</option>
+                  <option value="Pattern">Pattern</option>
+                  <option value="Kanji &amp; Calligraphy">Kanji &amp; Calligraphy</option>
+                  <option value="Gothic &amp; Graphic">Gothic &amp; Graphic</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="artworkPlacement">Placement</label>
+                <select id="artworkPlacement">
+                  <option value="Single Leg / Pocket Motif">Single Leg / Pocket</option>
+                  <option value="Full Back Panel (Jacket)">Full Back Panel</option>
+                  <option value="Wrap-Around / Multi-Section">Multi-Section</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 14px;">
+              <span class="field-label">Payment Method</span>
+              <div class="payment-tabs" role="group" aria-label="Choose payment method">
+                <button type="button" class="payment-btn active" data-payment="JazzCash">JazzCash</button>
+                <button type="button" class="payment-btn" data-payment="EasyPaisa">EasyPaisa</button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 14px;">
+              <label for="designIdea">Artwork Description &amp; Reference Images</label>
+              <textarea id="designIdea" rows="4" maxlength="500" placeholder="Describe your order or custom design idea..."></textarea>
+
+              <div class="ref-upload-box">
+                <label for="designRefImages" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Attach Reference Images (Optional)</label>
+                <input type="file" id="designRefImages" accept="image/*" multiple style="height: auto; padding: 8px; background: var(--color-pure-white);">
+                <div class="ref-preview-strip" id="designRefPreviews"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-dark btn-sm" id="resetFormBtn">Reset Form</button>
+          </form>
+
+          <div class="summary-card">
+            <span class="eyebrow" style="margin-bottom: 6px;">Live Order Summary</span>
+            <h3 class="sub-heading">Ready-to-Send Order</h3>
+
+            <div class="brief-preview" id="briefPreview"></div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" id="submitDirectOrderBtn" class="btn btn-primary" style="width: 100%;">
+                Save &amp; Record Order in Studio
+              </button>
+              <a id="whatsappOrderBtn" href="https://wa.me/923214149899" target="_blank" rel="noopener noreferrer" class="btn btn-order-bright" style="width: 100%;">
+                Place Order via WhatsApp (0321-4149899)
+              </a>
+              <button type="button" id="copyBriefBtn" class="btn btn-outline-dark" style="width: 100%;">
+                Copy Order for Instagram DM (@okamimeam)
+              </button>
+              <a id="emailOrderBtn" href="mailto:okamimeam@gmail.com" class="btn btn-outline-dark" style="width: 100%;">
+                Send Order via Email (okamimeam@gmail.com)
+              </a>
+            </div>
+
+            <div class="toast" id="copyToast" role="status">Order saved.</div>
+
+            <div class="channel-links">
+              <a class="channel-link" href="https://instagram.com/okamimeam" target="_blank" rel="noopener noreferrer">
+                <span>Instagram · @okamimeam</span>
+                <span>Message</span>
+              </a>
+              <a class="channel-link" href="tel:+923214149899">
+                <span>Phone &amp; WhatsApp · 03214149899</span>
+                <span>Call</span>
+              </a>
+              <a class="channel-link" href="mailto:okamimeam@gmail.com">
+                <span>Email · okamimeam@gmail.com</span>
+                <span>Write</span>
+              </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="compare-viewport" id="compareViewport">
-            <img id="compareBeforeImg" src="assets/images/sunflower-wip-blank.jpg" alt="Blank black denim jeans prior to painting">
-            <div class="compare-after-layer" id="compareAfterLayer">
-              <img id="compareAfterImg" src="assets/images/sunflower-final.jpg" alt="Finished sunflower hand-painted black jeans">
+    <!-- VISIBLE LOGIN PAGE & ADMIN STUDIO (Catalog + Cart Counts + Customer Orders) -->
+    <section id="login" class="section denim-ash seam-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Account Portal</span>
+          <h2 class="section-heading">Client &amp; Admin Login</h2>
+          <p class="body-copy">
+            Clients sign in with their email address only. Studio Admin login unlocks the editable catalog, cart tracking, and customer order records.
+          </p>
+        </div>
+
+        <div class="login-grid">
+          <div class="login-card">
+            <div class="login-role-tabs" role="group" aria-label="Choose login type">
+              <button type="button" class="role-tab-btn active" id="clientRoleTab">Client Login (Email Only)</button>
+              <button type="button" class="role-tab-btn" id="adminRoleTab">Admin Login</button>
             </div>
-            <div class="compare-divider" id="compareDivider"></div>
-            <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
-            <span class="compare-label before">Raw Denim</span>
-            <span class="compare-label after">Sealed Art</span>
-            <input type="range" min="5" max="95" value="50" class="compare-range" id="compareRange" aria-label="Slide to compare raw denim and finished artwork">
+
+            <form id="clientLoginForm" novalidate>
+              <div class="field">
+                <label for="clientLoginEmail">Email Address</label>
+                <input type="email" id="clientLoginEmail" placeholder="you@example.com" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Continue with Email</button>
+              <p style="font-size: 13px; color: var(--color-muted); margin: 12px 0 0;">
+                Clients sign in using email only. Your email auto-fills into your cart and orders.
+              </p>
+            </form>
+
+            <form id="adminLoginForm" style="display: none;" novalidate>
+              <div class="field">
+                <label for="adminLoginEmail">Admin Email</label>
+                <input type="email" id="adminLoginEmail" placeholder="okamimeam@gmail.com" required>
+              </div>
+              <div class="field">
+                <label for="adminLoginPasscode">Admin Passcode</label>
+                <input type="password" id="adminLoginPasscode" placeholder="Enter admin studio passcode" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin Studio</button>
+            </form>
+
+            <div class="auth-error" id="authErrorMsg" role="alert"></div>
           </div>
 
-          <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <span style="font-size: 13.5px; color: var(--color-muted);">Drag slider to compare raw denim and finished painting.</span>
-            <button type="button" class="btn btn-outline-dark btn-sm" id="compareOpenModalBtn">View Full Process</button>
+          <div class="session-status-card">
+            <span class="session-pill" id="sessionRoleBadge">NOT SIGNED IN</span>
+            <h3 class="sub-heading" id="sessionHeading">Guest Mode</h3>
+            <p class="body-copy" id="sessionDesc">
+              Sign in with your email to link your cart and orders, or sign in as Studio Admin to edit products and inspect cart analytics and customer orders.
+            </p>
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline-dark btn-sm" id="logoutBtn" style="display: none;">Sign Out</button>
+              <a href="#cart" class="btn btn-outline-dark btn-sm">Open Cart</a>
+              <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
+            </div>
           </div>
         </div>
 
-        <div>
-          <span class="eyebrow">How Paint Stays On Denim</span>
-          <h2 class="section-heading">From Raw Twill to Heat-Set Art</h2>
-          <p class="body-copy">
-            Each garment is prepped, primed, painted by hand, and cured with varnish so the pigment bonds into the cotton fibers without stiffening the cloth.
-          </p>
+        <!-- ADMIN ONLY EDITABLE AREA -->
+        <div class="admin-studio-panel" id="adminStudioPanel">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--color-hairline); padding-bottom: 18px;">
+            <div>
+              <span class="signal-badge">ADMIN ACCESS ACTIVE</span>
+              <h3 class="section-heading" style="margin-top: 8px; font-size: 26px;">Studio Admin Dashboard</h3>
+            </div>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="adminResetCatalogBtn">Reset Default Products</button>
+          </div>
 
-          <div class="spec-stage-list">
-            <div class="spec-stage-row">
-              <img src="assets/images/celestial-wip-tape.jpg" alt="Masking tape framing on indigo jeans" loading="lazy">
-              <div>
-                <div class="spec-stage-num">Preparation</div>
-                <h3 class="spec-stage-title">Masking &amp; Pencil Sketch</h3>
-                <p class="spec-stage-desc">Edges are taped cleanly along denim seams and proportions are sketched directly on the fabric.</p>
-              </div>
+          <!-- Cart Analytics & Customer Orders Section (Admin Only) -->
+          <div class="admin-orders-section">
+            <h4 class="sub-heading" style="margin-bottom: 12px;">Product Cart Counts (How Many People Carted Each Piece)</h4>
+            <div id="adminCartStatsList"></div>
+          </div>
+
+          <div class="admin-orders-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <h4 class="sub-heading">Customer Orders &amp; Specific Details</h4>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="adminClearOrdersBtn">Clear Order Log</button>
+            </div>
+            <div id="adminOrdersList"></div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="admin-subbox">
+              <h4 class="sub-heading" id="adminFormHeading" style="margin-bottom: 16px;">Add or Edit Garment</h4>
+              <form id="adminProductForm" novalidate>
+                <input type="hidden" id="adminEditId" value="">
+
+                <div class="field">
+                  <label for="adminTitle">Garment Title</label>
+                  <input type="text" id="adminTitle" maxlength="80" placeholder="e.g., Denim Wave Jacket" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="adminGarmentType">Garment Type</label>
+                    <select id="adminGarmentType">
+                      <option value="Denim Jacket">Denim Jacket</option>
+                      <option value="Denim Jeans">Denim Jeans</option>
+                      <option value="Other Suitable Clothing">Other Clothing</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="adminPrice">Price (PKR)</label>
+                    <select id="adminPrice">
+                      <option value="500">500 PKR</option>
+                      <option value="1000">1000 PKR</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="adminWash">Denim Wash</label>
+                    <select id="adminWash">
+                      <option value="Classic Blue Denim">Classic Blue Denim</option>
+                      <option value="Light Grey / Acid Wash">Light Grey / Acid Wash</option>
+                      <option value="Deep Indigo Denim">Deep Indigo Denim</option>
+                      <option value="Jet Black Denim">Jet Black Denim</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="adminTheme">Theme</label>
+                    <input type="text" id="adminTheme" maxlength="40" value="Custom Artwork">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="adminBadge">Badge</label>
+                    <select id="adminBadge">
+                      <option value="NEW IN">NEW IN</option>
+                      <option value="CUSTOM">CUSTOM</option>
+                      <option value="SEALED">SEALED</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="adminNewArrival">Show in New Arrivals</label>
+                    <select id="adminNewArrival">
+                      <option value="yes">Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="adminImagePreset">Product Image (Preset or Upload)</label>
+                  <select id="adminImagePreset">
+                    <option value="assets/images/jellyfish-final.jpg">Kurage Jellyfish Jacket</option>
+                    <option value="assets/images/spidey-final.jpg">Anansi &amp; Spidey Jeans</option>
+                    <option value="assets/images/sunflower-final.jpg">Golden Sunflower Flares</option>
+                    <option value="assets/images/celestial-final.jpg">Celestial Orbit Flares</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="adminImageFile">Or Upload Image File</label>
+                  <input type="file" id="adminImageFile" accept="image/*" style="padding: 8px;">
+                </div>
+
+                <div class="field">
+                  <label for="adminDesc">Detailed Piece Description</label>
+                  <textarea id="adminDesc" rows="3" maxlength="320" placeholder="Describe fabric, paint layers, placement, and finish..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm" id="adminSaveBtn">Save Garment</button>
+                  <button type="button" class="btn btn-outline-dark btn-sm" id="adminClearFormBtn">Cancel Edit</button>
+                </div>
+              </form>
             </div>
 
-            <div class="spec-stage-row">
-              <img src="assets/images/jellyfish-wip-base.jpg" alt="White base coat on blue denim jacket" loading="lazy">
-              <div>
-                <div class="spec-stage-num">Primer</div>
-                <h3 class="spec-stage-title">Opaque White Base Coat</h3>
-                <p class="spec-stage-desc">Dark or textured denim receives a crisp white underlayer so upper pigments remain bright.</p>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="admin-subbox">
+                <h4 class="sub-heading" style="margin-bottom: 12px;">Edit Hero Notice Banner</h4>
+                <div class="field">
+                  <label for="adminNoticeInput">Top Announcement Text</label>
+                  <input type="text" id="adminNoticeInput" maxlength="140">
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="adminSaveNoticeBtn">Update Notice</button>
               </div>
-            </div>
 
-            <div class="spec-stage-row">
-              <img src="assets/images/jellyfish-studio-tools.jpg" alt="Acrylic paints and brushes laid on denim jacket" loading="lazy">
-              <div>
-                <div class="spec-stage-num">Brushwork</div>
-                <h3 class="spec-stage-title">Hand-Layered Shading &amp; Linework</h3>
-                <p class="spec-stage-desc">Fabric and acrylic paints are blended with fine brushes for gradients, highlights, and lettering.</p>
-              </div>
-            </div>
-
-            <div class="spec-stage-row">
-              <img src="assets/images/sunflower-wip-varnish.jpg" alt="Protective varnish bottle and brush beside sunflower jeans" loading="lazy">
-              <div>
-                <div class="spec-stage-num">Curing</div>
-                <h3 class="spec-stage-title">Varnish &amp; Heat Curing</h3>
-                <p class="spec-stage-desc">Finished artwork is sealed with protective varnish and heat-set to resist wash fading.</p>
+              <div class="admin-subbox">
+                <h4 class="sub-heading" style="margin-bottom: 12px;">Manage Store Garments</h4>
+                <div id="adminProductList"></div>
               </div>
             </div>
           </div>
@@ -411,7 +754,89 @@
       </div>
     </section>
 
-    <!-- COMMISSION WORKFLOW & BRAND IDENTITY -->
+    <!-- SINGLE-PIECE PROCESS SHOWCASE (Cosmic Piece Only, Near End of Page) -->
+    <section id="process" class="section denim-white seam-top">
+      <div class="container">
+        <div class="single-process-grid">
+          <div>
+            <span class="eyebrow">Before &amp; After · Cosmic Example</span>
+            <h2 class="sub-heading" style="margin-bottom: 14px;">Celestial Orbit Flares</h2>
+
+            <div class="compare-viewport" id="compareViewport">
+              <img src="assets/images/celestial-wip-tape.jpg" alt="Taped mid-indigo flare denim prior to painting">
+              <div class="compare-after-layer" id="compareAfterLayer">
+                <img src="assets/images/celestial-final.jpg" alt="Finished Celestial Orbit hand-painted indigo flare jeans">
+              </div>
+              <div class="compare-divider" id="compareDivider"></div>
+              <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
+              <span class="compare-label before">Taped Denim</span>
+              <span class="compare-label after">Sealed Art</span>
+              <input type="range" min="5" max="95" value="50" class="compare-range" id="compareRange" aria-label="Slide to compare taped denim and finished cosmic artwork">
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">Studio Painting Method</span>
+            <h2 class="section-heading">How Every Piece Is Painted (Celestial Orbit Showcase)</h2>
+            <p class="body-copy">
+              Every custom garment follows the same core studio method, shifting slightly based on fabric wash and motif detail. Below is the progression on our Celestial Orbit Flares from tape prep to sealed wear.
+            </p>
+
+            <div class="cosmic-steps-grid">
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-wip-tape.jpg" alt="Masking tape seam framing on indigo flare jeans" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Tape Framing</h3>
+                  <p class="cosmic-step-desc">Window taped cleanly beside the vertical seam.</p>
+                </div>
+              </div>
+
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-wip-outline.jpg" alt="Geometric planetary circles painted in white" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Shape Outlines</h3>
+                  <p class="cosmic-step-desc">Spaced planetary spheres painted with a fine brush.</p>
+                </div>
+              </div>
+
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-wip-brushes.jpg" alt="Solar rays and planet ring brushwork on indigo jeans" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Fine Brushwork</h3>
+                  <p class="cosmic-step-desc">Solar rays, Saturn rings, and surface textures added.</p>
+                </div>
+              </div>
+
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-wip-preseal.jpg" alt="Completed cosmic motif before tape removal" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Detail &amp; Stars</h3>
+                  <p class="cosmic-step-desc">Starlight dots filled before removing masking tape.</p>
+                </div>
+              </div>
+
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-closeup.jpg" alt="Close-up of cured white cosmic artwork on indigo denim" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Varnish &amp; Heat Set</h3>
+                  <p class="cosmic-step-desc">Sealed and heat-cured for manual cold washing.</p>
+                </div>
+              </div>
+
+              <div class="cosmic-step-card">
+                <img src="assets/images/celestial-final.jpg" alt="Finished Celestial Orbit flare jeans" loading="lazy">
+                <div class="cosmic-step-body">
+                  <h3 class="cosmic-step-title">Ready Garment</h3>
+                  <p class="cosmic-step-desc">Finished custom denim ready to wear.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW, BRAND & FAQS -->
     <section id="how-it-works" class="section denim-ash seam-top">
       <div class="container">
         <div class="section-header centered">
@@ -473,8 +898,8 @@
                 <p>Protective varnish and heat-setting keep artwork flexible and wash-safe under gentle hand washing.</p>
               </div>
               <div class="brand-spec-item">
-                <h3>Complete Process Proof</h3>
-                <p>Every finished garment displays its full progression from raw layout to sealed delivery.</p>
+                <h3>Direct Reference Uploads</h3>
+                <p>Attach inspiration images directly inside your order brief for exact placement alignment.</p>
               </div>
               <div class="brand-spec-item">
                 <h3>Direct Studio Contact</h3>
@@ -582,335 +1007,6 @@
         </div>
       </div>
     </section>
-
-    <!-- VISIBLE LOGIN PAGE & ADMIN EDITABLE STUDIO -->
-    <section id="login" class="section denim-ash seam-top">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Account Portal</span>
-          <h2 class="section-heading">Client &amp; Admin Login</h2>
-          <p class="body-copy">
-            Clients sign in with their email address only. Studio Admin login unlocks the editable product catalog and storefront controls.
-          </p>
-        </div>
-
-        <div class="login-grid">
-          <div class="login-card">
-            <div class="login-role-tabs" role="group" aria-label="Choose login type">
-              <button type="button" class="role-tab-btn active" id="clientRoleTab">Client Login (Email Only)</button>
-              <button type="button" class="role-tab-btn" id="adminRoleTab">Admin Login</button>
-            </div>
-
-            <!-- Client Login (Email Only) -->
-            <form id="clientLoginForm" novalidate>
-              <div class="field">
-                <label for="clientLoginEmail">Email Address</label>
-                <input type="email" id="clientLoginEmail" placeholder="you@example.com" required>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Continue with Email</button>
-              <p style="font-size: 13px; color: var(--color-muted); margin: 12px 0 0;">
-                Clients sign in using email only. No password is needed. Your email will auto-fill into orders.
-              </p>
-            </form>
-
-            <!-- Admin Login (Admin Only) -->
-            <form id="adminLoginForm" style="display: none;" novalidate>
-              <div class="field">
-                <label for="adminLoginEmail">Admin Email</label>
-                <input type="email" id="adminLoginEmail" placeholder="okamimeam@gmail.com" required>
-              </div>
-              <div class="field">
-                <label for="adminLoginPasscode">Admin Passcode</label>
-                <input type="password" id="adminLoginPasscode" placeholder="Enter admin studio passcode" required>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin Studio</button>
-            </form>
-
-            <div class="auth-error" id="authErrorMsg" role="alert"></div>
-          </div>
-
-          <div class="session-status-card">
-            <span class="session-pill" id="sessionRoleBadge">NOT SIGNED IN</span>
-            <h3 class="sub-heading" id="sessionHeading">Guest Mode</h3>
-            <p class="body-copy" id="sessionDesc">
-              Sign in with your email to save your customer details on orders, or sign in as Studio Admin to add and edit products, prices, and New Arrivals.
-            </p>
-            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-outline-dark btn-sm" id="logoutBtn" style="display: none;">Sign Out</button>
-              <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ADMIN ONLY EDITABLE AREA -->
-        <div class="admin-studio-panel" id="adminStudioPanel">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--color-hairline); padding-bottom: 18px;">
-            <div>
-              <span class="signal-badge">ADMIN ACCESS ACTIVE</span>
-              <h3 class="section-heading" style="margin-top: 8px; font-size: 26px;">Studio Editable Control Panel</h3>
-            </div>
-            <button type="button" class="btn btn-outline-dark btn-sm" id="adminResetCatalogBtn">Reset Default Products</button>
-          </div>
-
-          <div class="admin-grid">
-            <!-- Add or Edit Product Form -->
-            <div class="admin-subbox">
-              <h4 class="sub-heading" id="adminFormHeading" style="margin-bottom: 16px;">Add or Edit Garment</h4>
-              <form id="adminProductForm" novalidate>
-                <input type="hidden" id="adminEditId" value="">
-
-                <div class="field">
-                  <label for="adminTitle">Garment Title</label>
-                  <input type="text" id="adminTitle" maxlength="80" placeholder="e.g., Denim Wave Jacket" required>
-                </div>
-
-                <div class="form-row">
-                  <div class="field">
-                    <label for="adminGarmentType">Garment Type</label>
-                    <select id="adminGarmentType">
-                      <option value="Denim Jacket">Denim Jacket</option>
-                      <option value="Denim Jeans">Denim Jeans</option>
-                      <option value="Other Suitable Clothing">Other Clothing</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="adminPrice">Price (PKR)</label>
-                    <select id="adminPrice">
-                      <option value="500">500 PKR</option>
-                      <option value="1000">1000 PKR</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="field">
-                    <label for="adminWash">Denim Wash</label>
-                    <select id="adminWash">
-                      <option value="Classic Blue Denim">Classic Blue Denim</option>
-                      <option value="Light Grey / Acid Wash">Light Grey / Acid Wash</option>
-                      <option value="Deep Indigo Denim">Deep Indigo Denim</option>
-                      <option value="Jet Black Denim">Jet Black Denim</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="adminTheme">Theme</label>
-                    <input type="text" id="adminTheme" maxlength="40" value="Custom Artwork">
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="field">
-                    <label for="adminBadge">Badge</label>
-                    <select id="adminBadge">
-                      <option value="NEW IN">NEW IN</option>
-                      <option value="CUSTOM">CUSTOM</option>
-                      <option value="SEALED">SEALED</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="adminNewArrival">Show in New Arrivals</label>
-                    <select id="adminNewArrival">
-                      <option value="yes">Yes</option>
-                      <option value="no">No</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="adminImagePreset">Product Image (Preset or Upload)</label>
-                  <select id="adminImagePreset">
-                    <option value="assets/images/jellyfish-final.jpg">Kurage Jellyfish Jacket</option>
-                    <option value="assets/images/spidey-final.jpg">Anansi &amp; Spidey Jeans</option>
-                    <option value="assets/images/sunflower-final.jpg">Golden Sunflower Flares</option>
-                    <option value="assets/images/celestial-final.jpg">Celestial Orbit Flares</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="adminImageFile">Or Upload Image File</label>
-                  <input type="file" id="adminImageFile" accept="image/*" style="padding: 8px;">
-                </div>
-
-                <div class="field">
-                  <label for="adminDesc">Detailed Piece Description</label>
-                  <textarea id="adminDesc" rows="3" maxlength="320" placeholder="Describe fabric, paint layers, placement, and finish..."></textarea>
-                </div>
-
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <button type="submit" class="btn btn-primary btn-sm" id="adminSaveBtn">Save Garment</button>
-                  <button type="button" class="btn btn-outline-dark btn-sm" id="adminClearFormBtn">Cancel Edit</button>
-                </div>
-              </form>
-            </div>
-
-            <!-- Manage Existing Products & Studio Notice -->
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-              <div class="admin-subbox">
-                <h4 class="sub-heading" style="margin-bottom: 12px;">Edit Hero Notice Banner</h4>
-                <div class="field">
-                  <label for="adminNoticeInput">Top Announcement Text</label>
-                  <input type="text" id="adminNoticeInput" maxlength="140">
-                </div>
-                <button type="button" class="btn btn-primary btn-sm" id="adminSaveNoticeBtn">Update Notice</button>
-              </div>
-
-              <div class="admin-subbox">
-                <h4 class="sub-heading" style="margin-bottom: 12px;">Manage Store Garments</h4>
-                <div id="adminProductList"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMISSION / PLACE ORDER SECTION (JazzCash & EasyPaisa Only) -->
-    <section id="commission" class="section denim-indigo seam-top">
-      <div class="container">
-        <div class="section-header centered">
-          <span class="eyebrow">Place Your Order</span>
-          <h2 class="section-heading">Order &amp; Commission Builder</h2>
-          <p class="body-copy">
-            Choose a ready article or build a custom piece, select JazzCash or EasyPaisa, and send your order directly to our Lahore studio.
-          </p>
-        </div>
-
-        <div class="order-grid">
-          <form class="form-card" id="commissionForm" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="clientName">Your Name</label>
-                <input type="text" id="clientName" maxlength="60" placeholder="e.g., Ayesha Khan">
-              </div>
-              <div class="field">
-                <label for="clientEmail">Your Email</label>
-                <input type="email" id="clientEmail" maxlength="80" placeholder="you@example.com">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="clientCity">City / Area</label>
-                <input type="text" id="clientCity" maxlength="60" value="Lahore, Pakistan">
-              </div>
-              <div class="field">
-                <label for="selectedArticlePrice">Estimated Article Price</label>
-                <select id="selectedArticlePrice">
-                  <option value="500 PKR">500 PKR</option>
-                  <option value="1000 PKR">1000 PKR</option>
-                  <option value="Quote Based on Custom Detail">Quote Based on Custom Detail</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="garmentType">Garment Type</label>
-                <select id="garmentType">
-                  <option value="Denim Jeans">Denim Jeans</option>
-                  <option value="Denim Jacket">Denim Jacket</option>
-                  <option value="Other Suitable Clothing">Other Clothing</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="denimWash">Denim Wash</label>
-                <select id="denimWash">
-                  <option value="Classic Blue Denim">Classic Blue Denim</option>
-                  <option value="Light Grey / Acid Wash">Light Grey / Acid Wash</option>
-                  <option value="Deep Indigo Denim">Deep Indigo Denim</option>
-                  <option value="Jet Black Denim">Jet Black Denim</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="primaryTheme">Artwork Theme</label>
-                <select id="primaryTheme">
-                  <option value="Cosmic / Celestial">Cosmic / Celestial</option>
-                  <option value="Floral &amp; Botanical">Floral &amp; Botanical</option>
-                  <option value="Abstract">Abstract</option>
-                  <option value="Landscape">Landscape</option>
-                  <option value="Pocket Paint">Pocket Paint</option>
-                  <option value="Motifs">Motifs</option>
-                  <option value="Music Theme">Music Theme</option>
-                  <option value="Cybersigilism">Cybersigilism</option>
-                  <option value="Characters">Characters</option>
-                  <option value="Doodle">Doodle</option>
-                  <option value="Pattern">Pattern</option>
-                  <option value="Kanji &amp; Calligraphy">Kanji &amp; Calligraphy</option>
-                  <option value="Gothic &amp; Graphic">Gothic &amp; Graphic</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="artworkPlacement">Placement</label>
-                <select id="artworkPlacement">
-                  <option value="Single Leg / Pocket Motif">Single Leg / Pocket</option>
-                  <option value="Full Back Panel (Jacket)">Full Back Panel</option>
-                  <option value="Wrap-Around / Multi-Section">Multi-Section</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field" style="margin-bottom: 14px;">
-              <span class="field-label">Payment Method</span>
-              <div class="payment-tabs" role="group" aria-label="Choose payment method">
-                <button type="button" class="payment-btn active" data-payment="JazzCash">JazzCash</button>
-                <button type="button" class="payment-btn" data-payment="EasyPaisa">EasyPaisa</button>
-              </div>
-            </div>
-
-            <div id="formSelectedThemesWrap" style="display: none; margin-bottom: 16px;">
-              <span class="field-label" style="display: block; margin-bottom: 6px;">Added Themes (click to remove)</span>
-              <div class="selected-themes-box" id="formSelectedThemes"></div>
-            </div>
-
-            <div class="field" style="margin-bottom: 14px;">
-              <label for="designIdea">Artwork Description</label>
-              <textarea id="designIdea" rows="4" maxlength="500" placeholder="Describe your order or custom design idea..."></textarea>
-            </div>
-
-            <button type="button" class="btn btn-outline-dark btn-sm" id="resetFormBtn">Reset Form</button>
-          </form>
-
-          <div class="summary-card">
-            <span class="eyebrow" style="margin-bottom: 6px;">Live Order Summary</span>
-            <h3 class="sub-heading">Ready-to-Send Order</h3>
-
-            <div class="brief-preview" id="briefPreview"></div>
-
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <a id="whatsappOrderBtn" href="https://wa.me/923214149899" target="_blank" rel="noopener noreferrer" class="btn btn-order-bright" style="width: 100%;">
-                Place Order via WhatsApp (0321-4149899)
-              </a>
-              <button type="button" id="copyBriefBtn" class="btn btn-outline-dark" style="width: 100%;">
-                Copy Order for Instagram DM (@okamimeam)
-              </button>
-              <a id="emailOrderBtn" href="mailto:okamimeam@gmail.com" class="btn btn-outline-dark" style="width: 100%;">
-                Send Order via Email (okamimeam@gmail.com)
-              </a>
-            </div>
-
-            <div class="toast" id="copyToast" role="status">Order copied. Paste directly into @okamimeam on Instagram.</div>
-
-            <div class="channel-links">
-              <a class="channel-link" href="https://instagram.com/okamimeam" target="_blank" rel="noopener noreferrer">
-                <span>Instagram · @okamimeam</span>
-                <span>Message</span>
-              </a>
-              <a class="channel-link" href="tel:+923214149899">
-                <span>Phone &amp; WhatsApp · 03214149899</span>
-                <span>Call</span>
-              </a>
-              <a class="channel-link" href="mailto:okamimeam@gmail.com">
-                <span>Email · okamimeam@gmail.com</span>
-                <span>Write</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- THREE-COLUMN FOOTER -->
@@ -920,20 +1016,20 @@
         <div class="footer-col">
           <h2>Explore</h2>
           <ul class="footer-links">
+            <li><a href="#explore-search">Search Styles &amp; Articles</a></li>
             <li><a href="#new-arrivals">New Arrivals</a></li>
             <li><a href="#collection">Painted Collection</a></li>
             <li><a href="#styles">Custom Painting Themes</a></li>
-            <li><a href="#split-categories">Denim Jackets &amp; Jeans</a></li>
-            <li><a href="#process">Studio Process</a></li>
+            <li><a href="#process">Cosmic Artwork Process</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h2>Account &amp; Orders</h2>
           <ul class="footer-links">
+            <li><a href="#cart">Shopping Cart</a></li>
             <li><a href="#login">Client &amp; Admin Login</a></li>
             <li><a href="#commission">Place Order</a></li>
-            <li><a href="#how-it-works">How Commissions Work</a></li>
             <li><a href="#faqs">Washing &amp; Heat-Set FAQs</a></li>
             <li><span>JazzCash &amp; EasyPaisa Accepted</span></li>
           </ul>
@@ -957,23 +1053,15 @@
     </div>
   </footer>
 
-  <!-- CHRONOLOGICAL PROCESS MODAL -->
+  <!-- PRODUCT DETAIL MODAL (Finished Garment Details + Add to Cart + Place Order) -->
   <div class="modal-backdrop" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close process viewer">&times;</button>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close product details">&times;</button>
       <div class="modal-grid">
         <div>
           <div class="modal-main-wrap">
             <img id="modalMainImg" class="modal-main-img" src="" alt="">
           </div>
-
-          <div class="modal-stage-controls">
-            <button type="button" class="btn btn-outline-dark btn-sm" id="modalPrevStageBtn">Previous Stage</button>
-            <span id="modalStageCounter" style="font-family: var(--font-mono); font-size: 12px; font-weight: 500;">Process View</span>
-            <button type="button" class="btn btn-outline-dark btn-sm" id="modalNextStageBtn">Next Stage</button>
-          </div>
-
-          <div class="modal-stages" id="modalStages"></div>
         </div>
 
         <div>
@@ -984,12 +1072,11 @@
           <h2 class="section-heading" id="modalTitle" style="margin-top: 12px; font-size: 26px;">Piece Title</h2>
           <p class="body-copy" id="modalDesc" style="margin-top: 10px; font-size: 15px;"></p>
 
-          <div class="modal-stage-note" id="modalStageNote"></div>
-
           <div class="modal-specs" id="modalSpecs"></div>
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-order-bright btn-sm" id="modalCommissionBtn">Place Order for Piece</button>
+            <button type="button" class="btn btn-order-bright btn-sm" id="modalCommissionBtn">Place Order</button>
+            <button type="button" class="btn btn-primary btn-sm" id="modalAddToCartBtn">Add to Cart</button>
             <button type="button" class="btn btn-outline-dark btn-sm" id="modalFullscreenBtn">Fullscreen View</button>
             <button type="button" class="btn btn-outline-dark btn-sm" id="modalDoneBtn">Close</button>
           </div>
