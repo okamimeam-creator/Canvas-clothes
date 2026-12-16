@@ -1,0 +1,10 @@
+# Raw unrefined source screenshots & working docs kept locally only
+WhatsApp Image*.jpeg
+*.docx
+prompt.md
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
