@@ -668,7 +668,8 @@ a {
 .hero-tile-frame {
   width: 100%;
   aspect-ratio: 9 / 15;
-  background: var(--color-studio-plaster);
+  /* Letterbox area around the jacket photo: keep warm white-beige in every theme. */
+  background: #f2efe7 !important;
   overflow: hidden;
 }
 
@@ -2959,12 +2960,8 @@ html[data-theme="dark"] #adminStudioPanel .btn-order-bright {
 }
 
 
-/* Keep letterboxed garment photos on the same neutral studio backdrop in dark mode. */
-html[data-theme="dark"] .hero-tile-frame {
-  background: #e6e4df;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .hero-tile-frame {
-    background: #e6e4df;
-  }
+/* Keep the jacket's letterbox area warm white-beige in both dark-mode variants. */
+html[data-theme="dark"] .hero-tile-frame,
+html:not([data-theme]) .hero-tile-frame {
+  background: #f2efe7 !important;
 }
