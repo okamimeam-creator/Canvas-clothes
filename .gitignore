@@ -8,3 +8,11 @@ prompt.md
 Thumbs.db
 desktop.ini
 *.log
+
+# Secrets / tokens
+.env
+.env.*
+*.token
+*token*.txt
+*.pat
+node_modules/

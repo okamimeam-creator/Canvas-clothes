@@ -35,7 +35,6 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#explore-search">Search</a>
         <a href="#new-arrivals">New Arrivals</a>
         <a href="#collection">Collection</a>
         <a href="#styles">Themes</a>
@@ -44,6 +43,7 @@
       </nav>
 
       <div class="header-cta-group">
+        <a href="#explore-search" class="nav-search-btn" id="headerSearchBtn">Search</a>
         <a href="#cart" class="nav-login-btn" id="headerCartBtn">Cart (0)</a>
         <a href="#login" class="nav-login-btn" id="headerLoginBtn">Login</a>
         <a href="#commission" class="nav-order-btn">Place Order</a>
@@ -80,7 +80,7 @@
     <section id="top" class="hero-editorial denim-black">
       <div class="container">
         <div class="hero-notice-bar" id="studioNoticeBar">
-          <span id="studioNoticeText">Lahore Studio Open: Custom painted jeans &amp; jackets. Payments via JazzCash or EasyPaisa.</span>
+          <span id="studioNoticeText">Studio Open: Custom hand-painted jeans &amp; jackets, made to order.</span>
           <a href="#commission" style="text-decoration: underline; font-weight: 600;">Place Order Now</a>
         </div>
 
@@ -89,17 +89,17 @@
             <span class="hero-kicker">Lahore, Pakistan · Custom Hand-Painted Denim</span>
             <h1 class="display-heading">Hand-painted jeans and jackets built to be worn.</h1>
             <p class="hero-subline">
-              Send your denim jacket or jeans within Lahore and have your chosen artwork painted by hand with fabric and acrylic paints, then sealed with varnish and heat-cured for manual washing.
+              Send your denim jacket or jeans, or pick a new piece, and have your chosen artwork painted by hand with fabric and acrylic paints, then sealed with varnish and heat-cured for manual washing.
             </p>
             <div class="hero-actions">
-              <a href="#commission" class="btn btn-order-bright">Place Order Now</a>
-              <a href="#new-arrivals" class="btn btn-ghost">View New Arrivals</a>
-              <a href="#login" class="btn btn-ghost">Client / Admin Login</a>
+              <a href="#commission" class="btn btn-order-bright">Order Now</a>
+              <a href="#new-arrivals" class="btn btn-ghost">New Arrivals</a>
+              <a href="#explore-search" class="btn btn-search-hero" id="heroSearchBtn">Search</a>
             </div>
             <div class="hero-facts">
               <span>Fabric &amp; acrylic paints</span>
               <span>Varnished and heat-set</span>
-              <span>JazzCash &amp; EasyPaisa accepted</span>
+              <span>Painted to order</span>
             </div>
           </div>
 
@@ -191,6 +191,24 @@
             <button type="button" class="filter-tab" data-filter="botanical">Floral &amp; Cosmic</button>
             <button type="button" class="filter-tab" data-filter="graphic">Motifs &amp; Graphic</button>
           </div>
+        </div>
+
+        <div class="catalog-controls" id="catalogControls">
+          <div class="chip-group" id="colorFilter" role="group" aria-label="Filter by denim color">
+            <span class="chip-label">Denim</span>
+            <button type="button" class="chip active" data-color="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-color="white" aria-pressed="false"><i class="swatch swatch-white"></i>White</button>
+            <button type="button" class="chip" data-color="blue" aria-pressed="false"><i class="swatch swatch-blue"></i>Blue</button>
+            <button type="button" class="chip" data-color="black" aria-pressed="false"><i class="swatch swatch-black"></i>Black</button>
+          </div>
+          <label class="sort-wrap" for="priceSort">
+            <span class="chip-label">Sort</span>
+            <select id="priceSort" class="sort-select">
+              <option value="default">Featured</option>
+              <option value="asc">Price: Low to High</option>
+              <option value="desc">Price: High to Low</option>
+            </select>
+          </label>
         </div>
 
         <div class="gallery-grid" id="galleryGrid"></div>

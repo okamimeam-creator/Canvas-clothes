@@ -13,8 +13,9 @@ const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
 const ADMIN_EMAIL = 'okamimeam@gmail.com';
 const ADMIN_PASSCODE_SHA256 = '19436af72f995980aba0b6a0b601f4142d53ef6f769f5efc8de795769b8ed884';
 
+const DEFAULT_PRICES = { jellyfish: 1000, celestial: 1000, spidey: 500, sunflower: 500 };
 function randomDummyPrice() {
-  return Math.random() < 0.5 ? 500 : 1000;
+  return 500;
 }
 
 const DEFAULT_ARTWORKS = [
@@ -176,7 +177,7 @@ function loadCatalog() {
   }
   const initial = DEFAULT_ARTWORKS.map((item) => ({
     ...item,
-    price: randomDummyPrice()
+    price: DEFAULT_PRICES[item.id] || item.price
   }));
   writeJson(STORAGE_CATALOG_KEY, initial);
   return initial;
@@ -186,7 +187,15 @@ let catalog = loadCatalog();
 let cart = readJson(STORAGE_CART_KEY, []);
 let cartStats = readJson(STORAGE_CART_STATS_KEY, {});
 let studioOrders = readJson(STORAGE_ORDERS_KEY, []);
-let currentSession = readJson(STORAGE_SESSION_KEY, { role: 'guest', email: '' });
+function normalizeSession(s) {
+  const guest = { role: 'guest', email: '' };
+  if (!s || typeof s !== 'object') return guest;
+  const email = String(s.email || '').toLowerCase();
+  if (s.role === 'admin') return email === ADMIN_EMAIL ? { role: 'admin', email } : guest;
+  if (s.role === 'client' && email && email !== ADMIN_EMAIL && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { role: 'client', email };
+  return guest;
+}
+let currentSession = normalizeSession(readJson(STORAGE_SESSION_KEY, null));
 
 function getArtworkById(id) {
   return catalog.find((item) => item.id === id) || null;
@@ -462,6 +471,8 @@ function startOrderForPiece(piece) {
 const newArrivalsGrid = document.getElementById('newArrivalsGrid');
 const galleryGrid = document.getElementById('galleryGrid');
 let activeCollectionFilter = 'all';
+let activeColorFilter = 'all';
+let activePriceSort = 'default';
 
 function renderNewArrivals() {
   if (!newArrivalsGrid) return;
@@ -576,14 +587,41 @@ function renderNewArrivals() {
   });
 }
 
+function getDenimColor(piece) {
+  if (piece.denimColor) return piece.denimColor;
+  const w = `${piece.wash || ''}`.toLowerCase();
+  if (/black/.test(w)) return 'black';
+  if (/white|grey|gray|acid|light/.test(w)) return 'white';
+  return 'blue';
+}
+
+function getVisibleCatalog() {
+  const list = catalog.filter((p) =>
+    (activeCollectionFilter === 'all' || (p.tags || []).includes(activeCollectionFilter)) &&
+    (activeColorFilter === 'all' || getDenimColor(p) === activeColorFilter));
+  if (activePriceSort === 'asc') list.sort((a, b) => a.price - b.price);
+  if (activePriceSort === 'desc') list.sort((a, b) => b.price - a.price);
+  return list;
+}
+
 function renderCollectionGrid() {
   if (!galleryGrid) return;
   galleryGrid.textContent = '';
 
-  catalog.forEach((piece) => {
+  const visible = getVisibleCatalog();
+  if (visible.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'gallery-empty';
+    empty.setAttribute('role', 'status');
+    empty.textContent = 'No pieces match these filters yet. Try another color or category.';
+    galleryGrid.appendChild(empty);
+    return;
+  }
+
+  visible.forEach((piece) => {
     const imgSrc = getArtworkImage(piece);
     const tags = piece.tags || [];
-    const show = activeCollectionFilter === 'all' || tags.includes(activeCollectionFilter);
+    const show = true;
 
     const card = document.createElement('article');
     card.className = `art-card${show ? '' : ' hidden-card'}`;
@@ -820,6 +858,23 @@ function applyCollectionFilter(filter) {
 
 document.querySelectorAll('.filter-tab').forEach((tab) => {
   tab.addEventListener('click', () => applyCollectionFilter(tab.dataset.filter));
+});
+
+document.querySelectorAll('#colorFilter .chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    activeColorFilter = chip.dataset.color;
+    document.querySelectorAll('#colorFilter .chip').forEach((c) => {
+      const on = c === chip;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    renderCollectionGrid();
+  });
+});
+
+document.getElementById('priceSort')?.addEventListener('change', (e) => {
+  activePriceSort = e.target.value;
+  renderCollectionGrid();
 });
 
 document.querySelectorAll('[data-jump-filter]').forEach((tile) => {
@@ -1213,10 +1268,37 @@ adminLoginForm?.addEventListener('submit', async (e) => {
   updateCommissionBrief();
 });
 
-logoutBtn?.addEventListener('click', () => {
+function signOut() {
+  const wasAdmin = currentSession.role === 'admin';
   currentSession = { role: 'guest', email: '' };
   writeJson(STORAGE_SESSION_KEY, currentSession);
+  cart = [];
+  writeJson(STORAGE_CART_KEY, cart);
+  [clientLoginEmail, adminLoginEmail, adminLoginPasscode,
+    document.getElementById('clientEmail'), cartCustomerEmail,
+    document.getElementById('cartCustomerName')].forEach((el) => { if (el) el.value = ''; });
+  ['adminProductList', 'adminCartStatsList', 'adminOrdersList'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '';
+  });
+  showAuthError('');
+  setLoginRoleTab(wasAdmin ? 'admin' : 'client');
   renderSessionUI();
+  renderCart();
+  updateCommissionBrief();
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  history.replaceState(null, '', window.location.pathname);
+}
+
+logoutBtn?.addEventListener('click', signOut);
+
+// Keep every open tab in sync when another tab signs in or out.
+window.addEventListener('storage', (e) => {
+  if (e.key !== STORAGE_SESSION_KEY && e.key !== STORAGE_CART_KEY) return;
+  currentSession = normalizeSession(readJson(STORAGE_SESSION_KEY, null));
+  cart = readJson(STORAGE_CART_KEY, []);
+  renderSessionUI();
+  renderCart();
 });
 
 /* ---------- Admin Analytics: Cart Counts & Customer Orders ---------- */
@@ -1348,7 +1430,7 @@ let uploadedDataUrl = '';
 function loadStudioNotice() {
   try {
     const saved = localStorage.getItem(STORAGE_NOTICE_KEY);
-    if (saved) studioNoticeText.textContent = saved;
+    if (saved && !/lahore|jazzcash|easypaisa/i.test(saved)) studioNoticeText.textContent = saved;
   } catch {
     // ignore
   }
@@ -1713,3 +1795,10 @@ updateCommissionBrief();
 setTimeout(() => {
   moveFilterIndicator(document.querySelector('.filter-tab.active'));
 }, 60);
+
+/* ---------- Search buttons: jump to and focus the search field ---------- */
+['headerSearchBtn', 'heroSearchBtn'].forEach((id) => {
+  document.getElementById(id)?.addEventListener('click', () => {
+    setTimeout(() => document.getElementById('siteSearchInput')?.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 450);
+  });
+});
