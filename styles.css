@@ -2414,3 +2414,147 @@ html[data-theme="dark"] .btn-email-contact {
 .session-status-card > div[style*="margin-top: 20px"] .btn {
   flex: 1 1 auto;
 }
+
+
+/* Theme control: clear, recognizable icon button; cycles Device / Light / Dark */
+.theme-cycle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 88px;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: 600 12px/1 var(--font-body);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.theme-cycle-btn:hover {
+  background: rgba(127, 170, 215, .18);
+  transform: translateY(-1px);
+}
+.theme-cycle-btn:focus-visible {
+  outline: 3px solid #75baff;
+  outline-offset: 3px;
+}
+.theme-cycle-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+.mobile-theme-cycle {
+  width: 100%;
+  justify-content: center;
+  min-height: 46px;
+}
+
+/* Admin dashboard: stronger contrast and a distinct top heading in dark mode */
+html[data-theme="dark"] .admin-studio-panel {
+  background: #101c2a;
+  color: #f4f8ff;
+  border: 1px solid #54799d;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .28);
+}
+html[data-theme="dark"] .admin-studio-panel > div:first-child {
+  background: linear-gradient(115deg, #1b3550, #17283b);
+  border: 1px solid #456987;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: -8px -8px 22px;
+}
+html[data-theme="dark"] .admin-studio-panel .section-heading,
+html[data-theme="dark"] .admin-studio-panel .sub-heading,
+html[data-theme="dark"] .admin-studio-panel h4,
+html[data-theme="dark"] .admin-studio-panel h3 {
+  color: #f5f9ff;
+}
+html[data-theme="dark"] .admin-studio-panel .signal-badge {
+  color: #d9efff;
+  background: #244d70;
+  border-color: #6aa7d8;
+}
+html[data-theme="dark"] .admin-studio-panel .admin-orders-section,
+html[data-theme="dark"] .admin-studio-panel .admin-subbox {
+  background: #192a3c;
+  border-color: #45617c;
+  color: #eaf2fb;
+}
+html[data-theme="dark"] .admin-studio-panel .admin-order-card {
+  background: #22364b;
+  border-color: #526e89;
+  color: #f2f7ff;
+}
+html[data-theme="dark"] .admin-studio-panel .admin-item-row,
+html[data-theme="dark"] .admin-studio-panel p,
+html[data-theme="dark"] .admin-studio-panel label,
+html[data-theme="dark"] .admin-studio-panel small {
+  color: #d3dfec;
+}
+html[data-theme="dark"] .admin-studio-panel input,
+html[data-theme="dark"] .admin-studio-panel select,
+html[data-theme="dark"] .admin-studio-panel textarea {
+  color: #f4f8ff;
+  background: #101c2a;
+  border-color: #5a7895;
+}
+html[data-theme="dark"] .admin-studio-panel input::placeholder,
+html[data-theme="dark"] .admin-studio-panel textarea::placeholder {
+  color: #a8bbce;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .admin-studio-panel {
+    background: #101c2a;
+    color: #f4f8ff;
+    border: 1px solid #54799d;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .28);
+  }
+  html:not([data-theme]) .admin-studio-panel > div:first-child {
+    background: linear-gradient(115deg, #1b3550, #17283b);
+    border: 1px solid #456987;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: -8px -8px 22px;
+  }
+  html:not([data-theme]) .admin-studio-panel .section-heading,
+  html:not([data-theme]) .admin-studio-panel .sub-heading,
+  html:not([data-theme]) .admin-studio-panel h4,
+  html:not([data-theme]) .admin-studio-panel h3 { color: #f5f9ff; }
+  html:not([data-theme]) .admin-studio-panel .signal-badge {
+    color: #d9efff;
+    background: #244d70;
+    border-color: #6aa7d8;
+  }
+  html:not([data-theme]) .admin-studio-panel .admin-orders-section,
+  html:not([data-theme]) .admin-studio-panel .admin-subbox {
+    background: #192a3c;
+    border-color: #45617c;
+    color: #eaf2fb;
+  }
+  html:not([data-theme]) .admin-studio-panel .admin-order-card {
+    background: #22364b;
+    border-color: #526e89;
+    color: #f2f7ff;
+  }
+  html:not([data-theme]) .admin-studio-panel .admin-item-row,
+  html:not([data-theme]) .admin-studio-panel p,
+  html:not([data-theme]) .admin-studio-panel label,
+  html:not([data-theme]) .admin-studio-panel small { color: #d3dfec; }
+  html:not([data-theme]) .admin-studio-panel input,
+  html:not([data-theme]) .admin-studio-panel select,
+  html:not([data-theme]) .admin-studio-panel textarea {
+    color: #f4f8ff;
+    background: #101c2a;
+    border-color: #5a7895;
+  }
+  html:not([data-theme]) .admin-studio-panel input::placeholder,
+  html:not([data-theme]) .admin-studio-panel textarea::placeholder { color: #a8bbce; }
+}
