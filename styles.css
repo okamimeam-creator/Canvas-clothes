@@ -3041,113 +3041,52 @@ html:not([data-theme]) .hero-tile-frame {
 }
 
 
-/* Compact brand lockup: circular hanger/brush emblem with a clear wordmark and tagline. */
-.brand-lockup,
-.admin-brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
+/* Uploaded full brand lockup in the persistent dashboard/site header. */
+.brand-lockup {
   flex-shrink: 0;
-  min-width: 0;
-  text-decoration: none;
 }
-.brand-icon-crop {
-  position: relative;
+.brand-logo-image {
   display: block;
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #fff;
+  width: auto;
+  height: 62px;
+  max-width: min(230px, 42vw);
+  object-fit: contain;
+  object-position: left center;
 }
-.brand-icon-crop img {
-  position: absolute;
-  display: block;
-  width: 149px;
-  height: 149px;
-  max-width: none;
-  left: -45px;
-  top: -34px;
-  object-fit: fill;
+@media (max-width: 640px) {
+  .brand-logo-image {
+    height: 48px;
+    max-width: min(176px, 44vw);
+  }
 }
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  line-height: 1.05;
-}
-.brand-name {
-  color: var(--color-ink, #18364c);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(18px, 2vw, 25px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-.brand-tagline {
-  margin-top: 5px;
-  color: var(--color-muted, #6b8290);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 12px;
-  font-style: italic;
-  letter-spacing: 0.015em;
-  white-space: nowrap;
-}
+
+
+/* Official brand logo in the admin dashboard header. */
 .admin-dashboard-heading {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   min-width: 0;
-  flex-wrap: wrap;
 }
-.admin-brand-icon {
-  width: 54px;
-  height: 54px;
-  flex-basis: 54px;
-}
-.admin-brand-icon img {
-  width: 139px;
-  height: 139px;
-  left: -42px;
-  top: -32px;
+.admin-dashboard-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--color-hairline);
 }
 .admin-dashboard-heading-copy {
   min-width: 0;
 }
-@media (max-width: 640px) {
-  .brand-icon-crop {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
+@media (max-width: 560px) {
+  .admin-dashboard-heading {
+    gap: 12px;
   }
-  .brand-icon-crop img {
-    width: 123px;
-    height: 123px;
-    left: -37px;
-    top: -28px;
-  }
-  .brand-lockup,
-  .admin-brand-lockup {
-    gap: 8px;
-  }
-  .brand-name {
-    font-size: 18px;
-  }
-  .brand-tagline {
-    font-size: 10px;
-    margin-top: 4px;
-  }
-  .admin-brand-icon {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
-  }
-  .admin-brand-icon img {
-    width: 118px;
-    height: 118px;
-    left: -36px;
-    top: -27px;
+  .admin-dashboard-logo {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
   }
 }
