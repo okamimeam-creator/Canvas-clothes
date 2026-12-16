@@ -431,6 +431,10 @@
                 <label for="clientEmail">Your Email</label>
                 <input type="email" id="clientEmail" maxlength="80" placeholder="you@example.com">
               </div>
+              <div class="field">
+                <label for="clientPhone">Phone / WhatsApp Number</label>
+                <input type="tel" id="clientPhone" maxlength="30" placeholder="+92 3XX XXXXXXX" required>
+              </div>
             </div>
 
             <div class="form-row">
@@ -528,7 +532,7 @@
 
             <div style="display: flex; flex-direction: column; gap: 10px;">
               <button type="button" id="submitDirectOrderBtn" class="btn btn-primary" style="width: 100%;">
-                Save &amp; Record Order in Studio
+                Submit Order Inquiry
               </button>
               <a id="whatsappOrderBtn" href="https://wa.me/923214149899" target="_blank" rel="noopener noreferrer" class="btn btn-order-bright" style="width: 100%;">
                 Place Order via WhatsApp (0321-4149899)
@@ -1091,6 +1095,7 @@
     <img id="lightboxImg" src="" alt="">
   </div>
 
+  <a id="floatingWhatsApp" class="floating-whatsapp" href="https://wa.me/923214149899?text=Hello%20Canvas%20%26%20Clothes!" target="_blank" rel="noopener noreferrer" aria-label="Order or chat with Canvas and Clothes on WhatsApp">Order / Chat on WhatsApp</a>
   <script src="app.js"></script>
 </body>
 </html>
