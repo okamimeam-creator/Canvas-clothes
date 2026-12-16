@@ -3039,3 +3039,23 @@ html:not([data-theme]) .hero-tile-frame {
   .floating-contact-btn { transition: none; }
   .floating-contact-btn:hover { transform: none; }
 }
+
+
+/* Uploaded full brand lockup in the persistent dashboard/site header. */
+.brand-lockup {
+  flex-shrink: 0;
+}
+.brand-logo-image {
+  display: block;
+  width: auto;
+  height: 62px;
+  max-width: min(230px, 42vw);
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 640px) {
+  .brand-logo-image {
+    height: 48px;
+    max-width: min(176px, 44vw);
+  }
+}
