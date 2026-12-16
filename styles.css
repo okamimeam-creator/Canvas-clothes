@@ -3041,62 +3041,29 @@ html:not([data-theme]) .hero-tile-frame {
 }
 
 
-/* Circle logo crop with a separate, consistently white brand wordmark. */
+/* Circular brand mark only in the site header; keep it crisp and prominent. */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  min-width: 0;
-}
-.brand-icon-crop {
-  display: block;
-  width: 62px;
-  height: 62px;
-  flex: 0 0 62px;
-  overflow: hidden;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
 }
 .brand-logo-image {
   display: block;
-  width: auto;
-  height: 62px;
-  max-width: none;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
-  object-position: left center;
-}
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  line-height: 1.2;
-}
-.site-header .brand-title {
-  color: #fff !important;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.site-header .brand-sub {
-  color: #fff !important;
-  font-size: 10px;
-  font-weight: 400;
-  opacity: .82;
-  white-space: nowrap;
+  object-position: center;
 }
 @media (max-width: 640px) {
-  .brand-icon-crop {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
+  .brand-lockup,
+  .brand-logo-image {
+    width: 56px;
+    height: 56px;
   }
-  .brand-logo-image { height: 48px; }
-  .site-header .brand-title { font-size: 13px; }
-  .site-header .brand-sub { font-size: 9px; }
 }
-
 
 /* Official brand logo in the admin dashboard header. */
 .admin-dashboard-heading {
