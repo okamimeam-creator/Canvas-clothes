@@ -7,6 +7,8 @@ Official website for **Canvas & Clothes**, a custom hand-painted denim & wearabl
 - **Chronological Process Review**: Step-by-step stage viewer (`01` → `Final`) for every ready piece plus fullscreen zoom inspection and interactive Before/After comparison slider.
 - **14+ Custom Painting Themes**: Interactive theme selector covering Abstract, Landscape, Pocket Paint, Motifs, Music Theme, Cybersigilism, Floral, Botanical, Cosmic/Celestial, Characters, Doodle, Pattern, Kanji & Calligraphy, and Gothic & Graphic.
 - **Commission Builder**: Live specification brief generator with **JazzCash** and **EasyPaisa** payment options and direct handoff to WhatsApp (`0321-4149899`), Instagram (`@okamimeam`), and Email (`okamimeam@gmail.com`).
+- **Theme preference**: Defaults to System and follows the visitor's device light/dark setting. Visitors can switch between System, Light, and Dark from the desktop header or mobile menu; manual choices are remembered on that device.
+- **Responsive actions**: Consistent button sizing, spacing, touch targets, and mobile-friendly layouts for primary actions, filters, payment choices, and product cards.
 - **Security**: Strict Content Security Policy (`vercel.json` + HTML meta), `Referrer-Policy`, `X-Content-Type-Options`, zero inline handlers, and client-side input sanitization.
 
 ## Structure
