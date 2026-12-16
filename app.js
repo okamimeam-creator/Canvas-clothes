@@ -413,7 +413,7 @@ checkoutCartBtn?.addEventListener('click', () => {
     source: 'Cart Checkout',
     customerName: cName,
     customerEmail: cEmail,
-    city: 'Lahore, Pakistan',
+    city: 'To be confirmed',
     itemsSummary: itemsText,
     garment: cart.map((i) => i.title).join(', '),
     wash: cart.map((i) => i.wash).join(', '),
@@ -1575,7 +1575,7 @@ function buildOrderPayload() {
   const name = sanitizeText(clientName.value, 60);
   const email = sanitizeText(clientEmail.value, 120).toLowerCase();
   const phone = sanitizeText(clientPhone?.value, 24);
-  const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
+  const city = sanitizeText(clientCity.value, 60) || 'To be confirmed';
   const priceText = sanitizeText(selectedArticlePrice.value, 40);
   const garment = sanitizeText(garmentType.value, 40);
   const wash = sanitizeText(denimWash.value, 40);
@@ -1742,7 +1742,7 @@ resetFormBtn?.addEventListener('click', () => {
   if (clientPhone) clientPhone.value = '';
   if (honeypot) honeypot.value = '';
   inquiryIdempotencyKey = '';
-  clientCity.value = 'Lahore, Pakistan';
+  clientCity.value = '';
   selectedArticlePrice.selectedIndex = 0;
   garmentType.selectedIndex = 0;
   denimWash.selectedIndex = 0;
