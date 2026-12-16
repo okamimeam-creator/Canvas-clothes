@@ -48,7 +48,7 @@ test("persists inquiry before recording failed notifications", async () => {
   process.env.SUPABASE_URL = "https://project.example";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "test-only";
   delete process.env.GMAIL_CLIENT_ID; delete process.env.GMAIL_CLIENT_SECRET; delete process.env.GMAIL_REFRESH_TOKEN;
-  delete process.env.WHATSAPP_PHONE_NUMBER_ID; delete process.env.WHATSAPP_ACCESS_TOKEN; delete process.env.WHATSAPP_TEMPLATE_NAME;
+  delete process.env.WHATSAPP_PHONE_NUMBER_ID; delete process.env.WHATSAPP_ACCESS_TOKEN; delete process.env.OWNER_WHATSAPP_NUMBER; delete process.env.OWNER_WHATSAPP_TEMPLATE_NAME;
   const calls = [];
   global.fetch = async (url, options = {}) => {
     calls.push({ url, options });
@@ -66,4 +66,63 @@ test("persists inquiry before recording failed notifications", async () => {
   assert.equal(calls.filter(x => x.url.includes("/rest/v1/inquiries")).length, 1);
   assert.equal(calls.filter(x => x.url.includes("/rest/v1/notifications") && x.options.method === "PATCH").length, 3);
   assert.deepEqual(res.json().notifications.map(x => x.status), ["failed", "failed", "failed"]);
+});
+
+
+test("sends the WhatsApp inquiry alert to the configured studio owner", async () => {
+  const envKeys = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET",
+    "GMAIL_REFRESH_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_ACCESS_TOKEN", "OWNER_WHATSAPP_NUMBER",
+    "OWNER_WHATSAPP_TEMPLATE_NAME"];
+  const previousEnv = Object.fromEntries(envKeys.map(key => [key, process.env[key]]));
+  const previousFetch = global.fetch;
+  process.env.SUPABASE_URL = "https://project.example";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-only";
+  process.env.OWNER_WHATSAPP_NUMBER = "+923214149899";
+  process.env.WHATSAPP_PHONE_NUMBER_ID = "meta-phone-id";
+  process.env.WHATSAPP_ACCESS_TOKEN = "test-token";
+  process.env.OWNER_WHATSAPP_TEMPLATE_NAME = "studio_new_inquiry";
+  delete process.env.GMAIL_CLIENT_ID;
+  delete process.env.GMAIL_CLIENT_SECRET;
+  delete process.env.GMAIL_REFRESH_TOKEN;
+
+  const notificationRows = [];
+  let notificationId = 0;
+  let whatsappRequest;
+  global.fetch = async (url, options = {}) => {
+    if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
+      id: "owner-alert-inquiry", inquiry_number: "INQ-OWNER-TEST"
+    }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/notifications") && options.method === "POST") {
+      const row = JSON.parse(options.body)[0];
+      notificationRows.push(row);
+      return new Response(JSON.stringify([{ id: "notification-" + (++notificationId) }]), { status: 201 });
+    }
+    if (url.includes("/rest/v1/notifications") && options.method === "PATCH")
+      return new Response(null, { status: 204 });
+    if (url.includes("graph.facebook.com")) {
+      whatsappRequest = JSON.parse(options.body);
+      return new Response(JSON.stringify({ messages: [{ id: "wamid.owner-alert" }] }), { status: 200 });
+    }
+    throw new Error("Unexpected provider request: " + url);
+  };
+
+  try {
+    const res = response();
+    await handler(request("POST", valid()), res);
+    assert.equal(res.statusCode, 201);
+    assert.equal(res.json().notifications[2].status, "sent");
+    assert.equal(whatsappRequest.to, "923214149899");
+    assert.equal(whatsappRequest.template.name, "studio_new_inquiry");
+    assert.deepEqual(whatsappRequest.template.components[0].parameters.map(item => item.text),
+      ["Test Customer", "INQ-OWNER-TEST", "Denim Jacket", "Floral"]);
+    const whatsappLog = notificationRows.find(row => row.channel === "whatsapp");
+    assert.equal(whatsappLog.recipient, "+923214149899");
+    assert.equal(whatsappLog.template_key, "studio_new_inquiry");
+  } finally {
+    global.fetch = previousFetch;
+    for (const key of envKeys) {
+      if (previousEnv[key] === undefined) delete process.env[key];
+      else process.env[key] = previousEnv[key];
+    }
+  }
 });

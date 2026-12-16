@@ -54,7 +54,7 @@ async function sendMail(to, subject, text) {
 }
 async function sendWhatsApp(phone, data) {
   const version = process.env.META_GRAPH_API_VERSION || "v22.0", phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || "";
-  const token = process.env.WHATSAPP_ACCESS_TOKEN || "", template = process.env.WHATSAPP_TEMPLATE_NAME || "";
+  const token = process.env.WHATSAPP_ACCESS_TOKEN || "", template = process.env.OWNER_WHATSAPP_TEMPLATE_NAME || "";
   if (!phoneId || !token || !template) throw new Error("WhatsApp Cloud API/template not configured");
   const r = await fetch("https://graph.facebook.com/" + version + "/" + phoneId + "/messages", { method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
@@ -113,7 +113,14 @@ module.exports = async function handler(req, res) {
       "Hi " + name + ",\n\nThank you for contacting Canvas & Clothes. We received your inquiry " + saved.inquiry_number +
       ".\n\n" + details + "\n\nOur Lahore studio will review your request and confirm availability, final pricing and timeline. Please wait for confirmation before sending payment.\n\nWhatsApp: +92 321 4149899\nInstagram: @okamimeam\nCanvas & Clothes — Wear Your Imagination.")
     : Promise.reject(new Error("Gmail OAuth credentials are not configured"))));
-  outcomes.push(await notify(saved.id, "whatsapp", "+" + phone, process.env.WHATSAPP_TEMPLATE_NAME || "customer_inquiry_confirmation",
-    () => sendWhatsApp(phone, { customer_name: name, inquiry_number: saved.inquiry_number, garment, theme })));
+  const ownerWhatsApp = phoneOk(process.env.OWNER_WHATSAPP_NUMBER);
+  const ownerWhatsAppTemplate = process.env.OWNER_WHATSAPP_TEMPLATE_NAME || "";
+  outcomes.push(await notify(saved.id, "whatsapp", ownerWhatsApp ? "+" + ownerWhatsApp : "not-configured",
+    ownerWhatsAppTemplate || "owner_inquiry",
+    () => {
+      if (!ownerWhatsApp) throw new Error("Owner WhatsApp number is not configured");
+      if (!ownerWhatsAppTemplate) throw new Error("Owner WhatsApp template is not configured");
+      return sendWhatsApp(ownerWhatsApp, { customer_name: name, inquiry_number: saved.inquiry_number, garment, theme });
+    }));
   return reply(res, 201, { ok: true, inquiryNumber: saved.inquiry_number, notifications: outcomes });
 };
