@@ -2854,3 +2854,106 @@ html[data-theme="dark"] body select:invalid {
     opacity: 1;
   }
 }
+
+
+/* ==========================================================================
+   HIGH-CONTRAST DARK MODE — final readability enforcement
+   Applies to manually selected Dark mode and System mode when the OS is dark.
+   Keep text bright even inside elements that carry legacy inline colour styles.
+   ========================================================================== */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,span,strong,em,b,i,label,small,li,dt,dd,th,td,legend,figcaption,a,summary,output),
+html[data-theme="dark"] #adminStudioPanel,
+html[data-theme="dark"] #adminStudioPanel * {
+  color: #f8fbff !important;
+  opacity: 1;
+}
+html[data-theme="dark"] #adminStudioPanel {
+  background: #0b1725 !important;
+  border: 1px solid #7896b5 !important;
+}
+html[data-theme="dark"] #adminStudioPanel > div:first-child {
+  background: linear-gradient(115deg, #173b5d, #10283f) !important;
+  border-color: #6f9bc2 !important;
+}
+html[data-theme="dark"] #adminStudioPanel .admin-orders-section,
+html[data-theme="dark"] #adminStudioPanel .admin-subbox {
+  background: #14263a !important;
+  border: 1px solid #607f9e !important;
+}
+html[data-theme="dark"] #adminStudioPanel .admin-order-card,
+html[data-theme="dark"] #adminStudioPanel .admin-item-row {
+  background: #1c344c !important;
+  border: 1px solid #7896b5 !important;
+}
+html[data-theme="dark"] #adminStudioPanel :is(input,select,textarea) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #0c1b2b !important;
+  border-color: #91b4d5 !important;
+}
+html[data-theme="dark"] #adminStudioPanel :is(input,textarea)::placeholder {
+  color: #d2e2f2 !important;
+  -webkit-text-fill-color: #d2e2f2 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] #adminStudioPanel .btn-outline-dark {
+  color: #ffffff !important;
+  background: #203d59 !important;
+  border-color: #b5d4ef !important;
+}
+html[data-theme="dark"] #adminStudioPanel .btn-primary,
+html[data-theme="dark"] #adminStudioPanel .btn-order-bright {
+  color: #ffffff !important;
+  background: #075db8 !important;
+  border-color: #70b5ff !important;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body,
+  html:not([data-theme]) body :is(h1,h2,h3,h4,h5,h6,p,span,strong,em,b,i,label,small,li,dt,dd,th,td,legend,figcaption,a,summary,output),
+  html:not([data-theme]) #adminStudioPanel,
+  html:not([data-theme]) #adminStudioPanel * {
+    color: #f8fbff !important;
+    opacity: 1;
+  }
+  html:not([data-theme]) #adminStudioPanel {
+    background: #0b1725 !important;
+    border: 1px solid #7896b5 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel > div:first-child {
+    background: linear-gradient(115deg, #173b5d, #10283f) !important;
+    border-color: #6f9bc2 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .admin-orders-section,
+  html:not([data-theme]) #adminStudioPanel .admin-subbox {
+    background: #14263a !important;
+    border: 1px solid #607f9e !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .admin-order-card,
+  html:not([data-theme]) #adminStudioPanel .admin-item-row {
+    background: #1c344c !important;
+    border: 1px solid #7896b5 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel :is(input,select,textarea) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #0c1b2b !important;
+    border-color: #91b4d5 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel :is(input,textarea)::placeholder {
+    color: #d2e2f2 !important;
+    -webkit-text-fill-color: #d2e2f2 !important;
+    opacity: 1 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .btn-outline-dark {
+    color: #ffffff !important;
+    background: #203d59 !important;
+    border-color: #b5d4ef !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .btn-primary,
+  html:not([data-theme]) #adminStudioPanel .btn-order-bright {
+    color: #ffffff !important;
+    background: #075db8 !important;
+    border-color: #70b5ff !important;
+  }
+}
