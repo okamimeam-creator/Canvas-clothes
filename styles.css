@@ -2124,7 +2124,10 @@ html[data-theme="dark"] {
     --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.32);
   }
 }
-html[data-theme="dark"] body,
+html[data-theme="dark"] body {
+  background-color: #0d1520;
+  color: #edf3fa;
+}
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) body {
     background-color: #0d1520;
