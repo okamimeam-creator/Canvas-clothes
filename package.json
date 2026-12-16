@@ -1,0 +1,9 @@
+{
+  "name": "canvas-and-clothes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canvas & Clothes storefront serverless integrations",
+  "dependencies": {
+    "jose": "^5.9.6"
+  }
+}
