@@ -2558,3 +2558,272 @@ html[data-theme="dark"] .admin-studio-panel textarea::placeholder {
   html:not([data-theme]) .admin-studio-panel input::placeholder,
   html:not([data-theme]) .admin-studio-panel textarea::placeholder { color: #a8bbce; }
 }
+
+
+
+/* ==========================================================================
+   DARK THEME READABILITY PASS
+   Explicit high-contrast text colours for components that use fixed light-theme
+   colour values instead of the shared theme tokens.
+   ========================================================================== */
+html[data-theme="dark"] {
+  --color-dark-denim: #b9d9f7;
+  --color-indigo-mid: #9fc8ef;
+  --color-muted: #c0cede;
+  --color-hairline: rgba(204, 224, 244, .28);
+}
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] .sub-heading,
+html[data-theme="dark"] .art-card-name,
+html[data-theme="dark"] .cart-item-title,
+html[data-theme="dark"] .price-tag,
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .field small,
+html[data-theme="dark"] .body-copy,
+html[data-theme="dark"] .art-card-sub,
+html[data-theme="dark"] .art-card-spec-line,
+html[data-theme="dark"] .arrival-meta-list,
+html[data-theme="dark"] .cosmic-step-desc,
+html[data-theme="dark"] .step-desc,
+html[data-theme="dark"] .brand-spec-item p,
+html[data-theme="dark"] .care-list li,
+html[data-theme="dark"] .faq-panel-inner,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .cart-summary-row,
+html[data-theme="dark"] .login-card p,
+html[data-theme="dark"] .login-card label {
+  color: #e8f1fb !important;
+}
+html[data-theme="dark"] .denim-white,
+html[data-theme="dark"] .denim-ash,
+html[data-theme="dark"] .search-strip,
+html[data-theme="dark"] .search-results-box,
+html[data-theme="dark"] .search-result-card,
+html[data-theme="dark"] .arrival-card,
+html[data-theme="dark"] .art-card,
+html[data-theme="dark"] .cart-item-row,
+html[data-theme="dark"] .login-card {
+  color: #edf4fc;
+  border-color: rgba(190, 215, 240, .28);
+}
+html[data-theme="dark"] .price-tag {
+  background: #26394e;
+  border-color: #6684a2;
+}
+html[data-theme="dark"] .signal-badge {
+  color: #d9edff;
+  border-color: #7fb7e8;
+  background: rgba(48, 105, 153, .28);
+}
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .login-card input,
+html[data-theme="dark"] .login-card select,
+html[data-theme="dark"] .login-card textarea {
+  color: #f5f8fc !important;
+  background: #142235 !important;
+  border-color: #7894b1 !important;
+}
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder,
+html[data-theme="dark"] .search-input::placeholder {
+  color: #b5c5d7 !important;
+  opacity: 1;
+}
+html[data-theme="dark"] .filter-tab,
+html[data-theme="dark"] .qty-btn,
+html[data-theme="dark"] .role-tab-btn,
+html[data-theme="dark"] .theme-pill-mini {
+  color: #eaf3fc;
+  border-color: #7792ad;
+}
+html[data-theme="dark"] .filter-tab.active,
+html[data-theme="dark"] .role-tab-btn.active,
+html[data-theme="dark"] .payment-btn.active,
+html[data-theme="dark"] .style-chip-card.selected {
+  color: #ffffff;
+  background: #28557f;
+  border-color: #8cc5f3;
+}
+html[data-theme="dark"] .admin-studio-panel {
+  color: #f0f5fc !important;
+  background: #101c2a !important;
+  border-color: #7798b8 !important;
+}
+html[data-theme="dark"] #adminStudioPanel :is(p, span, div, li, label, small, strong, em, td, th, dt, dd) {
+  color: #e4edf7;
+}
+html[data-theme="dark"] #adminStudioPanel :is(h1, h2, h3, h4, h5, h6, .section-heading, .sub-heading) {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] #adminStudioPanel .signal-badge {
+  color: #e7f4ff !important;
+  background: #254d70;
+  border-color: #82b8e5;
+}
+html[data-theme="dark"] #adminStudioPanel .admin-orders-section,
+html[data-theme="dark"] #adminStudioPanel .admin-subbox {
+  color: #eaf2fb !important;
+  background: #1b2c40 !important;
+  border-color: #66819d !important;
+}
+html[data-theme="dark"] #adminStudioPanel .admin-order-card,
+html[data-theme="dark"] #adminStudioPanel .admin-item-row {
+  color: #edf4fc !important;
+  background: #263a50 !important;
+  border-color: #718ba5 !important;
+}
+html[data-theme="dark"] #adminStudioPanel input,
+html[data-theme="dark"] #adminStudioPanel select,
+html[data-theme="dark"] #adminStudioPanel textarea {
+  color: #ffffff !important;
+  background: #101c2a !important;
+  border-color: #89a7c5 !important;
+}
+html[data-theme="dark"] #adminStudioPanel input::placeholder,
+html[data-theme="dark"] #adminStudioPanel textarea::placeholder {
+  color: #bdcddd !important;
+  opacity: 1;
+}
+html[data-theme="dark"] #adminStudioPanel .btn-outline-dark {
+  color: #f3f8ff !important;
+  border-color: #b2c8dd !important;
+}
+html[data-theme="dark"] #adminStudioPanel .btn-outline-dark:hover {
+  color: #102033 !important;
+  background: #dceeff !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --color-dark-denim: #b9d9f7;
+    --color-indigo-mid: #9fc8ef;
+    --color-muted: #c0cede;
+    --color-hairline: rgba(204, 224, 244, .28);
+  }
+  html:not([data-theme]) .section-heading,
+  html:not([data-theme]) .sub-heading,
+  html:not([data-theme]) .art-card-name,
+  html:not([data-theme]) .cart-item-title,
+  html:not([data-theme]) .price-tag,
+  html:not([data-theme]) .field label,
+  html:not([data-theme]) .field small,
+  html:not([data-theme]) .body-copy,
+  html:not([data-theme]) .art-card-sub,
+  html:not([data-theme]) .art-card-spec-line,
+  html:not([data-theme]) .arrival-meta-list,
+  html:not([data-theme]) .cosmic-step-desc,
+  html:not([data-theme]) .step-desc,
+  html:not([data-theme]) .brand-spec-item p,
+  html:not([data-theme]) .care-list li,
+  html:not([data-theme]) .faq-panel-inner,
+  html:not([data-theme]) .eyebrow,
+  html:not([data-theme]) .cart-summary-row,
+  html:not([data-theme]) .login-card p,
+  html:not([data-theme]) .login-card label {
+    color: #e8f1fb !important;
+  }
+  html:not([data-theme]) .denim-white,
+  html:not([data-theme]) .denim-ash,
+  html:not([data-theme]) .search-strip,
+  html:not([data-theme]) .search-results-box,
+  html:not([data-theme]) .search-result-card,
+  html:not([data-theme]) .arrival-card,
+  html:not([data-theme]) .art-card,
+  html:not([data-theme]) .cart-item-row,
+  html:not([data-theme]) .login-card {
+    color: #edf4fc;
+    border-color: rgba(190, 215, 240, .28);
+  }
+  html:not([data-theme]) .price-tag {
+    background: #26394e;
+    border-color: #6684a2;
+  }
+  html:not([data-theme]) .signal-badge {
+    color: #d9edff;
+    border-color: #7fb7e8;
+    background: rgba(48, 105, 153, .28);
+  }
+  html:not([data-theme]) .field input,
+  html:not([data-theme]) .field select,
+  html:not([data-theme]) .field textarea,
+  html:not([data-theme]) .search-input,
+  html:not([data-theme]) .login-card input,
+  html:not([data-theme]) .login-card select,
+  html:not([data-theme]) .login-card textarea {
+    color: #f5f8fc !important;
+    background: #142235 !important;
+    border-color: #7894b1 !important;
+  }
+  html:not([data-theme]) .field input::placeholder,
+  html:not([data-theme]) .field textarea::placeholder,
+  html:not([data-theme]) .search-input::placeholder {
+    color: #b5c5d7 !important;
+    opacity: 1;
+  }
+  html:not([data-theme]) .filter-tab,
+  html:not([data-theme]) .qty-btn,
+  html:not([data-theme]) .role-tab-btn,
+  html:not([data-theme]) .theme-pill-mini {
+    color: #eaf3fc;
+    border-color: #7792ad;
+  }
+  html:not([data-theme]) .filter-tab.active,
+  html:not([data-theme]) .role-tab-btn.active,
+  html:not([data-theme]) .payment-btn.active,
+  html:not([data-theme]) .style-chip-card.selected {
+    color: #ffffff;
+    background: #28557f;
+    border-color: #8cc5f3;
+  }
+  html:not([data-theme]) .admin-studio-panel {
+    color: #f0f5fc !important;
+    background: #101c2a !important;
+    border-color: #7798b8 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel :is(p, span, div, li, label, small, strong, em, td, th, dt, dd) {
+    color: #e4edf7;
+  }
+  html:not([data-theme]) #adminStudioPanel :is(h1, h2, h3, h4, h5, h6, .section-heading, .sub-heading) {
+    color: #ffffff !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .signal-badge {
+    color: #e7f4ff !important;
+    background: #254d70;
+    border-color: #82b8e5;
+  }
+  html:not([data-theme]) #adminStudioPanel .admin-orders-section,
+  html:not([data-theme]) #adminStudioPanel .admin-subbox {
+    color: #eaf2fb !important;
+    background: #1b2c40 !important;
+    border-color: #66819d !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .admin-order-card,
+  html:not([data-theme]) #adminStudioPanel .admin-item-row {
+    color: #edf4fc !important;
+    background: #263a50 !important;
+    border-color: #718ba5 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel input,
+  html:not([data-theme]) #adminStudioPanel select,
+  html:not([data-theme]) #adminStudioPanel textarea {
+    color: #ffffff !important;
+    background: #101c2a !important;
+    border-color: #89a7c5 !important;
+  }
+  html:not([data-theme]) #adminStudioPanel input::placeholder,
+  html:not([data-theme]) #adminStudioPanel textarea::placeholder {
+    color: #bdcddd !important;
+    opacity: 1;
+  }
+  html:not([data-theme]) #adminStudioPanel .btn-outline-dark {
+    color: #f3f8ff !important;
+    border-color: #b2c8dd !important;
+  }
+  html:not([data-theme]) #adminStudioPanel .btn-outline-dark:hover {
+    color: #102033 !important;
+    background: #dceeff !important;
+  }
+}
