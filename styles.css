@@ -680,6 +680,12 @@ a {
   transition: transform 0.35s var(--ease-out);
 }
 
+/* The jacket photo is slightly shorter than its portrait tile; extend it vertically
+   to fill the top and bottom without adding letterbox bands. */
+.hero-garment-tile[data-open-piece="jellyfish"] .hero-tile-frame img {
+  object-fit: fill;
+}
+
 .hero-garment-tile:hover .hero-tile-frame img {
   transform: scale(1.025);
 }
