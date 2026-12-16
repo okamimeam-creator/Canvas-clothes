@@ -1606,6 +1606,8 @@ function updateCommissionBrief() {
 
   const encoded = encodeURIComponent(message);
   whatsappOrderBtn.href = `https://wa.me/923214149899?text=${encoded}`;
+  const floatingWhatsApp = document.getElementById('floatingWhatsApp');
+  if (floatingWhatsApp) floatingWhatsApp.href = `https://wa.me/923214149899?text=${encodeURIComponent(`Hello Canvas & Clothes! I’m interested in ${document.title}. ${p.garment ? `Garment: ${p.garment}. ` : ''}Please share details.`)}`;
   emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
 }
 
@@ -1647,12 +1649,45 @@ function shakeIfEmptyBrief() {
   }
 }
 
-submitDirectOrderBtn?.addEventListener('click', () => {
+submitDirectOrderBtn?.addEventListener('click', async () => {
   shakeIfEmptyBrief();
-  const ord = recordDirectOrder('Direct Order Form');
-  copyToast.textContent = `Order ${ord.id} saved for ${ord.customerName}.`;
+  const p = buildOrderPayload();
+  const phone = sanitizeText(document.getElementById('clientPhone')?.value, 30);
+  if (!p.name || p.name === 'Guest' || !phone || !isValidEmail(p.email)) {
+    copyToast.textContent = 'Please enter your name, phone number and a valid email before submitting.';
+    copyToast.classList.add('visible');
+    return;
+  }
+  submitDirectOrderBtn.disabled = true;
+  submitDirectOrderBtn.textContent = 'Sending inquiry…';
+  copyToast.textContent = 'Submitting securely. Please wait…';
   copyToast.classList.add('visible');
-  setTimeout(() => copyToast.classList.remove('visible'), 4000);
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: { name: p.name, email: p.email, phone, city: p.city },
+        garment: p.garment, wash: p.wash, theme: p.themeMain, placement: p.placement,
+        budgetPkr: Number.parseInt(p.priceText, 10) || null,
+        paymentPreference: selectedPayment,
+        designBrief: p.idea,
+        pageName: document.title
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not submit your inquiry.');
+    copyToast.textContent = `Thank you! Inquiry ${result.inquiryNumber} has been received. We’ll contact you shortly.`;
+    copyToast.classList.add('visible');
+    const localRecord = recordDirectOrder('Website Inquiry');
+    localRecord.id = result.inquiryNumber;
+  } catch (error) {
+    copyToast.textContent = error.message || 'Something went wrong. Please try again or chat with us on WhatsApp.';
+    copyToast.classList.add('visible');
+  } finally {
+    submitDirectOrderBtn.disabled = false;
+    submitDirectOrderBtn.textContent = 'Submit Order Inquiry';
+  }
 });
 
 whatsappOrderBtn?.addEventListener('click', () => {
