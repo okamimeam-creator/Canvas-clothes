@@ -1763,9 +1763,9 @@ document.getElementById('backToTopBtn')?.addEventListener('click', () => {
 });
 
 /* ---------- Theme preference: System / Light / Dark ---------- */
-const themeToggleButtons = [
-  document.getElementById('themeToggleBtn'),
-  document.getElementById('mobileThemeToggleBtn')
+const themePreferenceSelects = [
+  document.getElementById('themePreferenceSelect'),
+  document.getElementById('mobileThemePreferenceSelect')
 ].filter(Boolean);
 
 function getThemePreference() {
@@ -1775,16 +1775,10 @@ function getThemePreference() {
 
 function renderThemePreference() {
   const preference = getThemePreference();
-  const labels = { system: 'System', light: 'Light', dark: 'Dark' };
-  const symbols = { system: '◐', light: '☼', dark: '☾' };
-  themeToggleButtons.forEach((button) => {
-    const label = 'Theme: ' + labels[preference];
-    button.innerHTML = symbols[preference] + ' <span>' + label + '</span>';
-    button.setAttribute('aria-label', 'Theme preference: ' + labels[preference]);
-    button.setAttribute('title', preference === 'system'
-      ? 'Theme preference: System (follows your device)'
-      : 'Theme preference: ' + labels[preference] + '. Click to change.');
+  themePreferenceSelects.forEach((select) => {
+    select.value = preference;
   });
+
   if (preference === 'system') {
     document.documentElement.removeAttribute('data-theme');
   } else {
@@ -1792,16 +1786,19 @@ function renderThemePreference() {
   }
 }
 
-function cycleThemePreference() {
-  const order = ['system', 'light', 'dark'];
-  const current = getThemePreference();
-  const next = order[(order.indexOf(current) + 1) % order.length];
-  if (next === 'system') localStorage.removeItem(THEME_STORAGE_KEY);
-  else localStorage.setItem(THEME_STORAGE_KEY, next);
+function setThemePreference(preference) {
+  if (!['system', 'light', 'dark'].includes(preference)) preference = 'system';
+  if (preference === 'system') {
+    localStorage.removeItem(THEME_STORAGE_KEY);
+  } else {
+    localStorage.setItem(THEME_STORAGE_KEY, preference);
+  }
   renderThemePreference();
 }
 
-themeToggleButtons.forEach((button) => button.addEventListener('click', cycleThemePreference));
+themePreferenceSelects.forEach((select) => {
+  select.addEventListener('change', () => setThemePreference(select.value));
+});
 renderThemePreference();
 
 /* ---------- Initialize Storefront ---------- */
