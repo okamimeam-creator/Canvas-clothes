@@ -1700,9 +1700,6 @@ submitDirectOrderBtn?.addEventListener('click', async () => {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.error || 'Submission failed.');
-    const ord = recordDirectOrder('Website Inquiry');
-    ord.id = result.inquiryNumber || ord.id;
-    saveStudioOrder(ord);
     inquiryIdempotencyKey = '';
     showInquiryStatus('Inquiry ' + (result.inquiryNumber || '') + ' saved. We will contact you after reviewing your request.');
   } catch (error) {
