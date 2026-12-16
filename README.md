@@ -21,7 +21,7 @@ Official website for **Canvas & Clothes**, a custom hand-painted denim & wearabl
 
 ## Secure inquiry integration (feature branch)
 
-The commission builder submits to `POST /api/inquiries`. The Vercel serverless endpoint validates requests, writes the inquiry to Supabase before attempting notifications, and records Gmail/WhatsApp delivery outcomes in `public.notifications`. Failed notification delivery does not delete the inquiry.
+The commission builder submits to `POST /api/inquiries`. The Vercel serverless endpoint validates requests, writes the inquiry to Supabase before attempting notifications, and records owner-Gmail, customer-Gmail, and studio-owner WhatsApp delivery outcomes in `public.notifications`. Failed notification delivery does not delete the inquiry.
 
 ### Required Vercel environment variables
 
@@ -32,7 +32,9 @@ Set these in **Vercel → Project → Settings → Environment Variables** for t
 - `APP_ORIGIN` — exact Preview origin (for example, the deployed `https://...` Preview URL).
 - `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` — OAuth credentials for Gmail API send scope.
 - `GMAIL_SENDER_EMAIL` — optional sender mailbox (defaults to the owner mailbox).
-- `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_TEMPLATE_NAME` — Meta WhatsApp Cloud API credentials and approved template name.
+- `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN` — Meta WhatsApp Cloud API credentials.
+- `OWNER_WHATSAPP_NUMBER` — studio owner WhatsApp destination in international format (for example, `+923214149899`).
+- `OWNER_WHATSAPP_TEMPLATE_NAME` — approved Meta template used for the studio-owner inquiry alert.
 - `WHATSAPP_TEMPLATE_LANGUAGE` — approved template language code (default `en`).
 - `META_GRAPH_API_VERSION` — optional Graph API version (default `v22.0`).
 
@@ -40,13 +42,13 @@ Never commit real values. Do not use the previously supplied customer phone numb
 
 ### WhatsApp template contract
 
-The configured approved template must have four body text parameters, in this order: customer name, inquiry number, garment, artwork theme. If your approved template differs, update the parameter mapping in `api/inquiries.js` before live testing. The recipient must have opted in; business-initiated messages require an approved template.
+The approved owner-alert template configured in `OWNER_WHATSAPP_TEMPLATE_NAME` must have four body text parameters, in this order: customer name, inquiry number, garment, artwork theme. The alert is sent to `OWNER_WHATSAPP_NUMBER`; the customer continues to receive the existing email confirmation. The owner number must be opted in, and the template must be approved by Meta.
 
 ### Preview verification
 
 1. Submit a real test inquiry using an email address and WhatsApp number you control.
 2. Confirm the row exists in Supabase `public.inquiries`.
-3. Check `public.notifications` for owner Gmail, customer Gmail, and WhatsApp statuses.
+3. Check `public.notifications` for owner Gmail, customer Gmail, and owner WhatsApp statuses.
 4. Confirm received messages and verify the order details.
 5. Test duplicate submission, invalid fields, wrong HTTP method, wrong origin, and missing credentials.
 6. Check browser source/network and GitHub for secrets.
