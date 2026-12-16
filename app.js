@@ -154,6 +154,7 @@ function writeJson(key, value) {
   } catch {
     // ignore quota errors
   }
+  if (key === STORAGE_CATALOG_KEY) window.dispatchEvent(new Event('cc:catalog'));
 }
 
 function getVisitorId() {
@@ -1802,3 +1803,12 @@ setTimeout(() => {
     setTimeout(() => document.getElementById('siteSearchInput')?.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 450);
   });
 });
+
+/* ---------- Bridge for the wardrobe rack (wardrobe.bundle.js) ---------- */
+window.CC = {
+  getCatalog: () => catalog,
+  getDenimColor,
+  addToCart,
+  openPiece: openArtworkModal
+};
+window.dispatchEvent(new Event('cc:ready'));

@@ -36,6 +36,7 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#new-arrivals">New Arrivals</a>
+        <a href="#wardrobe">Wardrobe</a>
         <a href="#collection">Collection</a>
         <a href="#styles">Themes</a>
         <a href="#process">Process</a>
@@ -171,6 +172,68 @@
         </div>
 
         <div class="arrivals-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WARDROBE RACK -->
+    <section id="wardrobe" class="section wardrobe denim-black seam-top" aria-labelledby="wardrobeTitle">
+      <div class="container">
+        <div class="wr-head">
+          <div class="section-header">
+            <span class="eyebrow">The Rack</span>
+            <h2 class="section-heading" id="wardrobeTitle">Wardrobe</h2>
+          </div>
+          <p class="wr-hint">Drag &middot; Scroll &middot; Arrow keys</p>
+        </div>
+      </div>
+
+      <div class="wr-stage" id="wrStage">
+        <div class="wr-rail" aria-hidden="true"></div>
+        <div class="wr-viewport" id="wrViewport" tabindex="0" data-lenis-prevent-wheel aria-label="Painted garments on the rack. Use left and right arrow keys, Home and End to browse; Enter opens details.">
+          <ul class="wr-track" id="wrTrack" role="listbox" aria-label="Painted garments"></ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="wr-hud" id="wrHud">
+          <div class="wr-hud-main" aria-live="polite">
+            <span class="wr-index" id="wrIndex">01 / 01</span>
+            <h3 class="wr-title" id="wrTitle">Loading wardrobe</h3>
+            <p class="wr-desc" id="wrDesc"></p>
+          </div>
+          <dl class="wr-specs" id="wrSpecs"></dl>
+          <div class="wr-hud-actions">
+            <div class="wr-steps">
+              <button type="button" class="wr-step" id="wrPrev" aria-label="Previous garment">&larr;</button>
+              <span class="wr-step-count" id="wrStepCount" aria-hidden="true">01 / 01</span>
+              <button type="button" class="wr-step" id="wrNext" aria-label="Next garment">&rarr;</button>
+            </div>
+            <button type="button" class="btn btn-order-bright" id="wrDetailsBtn">VIEW DETAILS &#8599;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wr-drawer" id="wrDrawer" role="dialog" aria-modal="true" aria-labelledby="wrDrawerTitle" hidden data-lenis-prevent>
+        <div class="wr-drawer-backdrop" data-wr-close></div>
+        <div class="wr-drawer-panel">
+          <div class="wr-drawer-bar">
+            <span class="wr-index" id="wrDrawerIndex">01 / 01</span>
+            <button type="button" class="wr-close" id="wrCloseBtn">CLOSE &times;</button>
+          </div>
+          <div class="wr-drawer-body">
+            <div class="wr-gallery" id="wrGallery"></div>
+            <aside class="wr-drawer-info">
+              <h3 id="wrDrawerTitle" class="wr-title"></h3>
+              <p class="wr-price" id="wrDrawerPrice"></p>
+              <p class="wr-desc" id="wrDrawerDesc"></p>
+              <dl class="wr-specs" id="wrDrawerSpecs"></dl>
+              <div class="wr-drawer-actions">
+                <button type="button" class="btn btn-primary" id="wrAddCartBtn">Add to Cart</button>
+                <a href="#commission" class="btn btn-order-bright" id="wrOrderBtn">Order This Piece</a>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1072,7 +1135,7 @@
   </footer>
 
   <!-- PRODUCT DETAIL MODAL (Finished Garment Details + Add to Cart + Place Order) -->
-  <div class="modal-backdrop" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="artworkModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close product details">&times;</button>
       <div class="modal-grid">
@@ -1104,11 +1167,12 @@
   </div>
 
   <!-- FULLSCREEN UNCROPPED LIGHTBOX -->
-  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Fullscreen garment image">
+  <div class="lightbox-backdrop" id="lightboxModal" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Fullscreen garment image">
     <button type="button" class="lightbox-close" id="lightboxCloseBtn">Close Fullscreen</button>
     <img id="lightboxImg" src="" alt="">
   </div>
 
   <script src="app.js"></script>
+  <script src="wardrobe.bundle.js"></script>
 </body>
 </html>

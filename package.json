@@ -1,0 +1,12 @@
+{
+  "name": "canvas-clothes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Canvas & Clothes static site. Run `npm run bundle` after editing src/wardrobe.js.",
+  "scripts": {
+    "bundle": "esbuild src/wardrobe.js --bundle --minify --format=iife --target=es2019 --outfile=wardrobe.bundle.js",
+    "serve": "python3 -m http.server 8765"
+  },
+  "dependencies": { "gsap": "^3.12.5", "lenis": "^1.1.20" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

@@ -15,3 +15,8 @@ Official website for **Canvas & Clothes**, a custom hand-painted denim & wearabl
 - `app.js` — Chronological artwork stages, theme builder, motion interactions, and sanitized commission brief logic
 - `assets/images/` — Studio-refined garment photography, chronological WIP stages, and official brand emblem
 - `vercel.json` — Production HTTP security & caching headers
+
+## Wardrobe rack
+- `src/wardrobe.js` builds the interactive hanging rack from the live catalog (GSAP, ScrollTrigger, Lenis). It is bundled to `wardrobe.bundle.js` so the strict CSP (`script-src 'self'`) stays intact.
+- After editing `src/wardrobe.js`, run `npm install` once, then `npm run bundle`, and commit the updated `wardrobe.bundle.js`.
+- Controls: drag/swipe, wheel, `←` `→`, `Home`/`End`, `Enter` for details, `Esc` to close. Touch: first tap previews, second tap opens.
