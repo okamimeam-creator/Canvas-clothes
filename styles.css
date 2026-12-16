@@ -2380,3 +2380,37 @@ html[data-theme="dark"] .modal-close {
     flex: 1 1 calc(50% - 8px);
   }
 }
+
+
+/* Client contact actions */
+.btn-whatsapp-contact {
+  background: #168b55;
+  border-color: #168b55;
+  color: #fff;
+}
+.btn-whatsapp-contact:hover {
+  background: #107344;
+  border-color: #107344;
+  color: #fff;
+}
+.btn-email-contact {
+  background: transparent;
+  border-color: var(--color-dark-denim);
+  color: var(--color-dark-denim);
+}
+html[data-theme="dark"] .btn-email-contact {
+  border-color: rgba(220, 233, 247, 0.6);
+  color: var(--color-soft-black);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .btn-email-contact {
+    border-color: rgba(220, 233, 247, 0.6);
+    color: var(--color-soft-black);
+  }
+}
+.session-status-card > div[style*="margin-top: 20px"] {
+  align-items: center;
+}
+.session-status-card > div[style*="margin-top: 20px"] .btn {
+  flex: 1 1 auto;
+}
