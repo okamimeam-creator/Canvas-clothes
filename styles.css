@@ -3059,3 +3059,34 @@ html:not([data-theme]) .hero-tile-frame {
     max-width: min(176px, 44vw);
   }
 }
+
+
+/* Official brand logo in the admin dashboard header. */
+.admin-dashboard-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.admin-dashboard-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--color-hairline);
+}
+.admin-dashboard-heading-copy {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .admin-dashboard-heading {
+    gap: 12px;
+  }
+  .admin-dashboard-logo {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+}
