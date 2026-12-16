@@ -1,0 +1,11 @@
+{
+  "name": "canvas-and-clothes",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -8,3 +8,9 @@ prompt.md
 Thumbs.db
 desktop.ini
 *.log
+
+# Local secrets
+.env
+.env.local
+.env.*.local
+.vercel

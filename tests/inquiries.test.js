@@ -1,0 +1,69 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const handler = require("../api/inquiries");
+
+function response() {
+  return {
+    statusCode: 0, headers: {}, body: "",
+    setHeader(k, v) { this.headers[k] = v; },
+    end(v) { this.body = v || ""; },
+    json() { return this.body ? JSON.parse(this.body) : null; }
+  };
+}
+function request(method = "POST", body = {}) {
+  return { method, body, headers: { "content-type": "application/json", host: "localhost:3000", origin: "http://localhost:3000" } };
+}
+const valid = () => ({
+  name: "Test Customer", email: "customer@example.com", phone: "+923001234567",
+  city: "Lahore", garment: "Denim Jacket", wash: "Classic Blue", theme: "Floral",
+  placement: "Back panel", designBrief: "Paint a flower on the back.",
+  payment: "JazzCash", budget: "1000", idempotencyKey: "123e4567-e89b-42d3-a456-426614174000"
+});
+
+test("rejects methods other than POST", async () => {
+  const res = response();
+  await handler(request("GET"), res);
+  assert.equal(res.statusCode, 405);
+});
+test("rejects non-JSON requests", async () => {
+  const req = request(); req.headers["content-type"] = "text/plain";
+  const res = response(); await handler(req, res);
+  assert.equal(res.statusCode, 415);
+});
+test("rejects a foreign origin", async () => {
+  const req = request(); req.headers.origin = "https://attacker.example";
+  const res = response(); await handler(req, res);
+  assert.equal(res.statusCode, 403);
+});
+test("rejects invalid required fields before touching providers", async () => {
+  const res = response(); await handler(request("POST", { ...valid(), email: "bad-email" }), res);
+  assert.equal(res.statusCode, 400);
+});
+test("accepts honeypot submissions without storing them", async () => {
+  const res = response(); await handler(request("POST", { ...valid(), website: "bot" }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.json().ok, true);
+});
+test("persists inquiry before recording failed notifications", async () => {
+  process.env.SUPABASE_URL = "https://project.example";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-only";
+  delete process.env.GMAIL_CLIENT_ID; delete process.env.GMAIL_CLIENT_SECRET; delete process.env.GMAIL_REFRESH_TOKEN;
+  delete process.env.WHATSAPP_PHONE_NUMBER_ID; delete process.env.WHATSAPP_ACCESS_TOKEN; delete process.env.WHATSAPP_TEMPLATE_NAME;
+  const calls = [];
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, options });
+    if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
+      id: "inquiry-id", inquiry_number: "INQ-TEST", customer_name: "Test Customer"
+    }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/notifications") && options.method === "POST") return new Response(JSON.stringify([{ id: "notification-id" }]), { status: 201 });
+    if (url.includes("/rest/v1/notifications") && options.method === "PATCH") return new Response(null, { status: 204 });
+    throw new Error("Unexpected provider request: " + url);
+  };
+  const res = response();
+  await handler(request("POST", valid()), res);
+  assert.equal(res.statusCode, 201);
+  assert.equal(res.json().inquiryNumber, "INQ-TEST");
+  assert.equal(calls.filter(x => x.url.includes("/rest/v1/inquiries")).length, 1);
+  assert.equal(calls.filter(x => x.url.includes("/rest/v1/notifications") && x.options.method === "PATCH").length, 3);
+  assert.deepEqual(res.json().notifications.map(x => x.status), ["failed", "failed", "failed"]);
+});
