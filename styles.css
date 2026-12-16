@@ -3090,3 +3090,17 @@ html:not([data-theme]) .hero-tile-frame {
     flex-basis: 68px;
   }
 }
+
+/* Keep persistent header lettering white in light mode, including after scroll. */
+.site-header,
+.site-header.scrolled,
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .site-header.scrolled {
+  color: #fff !important;
+}
+.site-header .nav-links a,
+.site-header .nav-login-btn,
+.site-header .brand-title,
+.site-header .brand-sub {
+  color: #fff !important;
+}
