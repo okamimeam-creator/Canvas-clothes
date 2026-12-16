@@ -77,7 +77,8 @@ module.exports = async function handler(req, res) {
   const city = clean(b.city, 80), garment = clean(b.garment, 60), wash = clean(b.wash, 60);
   const theme = clean(b.theme, 80), placement = clean(b.placement, 100), brief = clean(b.designBrief, 1000);
   const payment = clean(b.payment, 30), budgetText = clean(b.budget, 40), idem = clean(b.idempotencyKey, 80);
-  const budget = /^\d{1,7}$/.test(budgetText) ? Number(budgetText) : null;
+  const budgetMatch = /^(\d{1,7})(?:\s*PKR)?$/i.exec(budgetText);
+  const budget = budgetMatch ? Number(budgetMatch[1]) : null;
   if (!name || !emailOk(mail) || !phone || !city || !garment || !wash || !theme || !placement || !brief ||
     !["JazzCash", "EasyPaisa"].includes(payment) || !/^[a-f0-9-]{36}$/i.test(idem) ||
     (budgetText !== "Quote Based on Custom Detail" && budget === null))
