@@ -1,3 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="285 210 455 455" role="img" aria-label="Canvas and Clothes circular hanger logo">
-  <image href="logo-canvas-clothes.jpg" width="1024" height="1024" preserveAspectRatio="none"/>
+  <defs><clipPath id="round-crop"><circle cx="512" cy="437" r="227"/></clipPath></defs>
+  <image href="logo-canvas-clothes.jpg" width="1024" height="1024" preserveAspectRatio="none" clip-path="url(#round-crop)"/>
 </svg>
