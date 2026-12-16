@@ -8,3 +8,8 @@ prompt.md
 Thumbs.db
 desktop.ini
 *.log
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
