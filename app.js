@@ -11,8 +11,8 @@ const STORAGE_ORDERS_KEY = 'cc_orders_v3';
 const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
 const THEME_STORAGE_KEY = 'cc_theme_preference_v1';
 
-const ADMIN_EMAIL = 'okamimeam@gmail.com';
-const ADMIN_PASSCODE_SHA256 = '19436af72f995980aba0b6a0b601f4142d53ef6f769f5efc8de795769b8ed884';
+const ADMIN_EMAIL = 'abc1234@gmail.com';
+const ADMIN_PASSCODE_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
 function randomDummyPrice() {
   return Math.random() < 0.5 ? 500 : 1000;
