@@ -1763,9 +1763,9 @@ document.getElementById('backToTopBtn')?.addEventListener('click', () => {
 });
 
 /* ---------- Theme preference: System / Light / Dark ---------- */
-const themePreferenceSelects = [
-  document.getElementById('themePreferenceSelect'),
-  document.getElementById('mobileThemePreferenceSelect')
+const themePreferenceButtons = [
+  document.getElementById('themePreferenceButton'),
+  document.getElementById('mobileThemePreferenceButton')
 ].filter(Boolean);
 
 function getThemePreference() {
@@ -1775,8 +1775,24 @@ function getThemePreference() {
 
 function renderThemePreference() {
   const preference = getThemePreference();
-  themePreferenceSelects.forEach((select) => {
-    select.value = preference;
+  const labels = { system: 'Device', light: 'Light', dark: 'Dark' };
+  const titles = {
+    system: 'Using device appearance',
+    light: 'Light appearance enabled',
+    dark: 'Dark appearance enabled'
+  };
+  const icons = {
+    system: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>',
+    light: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>',
+    dark: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path>'
+  };
+  themePreferenceButtons.forEach((button) => {
+    const icon = button.querySelector('.theme-cycle-icon');
+    const label = button.querySelector('.theme-cycle-label');
+    if (icon) icon.innerHTML = icons[preference];
+    if (label) label.textContent = labels[preference];
+    button.setAttribute('aria-label', 'Appearance: ' + labels[preference]);
+    button.setAttribute('title', titles[preference] + '. Click to switch.');
   });
 
   if (preference === 'system') {
@@ -1788,17 +1804,18 @@ function renderThemePreference() {
 
 function setThemePreference(preference) {
   if (!['system', 'light', 'dark'].includes(preference)) preference = 'system';
-  if (preference === 'system') {
-    localStorage.removeItem(THEME_STORAGE_KEY);
-  } else {
-    localStorage.setItem(THEME_STORAGE_KEY, preference);
-  }
+  if (preference === 'system') localStorage.removeItem(THEME_STORAGE_KEY);
+  else localStorage.setItem(THEME_STORAGE_KEY, preference);
   renderThemePreference();
 }
 
-themePreferenceSelects.forEach((select) => {
-  select.addEventListener('change', () => setThemePreference(select.value));
-});
+function cycleThemePreference() {
+  const order = ['system', 'light', 'dark'];
+  const current = getThemePreference();
+  setThemePreference(order[(order.indexOf(current) + 1) % order.length]);
+}
+
+themePreferenceButtons.forEach((button) => button.addEventListener('click', cycleThemePreference));
 renderThemePreference();
 
 /* ---------- Initialize Storefront ---------- */
