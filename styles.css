@@ -2957,3 +2957,14 @@ html[data-theme="dark"] #adminStudioPanel .btn-order-bright {
     border-color: #70b5ff !important;
   }
 }
+
+
+/* Keep letterboxed garment photos on the same neutral studio backdrop in dark mode. */
+html[data-theme="dark"] .hero-tile-frame {
+  background: #e6e4df;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .hero-tile-frame {
+    background: #e6e4df;
+  }
+}
