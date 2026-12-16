@@ -3041,28 +3041,53 @@ html:not([data-theme]) .hero-tile-frame {
 }
 
 
-/* Circular brand mark only in the site header; keep it crisp and prominent. */
+/* Circular brand icon with the brand name and slogan beside it. */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
+  gap: 10px;
   flex: 0 0 auto;
-  width: 68px;
-  height: 68px;
+  min-width: 0;
 }
 .brand-logo-image {
   display: block;
+  flex: 0 0 68px;
   width: 68px;
   height: 68px;
   object-fit: contain;
   object-position: center;
 }
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.2;
+}
+.site-header .brand-title {
+  color: #fff !important;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.site-header .brand-sub {
+  color: #fff !important;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: .82;
+  white-space: nowrap;
+}
 @media (max-width: 640px) {
-  .brand-lockup,
   .brand-logo-image {
+    flex-basis: 56px;
     width: 56px;
     height: 56px;
   }
+  .site-header .brand-title { font-size: 13px; }
+  .site-header .brand-sub { font-size: 9px; }
 }
 
 /* Official brand logo in the admin dashboard header. */
