@@ -425,12 +425,25 @@
             <div class="form-row">
               <div class="field">
                 <label for="clientName">Your Name</label>
-                <input type="text" id="clientName" maxlength="60" placeholder="e.g., Ayesha Khan">
+                <input type="text" id="clientName" maxlength="60" autocomplete="name" required placeholder="e.g., Ayesha Khan">
               </div>
               <div class="field">
                 <label for="clientEmail">Your Email</label>
-                <input type="email" id="clientEmail" maxlength="80" placeholder="you@example.com">
+                <input type="email" id="clientEmail" maxlength="120" autocomplete="email" required placeholder="you@example.com">
               </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientPhone">WhatsApp Number</label>
+                <input type="tel" id="clientPhone" maxlength="24" autocomplete="tel" required placeholder="+92 3XX XXXXXXX">
+              </div>
+              <div class="field">
+                <label for="clientCity">City / Area</label>
+                <input type="text" id="clientCity" maxlength="60" value="Lahore, Pakistan" required>
+              </div>
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+              <label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="form-row">
@@ -541,7 +554,7 @@
               </a>
             </div>
 
-            <div class="toast" id="copyToast" role="status">Order saved.</div>
+            <div class="toast" id="copyToast" role="status" aria-live="polite">Order saved.</div>
 
             <div class="channel-links">
               <a class="channel-link" href="https://instagram.com/okamimeam" target="_blank" rel="noopener noreferrer">
