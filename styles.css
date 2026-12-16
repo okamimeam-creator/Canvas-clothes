@@ -3141,3 +3141,23 @@ html[data-theme="light"] .site-header.scrolled {
 .site-header .brand-sub {
   color: #fff !important;
 }
+
+
+/* On the light theme, the sticky header becomes white after scrolling,
+   so switch every header label/control to dark for readable contrast. */
+html[data-theme="light"] .site-header.scrolled,
+html:not([data-theme]) .site-header.scrolled {
+  color: #202020 !important;
+}
+html[data-theme="light"] .site-header.scrolled .nav-links a,
+html[data-theme="light"] .site-header.scrolled .nav-login-btn,
+html[data-theme="light"] .site-header.scrolled .nav-order-btn,
+html[data-theme="light"] .site-header.scrolled .brand-title,
+html[data-theme="light"] .site-header.scrolled .brand-sub,
+html:not([data-theme]) .site-header.scrolled .nav-links a,
+html:not([data-theme]) .site-header.scrolled .nav-login-btn,
+html:not([data-theme]) .site-header.scrolled .nav-order-btn,
+html:not([data-theme]) .site-header.scrolled .brand-title,
+html:not([data-theme]) .site-header.scrolled .brand-sub {
+  color: #202020 !important;
+}
