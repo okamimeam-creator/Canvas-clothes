@@ -9,6 +9,7 @@ const STORAGE_CART_KEY = 'cc_cart_v3';
 const STORAGE_CART_STATS_KEY = 'cc_cart_stats_v3';
 const STORAGE_ORDERS_KEY = 'cc_orders_v3';
 const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
+const THEME_STORAGE_KEY = 'cc_theme_preference_v1';
 
 const ADMIN_EMAIL = 'okamimeam@gmail.com';
 const ADMIN_PASSCODE_SHA256 = '19436af72f995980aba0b6a0b601f4142d53ef6f769f5efc8de795769b8ed884';
@@ -1760,6 +1761,48 @@ resetFormBtn?.addEventListener('click', () => {
 document.getElementById('backToTopBtn')?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
+
+/* ---------- Theme preference: System / Light / Dark ---------- */
+const themeToggleButtons = [
+  document.getElementById('themeToggleBtn'),
+  document.getElementById('mobileThemeToggleBtn')
+].filter(Boolean);
+
+function getThemePreference() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  return ['system', 'light', 'dark'].includes(saved) ? saved : 'system';
+}
+
+function renderThemePreference() {
+  const preference = getThemePreference();
+  const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+  const symbols = { system: '◐', light: '☼', dark: '☾' };
+  themeToggleButtons.forEach((button) => {
+    const label = 'Theme: ' + labels[preference];
+    button.innerHTML = symbols[preference] + ' <span>' + label + '</span>';
+    button.setAttribute('aria-label', 'Theme preference: ' + labels[preference]);
+    button.setAttribute('title', preference === 'system'
+      ? 'Theme preference: System (follows your device)'
+      : 'Theme preference: ' + labels[preference] + '. Click to change.');
+  });
+  if (preference === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', preference);
+  }
+}
+
+function cycleThemePreference() {
+  const order = ['system', 'light', 'dark'];
+  const current = getThemePreference();
+  const next = order[(order.indexOf(current) + 1) % order.length];
+  if (next === 'system') localStorage.removeItem(THEME_STORAGE_KEY);
+  else localStorage.setItem(THEME_STORAGE_KEY, next);
+  renderThemePreference();
+}
+
+themeToggleButtons.forEach((button) => button.addEventListener('click', cycleThemePreference));
+renderThemePreference();
 
 /* ---------- Initialize Storefront ---------- */
 loadStudioNotice();
