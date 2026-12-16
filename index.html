@@ -47,7 +47,8 @@
         <a href="#cart" class="nav-login-btn" id="headerCartBtn">Cart (0)</a>
         <a href="#login" class="nav-login-btn" id="headerLoginBtn">Login</a>
         <a href="#commission" class="nav-order-btn">Place Order</a>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Theme preference: System" title="Theme preference: System">☼ <span>Theme: System</span></button>
+        <label class="theme-select-label" for="themePreferenceSelect">Theme</label>
+        <select class="theme-preference-select" id="themePreferenceSelect" aria-label="Choose website appearance"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </div>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -72,7 +73,8 @@
         <a href="#cart" class="btn btn-outline-dark btn-sm" id="mobileCartBtn">Cart (0)</a>
         <a href="#login" class="btn btn-outline-dark btn-sm" id="mobileLoginBtn">Login</a>
         <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
-        <button type="button" class="theme-toggle-btn mobile-theme-toggle" id="mobileThemeToggleBtn" aria-label="Theme preference: System" title="Theme preference: System">☼ <span>Theme: System</span></button>
+        <label class="theme-select-label" for="mobileThemePreferenceSelect">Website appearance</label>
+        <select class="theme-preference-select mobile-theme-select" id="mobileThemePreferenceSelect" aria-label="Choose website appearance"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </div>
     </div>
   </header>
@@ -1063,6 +1065,12 @@
       </div>
     </div>
   </footer>
+
+
+  <div class="floating-contact-actions" aria-label="Contact Canvas and Clothes">
+    <a class="floating-contact-btn whatsapp-contact" href="https://wa.me/923214149899?text=Hello%20Canvas%20%26%20Clothes%2C%20I%20would%20like%20to%20ask%20about%20a%20custom%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">WhatsApp</a>
+    <a class="floating-contact-btn email-contact" href="mailto:okamimeam@gmail.com?subject=Canvas%20%26%20Clothes%20Inquiry" aria-label="Email Canvas and Clothes">Email us</a>
+  </div>
 
   <!-- PRODUCT DETAIL MODAL (Finished Garment Details + Add to Cart + Place Order) -->
   <div class="modal-backdrop" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
