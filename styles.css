@@ -3634,3 +3634,10 @@ html[data-theme="dark"] .menu-sheet .menu-actions .btn:not(.btn-primary):hover {
 /* Beats the global dark text !important rule for inverted states */
 html[data-theme="dark"] .menu-sheet .menu-seg button.is-on,
 html[data-theme="dark"] .menu-sheet .menu-close:hover { color: #0D1014 !important; }
+
+/* Compact search: magnifier icon + underline (replaces large Search buttons) */
+.nav-search-btn, .btn-search-hero { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 4px; background: transparent !important; border: 0 !important; border-radius: 0; color: inherit; text-decoration: none; transform: none; }
+.nav-search-btn:hover, .btn-search-hero:hover { background: transparent !important; transform: none; }
+.nav-search-btn .search-line, .btn-search-hero .search-line { display: block; width: 56px; height: 0; border-bottom: 2px solid currentColor; opacity: 0.85; transition: width 0.2s ease; }
+.nav-search-btn:hover .search-line, .btn-search-hero:hover .search-line, .nav-search-btn:focus-visible .search-line { width: 72px; }
+html[data-theme="dark"] .nav-search-btn, html[data-theme="dark"] .btn-search-hero { color: #F4F7FC !important; }
