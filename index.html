@@ -7,12 +7,12 @@
   <meta name="site-kind" content="other">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Canvas &amp; Clothes: Hand-Painted Denim Studio</title>
-  <meta name="description" content="Custom hand-painted jeans and denim jackets painted to order in Lahore, Pakistan across Abstract, Cybersigilism, Landscape, Music, Floral, Pocket Paint, Characters, and Celestial themes.">
+  <title>Canvas &amp; Clothes | Wear Your Imagination</title>
+  <meta name="description" content="One-of-a-kind clothing, thoughtfully painted by hand. Bring your imagination to life with wearable art made with care by Canvas &amp; Clothes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=high-contrast-20261217">
 </head>
 <body class="denim-white">
 
@@ -22,16 +22,11 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Canvas and Clothes home">
-        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="32" cy="34" r="24" stroke="currentColor" stroke-width="2.2"/>
-          <path d="M32 10C32 6.8 34.5 5 37 5C39.2 5 41 6.6 41 8.6C41 11 38.2 12.2 35.5 13.6C33.4 14.7 32 15.8 32 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-          <path d="M32 18L15 31.5L16.3 35H47.7L49 31.5L32 18Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/>
-          <path d="M17 44L23 50" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
-        </svg>
-        <div>
+        <img class="brand-logo-image" src="assets/images/logo-canvas-clothes-icon.svg" alt="Canvas and Clothes circular logo">
+        <span class="brand-copy">
           <span class="brand-title">Canvas &amp; Clothes</span>
-          <span class="brand-sub">Wear Your Imagination.</span>
-        </div>
+          <span class="brand-sub">Wear Your Imagination</span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -48,6 +43,7 @@
         <a href="#cart" class="nav-login-btn" id="headerCartBtn">Cart (0)</a>
         <a href="#login" class="nav-login-btn" id="headerLoginBtn">Login</a>
         <a href="#commission" class="nav-order-btn">Place Order</a>
+<button type="button" class="theme-cycle-btn " id="themePreferenceButton" aria-label="Appearance: Light" title="Light appearance enabled. Click to switch."><svg class="theme-cycle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-cycle-label">Light</span></button>
       </div>
 
       <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -72,6 +68,7 @@
         <a href="#cart" class="btn btn-outline-dark btn-sm" id="mobileCartBtn">Cart (0)</a>
         <a href="#login" class="btn btn-outline-dark btn-sm" id="mobileLoginBtn">Login</a>
         <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
+<button type="button" class="theme-cycle-btn mobile-theme-cycle" id="mobileThemePreferenceButton" aria-label="Appearance: Light" title="Light appearance enabled. Click to switch."><svg class="theme-cycle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-cycle-label">Light</span></button>
       </div>
     </div>
   </header>
@@ -81,16 +78,16 @@
     <section id="top" class="hero-editorial denim-black">
       <div class="container">
         <div class="hero-notice-bar" id="studioNoticeBar">
-          <span id="studioNoticeText">Studio Open: Custom hand-painted jeans &amp; jackets, made to order.</span>
+          <span id="studioNoticeText">Every piece tells a story — made by hand, painted with care, and created just for you.</span>
           <a href="#commission" style="text-decoration: underline; font-weight: 600;">Place Order Now</a>
         </div>
 
         <div class="hero-layout">
           <div class="hero-copy" data-enter>
-            <span class="hero-kicker">Custom Hand-Painted Denim Studio</span>
+            <span class="hero-kicker">Wearable Art · Thoughtfully Hand-Painted</span>
             <h1 class="display-heading">Hand-painted jeans and jackets built to be worn.</h1>
             <p class="hero-subline">
-              Send your denim jacket or jeans, or pick a new piece, and have your chosen artwork painted by hand with fabric and acrylic paints, then sealed with varnish and heat-cured for manual washing.
+              Your idea, brought to life by hand. Each garment is carefully painted with fabric and acrylic paints, then sealed and heat-set so your wearable art is made to be loved and lived in.
             </p>
             <div class="hero-actions">
               <a href="#commission" class="btn btn-order-bright">Order Now</a>
@@ -100,7 +97,7 @@
             <div class="hero-facts">
               <span>Fabric &amp; acrylic paints</span>
               <span>Varnished and heat-set</span>
-              <span>Painted to order</span>
+              <span>Made by hand, with care</span>
             </div>
           </div>
 
@@ -522,14 +519,14 @@
       </div>
     </section>
 
-    <!-- ORDER / COMMISSION BUILDER (With Reference Image Upload + JazzCash & EasyPaisa Only) -->
+    <!-- ORDER / COMMISSION BUILDER -->
     <section id="commission" class="section denim-indigo seam-top">
       <div class="container">
         <div class="section-header centered">
           <span class="eyebrow">Place Your Order</span>
           <h2 class="section-heading">Order &amp; Commission Builder</h2>
           <p class="body-copy">
-            Choose a ready article or build a custom piece, attach artwork or inspiration, choose your payment method at checkout, and place your order.
+            Choose a ready-to-wear artwork or dream up something personal. Every custom piece is painted by hand with patience, care, and attention to detail.
           </p>
         </div>
 
@@ -551,12 +548,25 @@
             <div class="form-row">
               <div class="field">
                 <label for="clientName">Your Name</label>
-                <input type="text" id="clientName" maxlength="60" placeholder="e.g., Ayesha Khan">
+                <input type="text" id="clientName" maxlength="60" autocomplete="name" required placeholder="e.g., Ayesha Khan">
               </div>
               <div class="field">
                 <label for="clientEmail">Your Email</label>
-                <input type="email" id="clientEmail" maxlength="80" placeholder="you@example.com">
+                <input type="email" id="clientEmail" maxlength="120" autocomplete="email" required placeholder="you@example.com">
               </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="clientPhone">WhatsApp Number</label>
+                <input type="tel" id="clientPhone" maxlength="24" autocomplete="tel" required placeholder="+92 3XX XXXXXXX">
+              </div>
+              <div class="field">
+                <label for="clientCity">City / Area</label>
+                <input type="text" id="clientCity" maxlength="60" placeholder="Your city / area" required>
+              </div>
+            </div>
+            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+              <label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="form-row">
@@ -660,12 +670,12 @@
               <button type="button" id="copyBriefBtn" class="btn btn-outline-dark" style="width: 100%;">
                 Copy Order for Instagram DM (@okamimeam)
               </button>
-              <a id="emailOrderBtn" href="mailto:okamimeam@gmail.com" class="btn btn-outline-dark" style="width: 100%;">
+              <a id="emailOrderBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com" class="btn btn-outline-dark" style="width: 100%;" target="_blank" rel="noopener noreferrer">
                 Send Order via Email (okamimeam@gmail.com)
               </a>
             </div>
 
-            <div class="toast" id="copyToast" role="status">Order saved.</div>
+            <div class="toast" id="copyToast" role="status" aria-live="polite">Order saved.</div>
 
             <div class="channel-links">
               <a class="channel-link" href="https://instagram.com/okamimeam" target="_blank" rel="noopener noreferrer">
@@ -676,7 +686,7 @@
                 <span>Phone &amp; WhatsApp · 03214149899</span>
                 <span>Call</span>
               </a>
-              <a class="channel-link" href="mailto:okamimeam@gmail.com">
+              <a class="channel-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com" target="_blank" rel="noopener noreferrer">
                 <span>Email · okamimeam@gmail.com</span>
                 <span>Write</span>
               </a>
@@ -718,7 +728,7 @@
             <form id="adminLoginForm" style="display: none;" novalidate>
               <div class="field">
                 <label for="adminLoginEmail">Admin Email</label>
-                <input type="email" id="adminLoginEmail" placeholder="okamimeam@gmail.com" required>
+                <input type="email" id="adminLoginEmail" placeholder="abc1234@gmail.com" required>
               </div>
               <div class="field">
                 <label for="adminLoginPasscode">Admin Passcode</label>
@@ -740,6 +750,8 @@
               <button type="button" class="btn btn-outline-dark btn-sm" id="logoutBtn" style="display: none;">Sign Out</button>
               <a href="#cart" class="btn btn-outline-dark btn-sm">Open Cart</a>
               <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
+              <a class="btn btn-whatsapp-contact btn-sm" href="https://wa.me/923214149899?text=Hello%20Canvas%20%26%20Clothes%2C%20I%20need%20help%20with%20a%20custom%20order." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+              <a class="btn btn-email-contact btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com&su=Canvas%20%26%20Clothes%20Customer%20Inquiry" target="_blank" rel="noopener noreferrer">Email Us</a>
             </div>
           </div>
         </div>
@@ -747,9 +759,12 @@
         <!-- ADMIN ONLY EDITABLE AREA -->
         <div class="admin-studio-panel" id="adminStudioPanel">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--color-hairline); padding-bottom: 18px;">
-            <div>
-              <span class="signal-badge">ADMIN ACCESS ACTIVE</span>
-              <h3 class="section-heading" style="margin-top: 8px; font-size: 26px;">Studio Admin Dashboard</h3>
+            <div class="admin-dashboard-heading">
+              <img class="admin-dashboard-logo" src="assets/images/logo-canvas-clothes.jpg" alt="Canvas &amp; Clothes official logo">
+              <div class="admin-dashboard-heading-copy">
+                <span class="signal-badge">ADMIN ACCESS ACTIVE</span>
+                <h3 class="section-heading" style="margin-top: 8px; font-size: 26px;">Studio Admin Dashboard</h3>
+              </div>
             </div>
             <button type="button" class="btn btn-outline-dark btn-sm" id="adminResetCatalogBtn">Reset Default Products</button>
           </div>
@@ -972,7 +987,7 @@
     <section id="how-it-works" class="section denim-ash seam-top">
       <div class="container">
         <div class="section-header centered">
-          <span class="eyebrow">How Ordering Works</span>
+          <span class="eyebrow">Made With Care, From First Sketch to Final Brushstroke</span>
           <h2 class="section-heading">How Commissions Work</h2>
         </div>
 
@@ -980,10 +995,10 @@
           <div class="step-cell">
             <div class="step-code">
               <span>Step 01</span>
-              <span class="signal-badge">SEND</span>
+              <span class="signal-badge">MADE BY HAND</span>
             </div>
             <h3 class="step-title">Send Your Garment</h3>
-            <p class="step-desc">Send your denim jacket, jeans, or other paint-suitable clothing, or choose a new piece from the store.</p>
+            <p class="step-desc">Share your garment and the idea you would love to wear. We will help bring it to life with hand-painted details.</p>
           </div>
 
           <div class="step-cell">
@@ -995,10 +1010,10 @@
           <div class="step-cell">
             <div class="step-code">
               <span>Step 03</span>
-              <span class="signal-badge">PAY</span>
+              <span class="signal-badge">MADE WITH LOVE</span>
             </div>
             <h3 class="step-title">Confirm &amp; Get Timeline</h3>
-            <p class="step-desc">Pay securely at checkout and confirm your completion time by phone.</p>
+            <p class="step-desc">Once your design and quote are confirmed, we will coordinate the details with you personally.</p>
           </div>
 
           <div class="step-cell">
@@ -1102,12 +1117,12 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Which payment methods are accepted?</span>
+                <span>How is each piece made?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel">
                 <div class="faq-panel-inner">
-                  Payments are accepted via JazzCash and EasyPaisa. Pricing is quoted once you share your garment type and artwork idea.
+                  Every piece is painted by hand, one brushstroke at a time. We take care with the details, finish the artwork to help it last, and make each garment feel personal. Share your idea with us for a custom quote.
                 </div>
               </div>
             </div>
@@ -1131,7 +1146,7 @@
               </button>
               <div class="faq-panel">
                 <div class="faq-panel-inner">
-                  Send your denim jacket, jeans, or paint-suitable garment within Lahore, Pakistan. Message @okamimeam on Instagram, chat on WhatsApp at 0321-4149899, or email okamimeam@gmail.com.
+                  Have an idea in mind? Get in touch and tell us what you would love to wear. Message @okamimeam on Instagram, chat on WhatsApp at 0321-4149899, or email okamimeam@gmail.com.
                 </div>
               </div>
             </div>
@@ -1163,7 +1178,7 @@
             <li><a href="#login">Client &amp; Admin Login</a></li>
             <li><a href="#commission">Place Order</a></li>
             <li><a href="#faqs">Washing &amp; Heat-Set FAQs</a></li>
-            <li><span>Painted to Order</span></li>
+            <li><span>Thoughtfully Hand-Painted</span></li>
           </ul>
         </div>
 
@@ -1172,7 +1187,7 @@
           <ul class="footer-links">
             <li><a href="https://instagram.com/okamimeam" target="_blank" rel="noopener noreferrer">Instagram: @okamimeam</a></li>
             <li><a href="https://wa.me/923214149899" target="_blank" rel="noopener noreferrer">WhatsApp: 0321-4149899</a></li>
-            <li><a href="mailto:okamimeam@gmail.com">okamimeam@gmail.com</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com" target="_blank" rel="noopener noreferrer">okamimeam@gmail.com</a></li>
             <li><button type="button" id="backToTopBtn" class="btn btn-outline-dark btn-sm" style="margin-top: 8px;">Back to Top</button></li>
           </ul>
         </div>
@@ -1180,10 +1195,16 @@
 
       <div class="footer-bottom">
         <span>Canvas &amp; Clothes · Wear Your Imagination.</span>
-        <span>Hand-painted denim studio.</span>
+        <span>One-of-a-kind wearable art, made by hand.</span>
       </div>
     </div>
   </footer>
+
+
+  <div class="floating-contact-actions" role="group" aria-label="Quick contact options">
+    <a class="floating-contact-btn whatsapp-contact" href="https://wa.me/923214149899?text=Hello%20Canvas%20%26%20Clothes%2C%20I%20would%20like%20to%20ask%20about%20a%20custom%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat or place an order on WhatsApp"><span aria-hidden="true">✆</span><span>Chat / Order</span></a>
+    <a class="floating-contact-btn email-contact" href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com&su=Canvas%20%26%20Clothes%20Inquiry" aria-label="Email the Canvas and Clothes studio" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✉</span><span>Email Studio</span></a>
+  </div>
 
   <!-- PRODUCT DETAIL MODAL (Finished Garment Details + Add to Cart + Place Order) -->
   <div class="modal-backdrop" id="artworkModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1223,7 +1244,7 @@
     <img id="lightboxImg" src="" alt="">
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=merge-20261217"></script>
   <script src="wardrobe.bundle.js"></script>
 </body>
 </html>

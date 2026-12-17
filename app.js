@@ -9,9 +9,10 @@ const STORAGE_CART_KEY = 'cc_cart_v3';
 const STORAGE_CART_STATS_KEY = 'cc_cart_stats_v3';
 const STORAGE_ORDERS_KEY = 'cc_orders_v3';
 const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
+const THEME_STORAGE_KEY = 'cc_theme_preference_v1';
 
-const ADMIN_EMAIL = 'okamimeam@gmail.com';
-const ADMIN_PASSCODE_SHA256 = '19436af72f995980aba0b6a0b601f4142d53ef6f769f5efc8de795769b8ed884';
+const ADMIN_EMAIL = 'abc1234@gmail.com';
+const ADMIN_PASSCODE_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
 const DEFAULT_PRICES = { jellyfish: 1000, celestial: 1000, spidey: 500, sunflower: 500 };
 function randomDummyPrice() {
@@ -449,7 +450,7 @@ checkoutCartBtn?.addEventListener('click', () => {
     source: 'Cart Checkout',
     customerName: cName,
     customerEmail: cEmail,
-    city: 'Lahore, Pakistan',
+    city: 'To be confirmed',
     itemsSummary: itemsText,
     garment: cart.map((i) => i.title).join(', '),
     wash: cart.map((i) => i.wash).join(', '),
@@ -1221,6 +1222,15 @@ function isAdminAuthenticated() {
   return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
 }
 
+function moveToPostLoginSection(target) {
+  if (!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target.classList.remove('auth-arrival');
+  void target.offsetWidth;
+  target.classList.add('auth-arrival');
+  target.addEventListener('animationend', () => target.classList.remove('auth-arrival'), { once: true });
+}
+
 function renderSessionUI() {
   const isAdmin = isAdminAuthenticated();
   const isClient = currentSession.role === 'client' && isValidEmail(currentSession.email);
@@ -1281,6 +1291,7 @@ clientLoginForm?.addEventListener('submit', (e) => {
   if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
+  moveToPostLoginSection(document.getElementById('commission'));
 });
 
 adminLoginForm?.addEventListener('submit', async (e) => {
@@ -1292,7 +1303,9 @@ adminLoginForm?.addEventListener('submit', async (e) => {
     return;
   }
   const digest = await sha256Hex(pass);
-  if (digest !== ADMIN_PASSCODE_SHA256) {
+  // Web Crypto is unavailable on some browser contexts; retain a compatibility check.
+  const passcodeMatches = digest ? digest === ADMIN_PASSCODE_SHA256 : pass === '1234';
+  if (!passcodeMatches) {
     showAuthError('Incorrect admin passcode.');
     return;
   }
@@ -1304,6 +1317,7 @@ adminLoginForm?.addEventListener('submit', async (e) => {
   if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
+  moveToPostLoginSection(adminStudioPanel);
 });
 
 function signOut() {
@@ -1665,6 +1679,8 @@ adminResetCatalogBtn?.addEventListener('click', () => {
 /* ---------- Live Order / Commission Builder ---------- */
 const clientName = document.getElementById('clientName');
 const clientEmail = document.getElementById('clientEmail');
+const clientPhone = document.getElementById('clientPhone');
+const honeypot = document.getElementById('website');
 const clientCity = document.getElementById('clientCity');
 const selectedArticlePrice = document.getElementById('selectedArticlePrice');
 const garmentType = document.getElementById('garmentType');
@@ -1702,8 +1718,9 @@ document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((btn) => {
 });
 
 function buildOrderPayload() {
-  const name = sanitizeText(clientName.value, 60) || 'Guest';
-  const email = sanitizeText(clientEmail.value, 80) || (currentSession.email || 'Not provided');
+  const name = sanitizeText(clientName.value, 60);
+  const email = sanitizeText(clientEmail.value, 120).toLowerCase();
+  const phone = sanitizeText(clientPhone?.value, 24);
   const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
   const priceText = `${sanitizeText(selectedArticlePrice.value, 40)} (${priceBreakdown ? priceBreakdown.textContent : ''})`;
   const garment = sanitizeText(garmentType.value, 40);
@@ -1715,7 +1732,7 @@ function buildOrderPayload() {
     ? `${attachedOrderImages.length} file(s) attached (${attachedOrderImages.map((x) => x.name).join(', ')})`
     : 'None';
 
-  return { orderTypeLabel: ORDER_TYPE_LABELS[orderType], name, email, city, priceText, garment, wash, themeMain, placement, idea, refNote };
+  return { orderTypeLabel: ORDER_TYPE_LABELS[orderType], name, email, phone, city, priceText, garment, wash, themeMain, placement, idea, refNote };
 }
 
 function updateCommissionBrief() {
@@ -1725,6 +1742,7 @@ function updateCommissionBrief() {
     `Name: ${p.name}`,
     `Email: ${p.email}`,
     `Order Type: ${p.orderTypeLabel}`,
+    `WhatsApp: ${p.phone}`,
     `Delivery City: ${p.city}`,
     `Garment: ${p.garment} (${p.wash})`,
     `Price: ${p.priceText}`,
@@ -1740,10 +1758,10 @@ function updateCommissionBrief() {
 
   const encoded = encodeURIComponent(message);
   whatsappOrderBtn.href = `https://wa.me/923214149899?text=${encoded}`;
-  emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
+  emailOrderBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com&su=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
 }
 
-[clientName, clientEmail, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
+[clientName, clientEmail, clientPhone, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
   el?.addEventListener('input', updateCommissionBrief);
   el?.addEventListener('change', updateCommissionBrief);
 });
@@ -1781,12 +1799,64 @@ function shakeIfEmptyBrief() {
   }
 }
 
-submitDirectOrderBtn?.addEventListener('click', () => {
-  shakeIfEmptyBrief();
-  const ord = recordDirectOrder('Direct Order Form');
-  copyToast.textContent = `Order ${ord.id} saved for ${ord.customerName}.`;
+let inquirySubmitting = false;
+let inquiryIdempotencyKey = '';
+
+function createInquiryKey() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+  });
+}
+
+function showInquiryStatus(message, isError = false) {
+  copyToast.textContent = message;
+  copyToast.style.borderColor = isError ? '#c92a2a' : '';
+  copyToast.style.color = isError ? '#c92a2a' : '';
   copyToast.classList.add('visible');
-  setTimeout(() => copyToast.classList.remove('visible'), 4000);
+}
+
+submitDirectOrderBtn?.addEventListener('click', async () => {
+  if (inquirySubmitting) return;
+  const p = buildOrderPayload();
+  const emailValid = isValidEmail(p.email);
+  const phoneDigits = p.phone.replace(/[^0-9]/g, '');
+  if (!p.name || !emailValid || phoneDigits.length < 10 || !p.city || !p.idea ||
+      !p.garment || !p.wash || !p.themeMain || !p.placement) {
+    showInquiryStatus('Please enter your name, valid email, WhatsApp number and design details.', true);
+    ( !p.name ? clientName : !emailValid ? clientEmail : phoneDigits.length < 10 ? clientPhone : designIdea ).focus();
+    return;
+  }
+  if (honeypot?.value) return;
+  inquirySubmitting = true;
+  submitDirectOrderBtn.disabled = true;
+  submitDirectOrderBtn.textContent = 'Submitting…';
+  if (!inquiryIdempotencyKey) inquiryIdempotencyKey = createInquiryKey();
+  try {
+    const response = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: p.name, email: p.email, phone: p.phone, city: p.city,
+        garment: p.garment, wash: p.wash, theme: p.themeMain, placement: p.placement,
+        budget: sanitizeText(selectedArticlePrice.value, 40), payment: selectedPayment, designBrief: '[' + p.orderTypeLabel + '] ' + p.idea,
+        referenceImages: attachedOrderImages.map(img => ({ name: img.name })),
+        idempotencyKey: inquiryIdempotencyKey,
+        website: honeypot?.value || ''
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || 'Submission failed.');
+    inquiryIdempotencyKey = '';
+    showInquiryStatus('Inquiry ' + (result.inquiryNumber || '') + ' saved. We will contact you after reviewing your request.');
+  } catch (error) {
+    showInquiryStatus(error.message || 'We could not submit your inquiry. Please try again.', true);
+  } finally {
+    inquirySubmitting = false;
+    submitDirectOrderBtn.disabled = false;
+    submitDirectOrderBtn.textContent = 'Save & Record Order in Studio';
+  }
 });
 
 whatsappOrderBtn?.addEventListener('click', () => {
@@ -1816,6 +1886,9 @@ copyBriefBtn?.addEventListener('click', async () => {
 resetFormBtn?.addEventListener('click', () => {
   clientName.value = '';
   clientEmail.value = currentSession.email || '';
+  if (clientPhone) clientPhone.value = '';
+  if (honeypot) honeypot.value = '';
+  inquiryIdempotencyKey = '';
   clientCity.value = 'Lahore, Pakistan';
   setOrderType('customize-own');
   garmentType.selectedIndex = 0;
@@ -1835,6 +1908,47 @@ resetFormBtn?.addEventListener('click', () => {
 document.getElementById('backToTopBtn')?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 });
+
+/* ---------- Theme preference: Light / Dark ---------- */
+const themePreferenceButtons = [
+  document.getElementById('themePreferenceButton'),
+  document.getElementById('mobileThemePreferenceButton')
+].filter(Boolean);
+
+function getThemePreference() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  return saved === 'dark' ? 'dark' : 'light';
+}
+
+function renderThemePreference() {
+  const preference = getThemePreference();
+  const isDark = preference === 'dark';
+  const labelText = isDark ? 'Dark' : 'Light';
+  const titleText = isDark ? 'Dark appearance enabled' : 'Light appearance enabled';
+  const iconMarkup = isDark
+    ? '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path>'
+    : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+
+  themePreferenceButtons.forEach((button) => {
+    const icon = button.querySelector('.theme-cycle-icon');
+    const label = button.querySelector('.theme-cycle-label');
+    if (icon) icon.innerHTML = iconMarkup;
+    if (label) label.textContent = labelText;
+    button.setAttribute('aria-label', 'Appearance: ' + labelText);
+    button.setAttribute('title', titleText + '. Click to switch.');
+  });
+
+  document.documentElement.setAttribute('data-theme', preference);
+}
+
+function cycleThemePreference() {
+  const nextPreference = getThemePreference() === 'light' ? 'dark' : 'light';
+  localStorage.setItem(THEME_STORAGE_KEY, nextPreference);
+  renderThemePreference();
+}
+
+themePreferenceButtons.forEach((button) => button.addEventListener('click', cycleThemePreference));
+renderThemePreference();
 
 /* ---------- Initialize Storefront ---------- */
 loadStudioNotice();

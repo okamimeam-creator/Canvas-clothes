@@ -17,3 +17,9 @@ desktop.ini
 *.pat
 node_modules/
 HANDOFF_PROMPT.md
+# Local secrets
+.env.local
+.env.*.local
+.vercel
+desk_*.png
+mob_*.png
