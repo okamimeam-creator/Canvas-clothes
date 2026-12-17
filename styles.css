@@ -3641,3 +3641,36 @@ html[data-theme="dark"] .menu-sheet .menu-close:hover { color: #0D1014 !importan
 .nav-search-btn .search-line, .btn-search-hero .search-line { display: block; width: 56px; height: 0; border-bottom: 2px solid currentColor; opacity: 0.85; transition: width 0.2s ease; }
 .nav-search-btn:hover .search-line, .btn-search-hero:hover .search-line, .nav-search-btn:focus-visible .search-line { width: 72px; }
 html[data-theme="dark"] .nav-search-btn, html[data-theme="dark"] .btn-search-hero { color: #F4F7FC !important; }
+
+/* Taskbar polish: shared control height, even spacing, centred nav, smooth states */
+.site-header .header-inner { display: flex; align-items: center; gap: 18px; }
+.site-header .brand-lockup { flex: 0 0 auto; }
+.site-header .nav-links { flex: 1 1 auto; justify-content: center; gap: 2px; min-width: 0; }
+@media (min-width: 769px) { .site-header .nav-links, .site-header .header-cta-group { display: flex; align-items: center; } }
+.site-header .nav-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 6px; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease; }
+.site-header .nav-links a:hover { background: rgba(127, 150, 180, 0.16); }
+.site-header .header-cta-group { flex: 0 0 auto; gap: 8px; margin: 0; }
+.site-header .header-cta-group::after { content: ""; width: 1px; height: 26px; background: currentColor; opacity: 0.25; margin-left: 4px; order: 9; }
+.site-header .main-menu-btn { order: 0; margin-left: 0; }
+.site-header .nav-login-btn, .site-header .nav-order-btn, .site-header .main-menu-btn, .site-header .nav-search-btn {
+  box-sizing: border-box; height: 40px; min-height: 40px; padding: 0 16px; border-radius: 6px; line-height: 1; white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.site-header .nav-login-btn, .site-header .main-menu-btn { border-width: 1px; border-color: rgba(127, 150, 180, 0.55); }
+.site-header .nav-login-btn:hover, .site-header .main-menu-btn:hover { border-color: currentColor; background: rgba(127, 150, 180, 0.16); color: inherit; }
+.site-header .nav-order-btn:hover { box-shadow: 0 4px 14px rgba(0, 102, 230, 0.35); transform: translate3d(0, -1px, 0); }
+.site-header .nav-login-btn:active, .site-header .nav-order-btn:active, .site-header .main-menu-btn:active { transform: scale(0.97); }
+.site-header .nav-search-btn { padding: 0 8px; border-radius: 6px; }
+.site-header .nav-search-btn:hover { background: rgba(127, 150, 180, 0.16) !important; }
+.site-header .main-menu-btn { gap: 8px; padding: 0 14px; }
+@media (max-width: 1180px) { .site-header .nav-links a { padding: 0 8px; } .site-header .header-inner { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .site-header * { transition: none !important; } }
+/* Taskbar fit: tighter nav, shorter search line, text nav hides when space runs out (links remain in Menu) */
+.site-header .nav-links { flex: 1 1 0; overflow: hidden; }
+.site-header .nav-links a { padding: 0 9px; font-size: 13px; }
+.site-header .nav-search-btn .search-line { width: 34px; }
+.site-header .nav-search-btn:hover .search-line, .site-header .nav-search-btn:focus-visible .search-line { width: 44px; }
+.site-header .nav-login-btn, .site-header .nav-order-btn { padding: 0 14px; }
+@media (min-width: 769px) and (max-width: 1279px) { .site-header .nav-links { display: none; } .site-header .header-cta-group { margin-left: auto; } }
+@media (min-width: 1280px) { .site-header .header-inner.container { max-width: min(1400px, 100%); } }
+@media (min-width: 1280px) and (max-width: 1439px) { .site-header .nav-links a { padding: 0 7px; } .site-header .header-inner { gap: 12px; } }
