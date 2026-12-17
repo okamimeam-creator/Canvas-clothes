@@ -4,6 +4,7 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'client' check (role in ('client', 'admin')),
+  email text not null check (length(trim(email)) > 0),
   full_name text not null check (length(trim(full_name)) > 0),
   phone_number text not null check (length(trim(phone_number)) > 0),
   country text not null check (length(trim(country)) > 0),
@@ -14,6 +15,26 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Keep the admin-visible profile email aligned with Supabase Auth.
+create or replace function public.sync_auth_email_to_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  update public.profiles
+  set email = new.email, updated_at = now()
+  where id = new.id and email is distinct from new.email;
+  return new;
+end;
+$;
+
+drop trigger if exists sync_auth_email_to_profile_trigger on auth.users;
+create trigger sync_auth_email_to_profile_trigger
+after update of email on auth.users
+for each row execute function public.sync_auth_email_to_profile();
 
 create or replace function public.is_studio_admin()
 returns boolean
