@@ -1207,12 +1207,10 @@ designRefImages?.addEventListener('change', (e) => {
 });
 
 /* ---------- Auth System: Client (Email Only) vs Admin Studio ---------- */
-const clientRoleTab = document.getElementById('clientRoleTab');
-const adminRoleTab = document.getElementById('adminRoleTab');
 const clientLoginForm = document.getElementById('clientLoginForm');
-const adminLoginForm = document.getElementById('adminLoginForm');
+const loginPasscodeField = document.getElementById('loginPasscodeField');
+const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 const clientLoginEmail = document.getElementById('clientLoginEmail');
-const adminLoginEmail = document.getElementById('adminLoginEmail');
 const adminLoginPasscode = document.getElementById('adminLoginPasscode');
 const authErrorMsg = document.getElementById('authErrorMsg');
 
@@ -1227,17 +1225,6 @@ function showAuthError(msg) {
   authErrorMsg.classList.toggle('visible', Boolean(msg));
 }
 
-function setLoginRoleTab(mode) {
-  const isClient = mode === 'client';
-  clientRoleTab.classList.toggle('active', isClient);
-  adminRoleTab.classList.toggle('active', !isClient);
-  clientLoginForm.style.display = isClient ? 'block' : 'none';
-  adminLoginForm.style.display = isClient ? 'none' : 'block';
-  showAuthError('');
-}
-
-clientRoleTab?.addEventListener('click', () => setLoginRoleTab('client'));
-adminRoleTab?.addEventListener('click', () => setLoginRoleTab('admin'));
 
 function isAdminAuthenticated() {
   return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
@@ -1262,15 +1249,15 @@ function renderSessionUI() {
     sessionDesc.textContent = 'Admin controls unlocked. Manage products, check how many people carted each item, and review customer orders with reference images.';
     logoutBtn.style.display = 'inline-flex';
     adminStudioPanel.classList.add('unlocked');
-    if (headerLoginBtn) headerLoginBtn.textContent = 'Admin Studio';
-    if (mobileLoginBtn) mobileLoginBtn.textContent = 'Admin Studio';
+    if (headerLoginBtn) headerLoginBtn.textContent = 'Account';
+    if (mobileLoginBtn) mobileLoginBtn.textContent = 'Account';
     renderAdminProductList();
     renderAdminCartStats();
     renderAdminOrdersList();
   } else if (isClient) {
     sessionRoleBadge.textContent = 'CLIENT ACCOUNT';
     sessionHeading.textContent = `Signed in: ${currentSession.email}`;
-    sessionDesc.textContent = 'Your email is linked to your cart and commission orders. Only Studio Admin accounts can access the editable dashboard.';
+    sessionDesc.textContent = 'Your email is linked to your cart and commission orders.';
     logoutBtn.style.display = 'inline-flex';
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Account';
@@ -1286,7 +1273,7 @@ function renderSessionUI() {
   } else {
     sessionRoleBadge.textContent = 'NOT SIGNED IN';
     sessionHeading.textContent = 'Guest Mode';
-    sessionDesc.textContent = 'Sign in with your email to link your cart and orders, or sign in as Studio Admin to edit products and review cart and order details.';
+    sessionDesc.textContent = 'Sign in with your email to link your cart and orders.';
     logoutBtn.style.display = 'none';
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Login';
@@ -1294,15 +1281,47 @@ function renderSessionUI() {
   }
 }
 
-clientLoginForm?.addEventListener('submit', (e) => {
+function syncLoginPasscodeField() {
+  const email = sanitizeText(clientLoginEmail.value, 80).toLowerCase();
+  const needsPass = email === ADMIN_EMAIL;
+  if (loginPasscodeField) loginPasscodeField.hidden = !needsPass;
+  if (!needsPass && adminLoginPasscode) adminLoginPasscode.value = '';
+  return needsPass;
+}
+clientLoginEmail?.addEventListener('input', syncLoginPasscodeField);
+
+clientLoginForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = sanitizeText(clientLoginEmail.value, 80).toLowerCase();
   if (!isValidEmail(email)) {
     showAuthError('Please enter a valid email address.');
     return;
   }
-  if (email === ADMIN_EMAIL) {
-    showAuthError('For Studio Admin access, switch to the Admin Login tab and enter your passcode.');
+  if (syncLoginPasscodeField()) {
+    const pass = String(adminLoginPasscode.value || '');
+    if (!pass) {
+      showAuthError('Please enter your passcode.');
+      adminLoginPasscode.focus();
+      return;
+    }
+    const digest = await sha256Hex(pass);
+    if (!digest) {
+      showAuthError('Secure sign-in needs HTTPS (Web Crypto is unavailable in this browser context).');
+      return;
+    }
+    if (digest !== ADMIN_PASSCODE_SHA256) {
+      showAuthError('Incorrect passcode.');
+      return;
+    }
+    showAuthError('');
+    adminLoginPasscode.value = '';
+    currentSession = { role: 'admin', email };
+    writeJson(STORAGE_SESSION_KEY, currentSession);
+    document.getElementById('clientEmail').value = email;
+    if (cartCustomerEmail) cartCustomerEmail.value = email;
+    renderSessionUI();
+    updateCommissionBrief();
+    moveToPostLoginSection(adminStudioPanel);
     return;
   }
   showAuthError('');
@@ -1315,41 +1334,13 @@ clientLoginForm?.addEventListener('submit', (e) => {
   moveToPostLoginSection(document.getElementById('commission'));
 });
 
-adminLoginForm?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = sanitizeText(adminLoginEmail.value, 80).toLowerCase();
-  const pass = String(adminLoginPasscode.value || '');
-  if (email !== ADMIN_EMAIL) {
-    showAuthError('Admin editable access is restricted to the authorized studio admin email.');
-    return;
-  }
-  const digest = await sha256Hex(pass);
-  if (!digest) {
-    showAuthError('Secure sign-in needs HTTPS (Web Crypto is unavailable in this browser context).');
-    return;
-  }
-  if (digest !== ADMIN_PASSCODE_SHA256) {
-    showAuthError('Incorrect admin passcode.');
-    return;
-  }
-  showAuthError('');
-  adminLoginPasscode.value = '';
-  currentSession = { role: 'admin', email };
-  writeJson(STORAGE_SESSION_KEY, currentSession);
-  document.getElementById('clientEmail').value = email;
-  if (cartCustomerEmail) cartCustomerEmail.value = email;
-  renderSessionUI();
-  updateCommissionBrief();
-  moveToPostLoginSection(adminStudioPanel);
-});
-
 function signOut() {
   const wasAdmin = currentSession.role === 'admin';
   currentSession = { role: 'guest', email: '' };
   writeJson(STORAGE_SESSION_KEY, currentSession);
   cart = [];
   writeJson(STORAGE_CART_KEY, cart);
-  [clientLoginEmail, adminLoginEmail, adminLoginPasscode,
+  [clientLoginEmail, adminLoginPasscode,
     document.getElementById('clientEmail'), cartCustomerEmail,
     document.getElementById('cartCustomerName')].forEach((el) => { if (el) el.value = ''; });
   ['adminProductList', 'adminCartStatsList', 'adminOrdersList'].forEach((id) => {
@@ -1357,7 +1348,7 @@ function signOut() {
     if (el) el.textContent = '';
   });
   showAuthError('');
-  setLoginRoleTab(wasAdmin ? 'admin' : 'client');
+  syncLoginPasscodeField();
   renderSessionUI();
   renderCart();
   updateCommissionBrief();
