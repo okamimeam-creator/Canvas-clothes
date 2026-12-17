@@ -1303,9 +1303,11 @@ adminLoginForm?.addEventListener('submit', async (e) => {
     return;
   }
   const digest = await sha256Hex(pass);
-  // Web Crypto is unavailable on some browser contexts; retain a compatibility check.
-  const passcodeMatches = digest ? digest === ADMIN_PASSCODE_SHA256 : pass === '1234';
-  if (!passcodeMatches) {
+  if (!digest) {
+    showAuthError('Secure sign-in needs HTTPS (Web Crypto is unavailable in this browser context).');
+    return;
+  }
+  if (digest !== ADMIN_PASSCODE_SHA256) {
     showAuthError('Incorrect admin passcode.');
     return;
   }

@@ -9,8 +9,14 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "bundle": "esbuild src/wardrobe.js --bundle --minify --format=iife --target=es2019 --outfile=wardrobe.bundle.js",
-    "serve": "python3 -m http.server 8765"
+    "serve": "python3 -m http.server 8765",
+    "admin-hash": "node scripts/admin-hash.js"
   },
-  "dependencies": { "gsap": "^3.12.5", "lenis": "^1.1.20" },
-  "devDependencies": { "esbuild": "^0.24.0" }
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
 }
