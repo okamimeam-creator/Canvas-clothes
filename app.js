@@ -1129,6 +1129,15 @@ function isAdminAuthenticated() {
   return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
 }
 
+function moveToPostLoginSection(target) {
+  if (!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target.classList.remove('auth-arrival');
+  void target.offsetWidth;
+  target.classList.add('auth-arrival');
+  target.addEventListener('animationend', () => target.classList.remove('auth-arrival'), { once: true });
+}
+
 function renderSessionUI() {
   const isAdmin = isAdminAuthenticated();
   const isClient = currentSession.role === 'client' && isValidEmail(currentSession.email);
@@ -1189,6 +1198,7 @@ clientLoginForm?.addEventListener('submit', (e) => {
   if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
+  moveToPostLoginSection(document.getElementById('commission'));
 });
 
 adminLoginForm?.addEventListener('submit', async (e) => {
@@ -1212,6 +1222,7 @@ adminLoginForm?.addEventListener('submit', async (e) => {
   if (cartCustomerEmail) cartCustomerEmail.value = email;
   renderSessionUI();
   updateCommissionBrief();
+  moveToPostLoginSection(adminStudioPanel);
 });
 
 logoutBtn?.addEventListener('click', () => {
