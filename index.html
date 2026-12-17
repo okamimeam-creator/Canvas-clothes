@@ -43,35 +43,56 @@
         <a href="#cart" class="nav-login-btn" id="headerCartBtn">Cart (0)</a>
         <a href="#login" class="nav-login-btn" id="headerLoginBtn">Login</a>
         <a href="#commission" class="nav-order-btn">Place Order</a>
-<button type="button" class="theme-cycle-btn " id="themePreferenceButton" aria-label="Appearance: Light" title="Light appearance enabled. Click to switch."><svg class="theme-cycle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-cycle-label">Light</span></button>
       </div>
 
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="17" x2="21" y2="17"></line>
-        </svg>
+      <button type="button" class="main-menu-btn" id="mainMenuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mainMenuPanel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        <span class="main-menu-label">Menu</span>
       </button>
     </div>
+  </header>
 
-    <div class="mobile-drawer" id="mobileDrawer">
-      <nav aria-label="Mobile navigation">
+  <div class="menu-panel" id="mainMenuPanel" role="dialog" aria-modal="true" aria-labelledby="mainMenuTitle" hidden data-lenis-prevent>
+    <div class="menu-backdrop" data-menu-close></div>
+    <aside class="menu-sheet">
+      <div class="menu-head">
+        <h2 id="mainMenuTitle">Menu</h2>
+        <button type="button" class="menu-close" id="mainMenuClose" aria-label="Close menu">Close &times;</button>
+      </div>
+      <nav class="menu-links" aria-label="Main menu">
         <a href="#explore-search">Search Styles &amp; Articles</a>
         <a href="#new-arrivals">New Arrivals</a>
+        <a href="#wardrobe">Wardrobe</a>
         <a href="#collection">Collection</a>
         <a href="#styles">Painting Themes</a>
-        <a href="#process">Cosmic Artwork Process</a>
+        <a href="#process">How It Works</a>
         <a href="#faqs">Care &amp; FAQs</a>
       </nav>
-      <div class="mobile-drawer-actions">
+      <div class="menu-actions">
         <a href="#cart" class="btn btn-outline-dark btn-sm" id="mobileCartBtn">Cart (0)</a>
         <a href="#login" class="btn btn-outline-dark btn-sm" id="mobileLoginBtn">Login</a>
         <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
-<button type="button" class="theme-cycle-btn mobile-theme-cycle" id="mobileThemePreferenceButton" aria-label="Appearance: Light" title="Light appearance enabled. Click to switch."><svg class="theme-cycle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span class="theme-cycle-label">Light</span></button>
       </div>
-    </div>
-  </header>
+      <section class="menu-settings" aria-labelledby="menuSettingsTitle">
+        <h3 id="menuSettingsTitle">Settings</h3>
+        <div class="menu-setting">
+          <span id="lblAppearance">Appearance</span>
+          <div class="menu-seg" role="radiogroup" aria-labelledby="lblAppearance">
+            <button type="button" role="radio" aria-checked="true" data-theme-choice="light">Light</button>
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="dark">Dark</button>
+          </div>
+        </div>
+        <div class="menu-setting">
+          <span id="lblMotion">Reduce motion</span>
+          <button type="button" class="menu-switch" role="switch" aria-checked="false" aria-labelledby="lblMotion" id="setReduceMotion"><span class="menu-knob"></span></button>
+        </div>
+        <div class="menu-setting">
+          <span id="lblText">Larger text &amp; buttons</span>
+          <button type="button" class="menu-switch" role="switch" aria-checked="false" aria-labelledby="lblText" id="setLargeText"><span class="menu-knob"></span></button>
+        </div>
+      </section>
+    </aside>
+  </div>
 
   <main id="main-content">
     <!-- HERO -->
