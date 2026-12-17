@@ -494,7 +494,11 @@
 
             <div class="field">
               <label for="cartCustomerEmail">Customer Email</label>
-              <input type="email" id="cartCustomerEmail" maxlength="80" placeholder="you@example.com">
+              <input type="email" id="cartCustomerEmail" maxlength="120" placeholder="you@example.com" required>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="cartCustomerPhone">Phone / WhatsApp</label><input type="tel" id="cartCustomerPhone" required placeholder="+92 3xx xxxxxxx"></div>
+              <div class="field"><label for="cartCustomerCity">Delivery City</label><input type="text" id="cartCustomerCity" value="Lahore, Pakistan" required></div>
             </div>
 
             <div class="field">
@@ -699,6 +703,16 @@
           </p>
         </div>
 
+        <div class="session-status-card" style="margin-bottom:20px;">
+          <h3 class="sub-heading">Track Your Order</h3>
+          <p class="body-copy">Enter your tracking code and the email address used at checkout to view the latest progress.</p>
+          <div class="form-row">
+            <div class="field"><label for="trackingCodeInput">Tracking Code</label><input id="trackingCodeInput" autocomplete="off" placeholder="Tracking code"></div>
+            <div class="field"><label for="trackingEmailInput">Order Email</label><input id="trackingEmailInput" type="email" placeholder="you@example.com"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="trackOrderBtn">Track Order</button>
+          <div id="customerOrderTrackingResult" role="status" style="margin-top:12px;"></div>
+        </div>
         <div class="login-grid">
           <div class="login-card">
 
@@ -758,7 +772,7 @@
           <div class="admin-orders-section">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
               <h4 class="sub-heading">Customer Orders &amp; Specific Details</h4>
-              <button type="button" class="btn btn-outline-dark btn-sm" id="adminClearOrdersBtn">Clear Order Log</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="adminClearOrdersBtn">Database History Protected</button>
             </div>
             <div id="adminOrdersList"></div>
           </div>
@@ -1223,7 +1237,9 @@
     <img id="lightboxImg" src="" alt="">
   </div>
 
-  <script src="app.js?v=merge-20261217"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js?v=orders-integration-20261217"></script>
+  <script src="orders-integration.js?v=1"></script>
   <script src="wardrobe.bundle.js"></script>
 </body>
 </html>
