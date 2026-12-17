@@ -117,7 +117,7 @@ module.exports = async function handler(req, res) {
       }
       const admin = verifyAdmin(req);
       if (!admin) return reply(res, 401, { error: "Admin session expired. Please sign in again." });
-      const rows = await db("orders?select=*,order_items(*),order_status_history(*)&order_created_at=desc".replace("order_created_at=desc", "created_at.desc"));
+      const rows = await db("orders?select=*,order_items(*),order_status_history(*)&order=created_at.desc");
       return reply(res, 200, { ok: true, orders: rows || [] });
     }
     if (req.method === "PATCH") {
