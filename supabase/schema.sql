@@ -91,7 +91,7 @@ on public.profiles for update to authenticated
 using (id = auth.uid() or public.is_studio_admin())
 with check (id = auth.uid() or public.is_studio_admin());
 
-using (customer_id = auth.uid() or public.is_studio_admin());
+-- Orders are private: clients may submit their own orders.
 create table if not exists public.customer_orders (
   id uuid primary key default gen_random_uuid(),
   customer_id uuid not null references auth.users(id) on delete restrict,
