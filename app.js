@@ -206,6 +206,11 @@ function loadCatalog() {
 
 let catalog = loadCatalog();
 let cart = readJson(STORAGE_CART_KEY, []);
+Object.defineProperty(window, 'ccCart', {
+  configurable: false,
+  get: () => cart,
+  set: value => { cart = Array.isArray(value) ? value : []; }
+});
 let cartStats = readJson(STORAGE_CART_STATS_KEY, {});
 let studioOrders = readJson(STORAGE_ORDERS_KEY, []);
 function normalizeSession(s) {
