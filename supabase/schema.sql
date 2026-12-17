@@ -86,9 +86,10 @@ on public.customer_orders for insert to authenticated
 with check (customer_id = auth.uid());
 
 drop policy if exists "Only admins read customer orders" on public.customer_orders;
-create policy "Only admins read customer orders"
+drop policy if exists "Clients read own orders; admins read all" on public.customer_orders;
+create policy "Clients read own orders; admins read all"
 on public.customer_orders for select to authenticated
-using (public.is_studio_admin());
+using (customer_id = auth.uid() or public.is_studio_admin());
 
 drop policy if exists "Only admins update customer orders" on public.customer_orders;
 create policy "Only admins update customer orders"
