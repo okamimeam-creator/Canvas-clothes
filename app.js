@@ -428,7 +428,7 @@ function renderCart() {
   });
 }
 
-let cartPaymentMethod = 'JazzCash';
+let cartPaymentMethod = 'Cash on Delivery (COD)';
 document.querySelectorAll('.cart-pay-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     cartPaymentMethod = btn.dataset.cartPayment;
@@ -1727,7 +1727,7 @@ const priceBreakdown = document.getElementById('priceBreakdown');
 
 const resetFormBtn = document.getElementById('resetFormBtn');
 
-let selectedPayment = 'JazzCash';
+let selectedPayment = 'Cash on Delivery (COD)';
 
 document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -1920,7 +1920,7 @@ resetFormBtn?.addEventListener('click', () => {
   attachedOrderImages = [];
   if (designRefImages) designRefImages.value = '';
   renderAttachedOrderImages();
-  selectedPayment = 'JazzCash';
+  selectedPayment = 'Cash on Delivery (COD)';
   document.querySelectorAll('.payment-btn:not(.cart-pay-btn)').forEach((b, i) => b.classList.toggle('active', i === 0));
   setSingleStyle('');
   updateCommissionBrief();
