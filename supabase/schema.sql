@@ -59,7 +59,8 @@ security definer
 set search_path = public
 as $$
 begin
-  -- SQL Editor bootstrap runs without an end-user JWT; normal client requests do not.\n  if new.role is distinct from old.role and auth.uid() is not null and not public.is_studio_admin() then
+  -- SQL Editor bootstrap runs without an end-user JWT; normal client requests do not.
+  if new.role is distinct from old.role and auth.uid() is not null and not public.is_studio_admin() then
     raise exception 'Only an authorized studio admin can change account roles';
   end if;
   new.updated_at := now();
