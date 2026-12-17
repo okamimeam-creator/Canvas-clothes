@@ -198,6 +198,29 @@ function normalizeSession(s) {
 }
 let currentSession = normalizeSession(readJson(STORAGE_SESSION_KEY, null));
 
+function discountOf(p) {
+  const d = Math.round(Number(p && p.discount) || 0);
+  return d > 0 && d < 100 ? d : 0;
+}
+function finalPrice(p) {
+  const base = Number(p && p.price) || 500;
+  return Math.round((base * (100 - discountOf(p))) / 100);
+}
+function fillPrice(el, p) {
+  el.textContent = '';
+  const d = discountOf(p);
+  if (!d) { el.textContent = `${finalPrice(p)} PKR`; return; }
+  const old = document.createElement('s');
+  old.className = 'price-old';
+  old.textContent = `${Number(p.price)} PKR`;
+  const badge = document.createElement('span');
+  badge.className = 'discount-badge';
+  badge.textContent = `-${d}%`;
+  el.appendChild(old);
+  el.appendChild(document.createTextNode(` ${finalPrice(p)} PKR `));
+  el.appendChild(badge);
+}
+
 function getArtworkById(id) {
   return catalog.find((item) => item.id === id) || null;
 }
@@ -257,20 +280,24 @@ function recordCartEngagement(pieceId) {
   }
 }
 
-function addToCart(pieceId) {
+function addToCart(pieceId, opts = {}) {
   const piece = getArtworkById(pieceId);
   if (!piece) return;
+  const size = opts.size ? String(opts.size).slice(0, 4) : '';
+  const key = size ? `${piece.id}@${size}` : piece.id;
 
-  const existing = cart.find((c) => c.id === piece.id);
+  const existing = cart.find((c) => c.id === key);
   if (existing) {
     existing.qty += 1;
   } else {
     cart.push({
-      id: piece.id,
-      title: piece.title,
+      id: key,
+      pieceId: piece.id,
+      title: size ? `${piece.title} (Size ${size})` : piece.title,
+      size,
       garment: piece.garment,
       wash: piece.wash,
-      price: Number(piece.price) || 500,
+      price: finalPrice(piece),
       image: getArtworkImage(piece),
       qty: 1
     });
@@ -447,6 +474,7 @@ checkoutCartBtn?.addEventListener('click', () => {
 /* ---------- Order Pre-fill Helper ---------- */
 function startOrderForPiece(piece) {
   if (!piece) return;
+  setTimeout(() => setOrderType('ready-made', piece.id), 0);
   document.getElementById('garmentType').value = piece.garment || 'Denim Jeans';
   const washSelect = document.getElementById('denimWash');
   Array.from(washSelect.options).forEach((opt) => {
@@ -455,13 +483,7 @@ function startOrderForPiece(piece) {
     }
   });
   setSingleStyle(piece.theme || '');
-  const priceSelect = document.getElementById('selectedArticlePrice');
-  const priceVal = `${piece.price} PKR`;
-  Array.from(priceSelect.options).forEach((opt) => {
-    if (opt.value === priceVal) {
-      priceSelect.value = opt.value;
-    }
-  });
+  const priceVal = `${finalPrice(piece)} PKR`;
   document.getElementById('artworkPlacement').value = piece.placement || 'Single Leg / Pocket Motif';
   document.getElementById('designIdea').value = `Order for "${piece.title}" (${priceVal}) - ${piece.summary}`;
   updateCommissionBrief();
@@ -508,7 +530,7 @@ function renderNewArrivals() {
     badge.textContent = piece.badge || 'NEW IN';
     const price = document.createElement('span');
     price.className = 'price-tag';
-    price.textContent = `${piece.price} PKR`;
+    fillPrice(price, piece);
     topRow.appendChild(badge);
     topRow.appendChild(price);
 
@@ -564,7 +586,7 @@ function renderNewArrivals() {
     const orderBtn = document.createElement('button');
     orderBtn.type = 'button';
     orderBtn.className = 'btn btn-order-bright btn-sm';
-    orderBtn.textContent = `Place Order · ${piece.price} PKR`;
+    orderBtn.textContent = `Place Order · ${finalPrice(piece)} PKR`;
     orderBtn.addEventListener('click', () => startOrderForPiece(piece));
 
     btnRow.appendChild(cartBtn);
@@ -600,8 +622,8 @@ function getVisibleCatalog() {
   const list = catalog.filter((p) =>
     (activeCollectionFilter === 'all' || (p.tags || []).includes(activeCollectionFilter)) &&
     (activeColorFilter === 'all' || getDenimColor(p) === activeColorFilter));
-  if (activePriceSort === 'asc') list.sort((a, b) => a.price - b.price);
-  if (activePriceSort === 'desc') list.sort((a, b) => b.price - a.price);
+  if (activePriceSort === 'asc') list.sort((a, b) => finalPrice(a) - finalPrice(b));
+  if (activePriceSort === 'desc') list.sort((a, b) => finalPrice(b) - finalPrice(a));
   return list;
 }
 
@@ -659,7 +681,7 @@ function renderCollectionGrid() {
     specLine.textContent = `${piece.garment} · ${piece.wash}`;
     const priceTag = document.createElement('span');
     priceTag.className = 'price-tag';
-    priceTag.textContent = `${piece.price} PKR`;
+    fillPrice(priceTag, piece);
     priceRow.appendChild(specLine);
     priceRow.appendChild(priceTag);
 
@@ -687,7 +709,7 @@ function renderCollectionGrid() {
     orderBtn.type = 'button';
     orderBtn.className = 'btn btn-order-bright btn-sm';
     orderBtn.style.width = '100%';
-    orderBtn.textContent = `Place Order · ${piece.price} PKR`;
+    orderBtn.textContent = `Place Order · ${finalPrice(piece)} PKR`;
     orderBtn.addEventListener('click', () => startOrderForPiece(piece));
 
     const detailsBtn = document.createElement('button');
@@ -754,7 +776,7 @@ function runSiteSearch() {
     img.alt = p.title;
 
     const title = document.createElement('strong');
-    title.textContent = `${p.title} (${p.price} PKR)`;
+    title.textContent = `${p.title} (${finalPrice(p)} PKR)`;
     const desc = document.createElement('p');
     desc.style.fontSize = '13px';
     desc.style.margin = '4px 0';
@@ -912,7 +934,7 @@ function openArtworkModal(id) {
   currentModalPiece = piece;
 
   modalWashBadge.textContent = (piece.wash || 'Denim').toUpperCase();
-  modalPriceTag.textContent = `${piece.price} PKR`;
+  fillPrice(modalPriceTag, piece);
   modalTitle.textContent = piece.title;
   modalDesc.textContent = piece.description;
   modalMainImg.src = getArtworkImage(piece);
@@ -920,7 +942,7 @@ function openArtworkModal(id) {
 
   modalSpecs.textContent = '';
   const specRows = [
-    ['Price', `${piece.price} PKR`],
+    ['Price', discountOf(piece) ? `${finalPrice(piece)} PKR (was ${piece.price}, ${discountOf(piece)}% off)` : `${finalPrice(piece)} PKR`],
     ['Garment & Fit', `${piece.garment} (${piece.fitDetail})`],
     ['Denim Wash', piece.wash],
     ['Theme', piece.theme],
@@ -1099,6 +1121,21 @@ const designRefImages = document.getElementById('designRefImages');
 const designRefPreviews = document.getElementById('designRefPreviews');
 let attachedOrderImages = [];
 
+function refThumb(imgObj) {
+  if (String(imgObj.dataUrl).startsWith('data:application/pdf')) {
+    const a = document.createElement('a');
+    a.className = 'ref-pdf-chip';
+    a.href = imgObj.dataUrl;
+    a.download = imgObj.name || 'artwork.pdf';
+    a.textContent = `PDF · ${imgObj.name || 'artwork.pdf'}`;
+    return a;
+  }
+  const img = document.createElement('img');
+  img.src = imgObj.dataUrl;
+  img.alt = imgObj.name || 'Customer reference';
+  return img;
+}
+
 function renderAttachedOrderImages() {
   if (!designRefPreviews) return;
   designRefPreviews.textContent = '';
@@ -1107,9 +1144,7 @@ function renderAttachedOrderImages() {
     const item = document.createElement('div');
     item.className = 'ref-thumb-item';
 
-    const img = document.createElement('img');
-    img.src = imgObj.dataUrl;
-    img.alt = imgObj.name;
+    const img = refThumb(imgObj);
 
     const rm = document.createElement('button');
     rm.type = 'button';
@@ -1130,7 +1165,9 @@ function renderAttachedOrderImages() {
 designRefImages?.addEventListener('change', (e) => {
   const files = Array.from(e.target.files || []).slice(0, 4);
   files.forEach((file) => {
-    if (!file.type.startsWith('image/')) return;
+    const isPdf = file.type === 'application/pdf';
+    if (!file.type.startsWith('image/') && !isPdf) return;
+    if (file.size > (isPdf ? 1.5 : 3) * 1024 * 1024) { copyToast.textContent = `${file.name} is too large (max ${isPdf ? '1.5' : '3'} MB).`; copyToast.classList.add('visible'); setTimeout(() => copyToast.classList.remove('visible'), 3500); return; }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
@@ -1385,10 +1422,7 @@ function renderAdminOrdersList() {
       const thumbs = document.createElement('div');
       thumbs.className = 'admin-order-thumbs';
       ord.refImages.forEach((imgObj) => {
-        const im = document.createElement('img');
-        im.src = imgObj.dataUrl;
-        im.alt = imgObj.name || 'Customer reference';
-        thumbs.appendChild(im);
+        thumbs.appendChild(refThumb(imgObj));
       });
       card.appendChild(thumbs);
     }
@@ -1411,6 +1445,7 @@ const adminEditId = document.getElementById('adminEditId');
 const adminTitle = document.getElementById('adminTitle');
 const adminGarmentType = document.getElementById('adminGarmentType');
 const adminPrice = document.getElementById('adminPrice');
+const adminDiscount = document.getElementById('adminDiscount');
 const adminWash = document.getElementById('adminWash');
 const adminTheme = document.getElementById('adminTheme');
 const adminBadge = document.getElementById('adminBadge');
@@ -1470,6 +1505,7 @@ function clearAdminForm() {
   adminTitle.value = '';
   adminGarmentType.selectedIndex = 0;
   adminPrice.value = '500';
+  adminDiscount.value = '0';
   adminWash.selectedIndex = 0;
   adminTheme.value = 'Custom Artwork';
   adminBadge.value = 'NEW IN';
@@ -1490,7 +1526,8 @@ adminProductForm?.addEventListener('submit', (e) => {
   if (!title) return;
 
   const garment = sanitizeText(adminGarmentType.value, 40);
-  const price = Number(adminPrice.value) === 1000 ? 1000 : 500;
+  const price = Math.min(100000, Math.max(100, Math.round(Number(adminPrice.value) || 500)));
+  const discount = Math.min(90, Math.max(0, Math.round(Number(adminDiscount.value) || 0)));
   const wash = sanitizeText(adminWash.value, 40);
   const theme = sanitizeText(adminTheme.value, 40) || 'Custom Artwork';
   const badge = sanitizeText(adminBadge.value, 20) || 'NEW IN';
@@ -1506,6 +1543,7 @@ adminProductForm?.addEventListener('submit', (e) => {
       existing.title = title;
       existing.garment = garment;
       existing.price = price;
+      existing.discount = discount;
       existing.wash = wash;
       existing.theme = theme;
       existing.badge = badge;
@@ -1524,6 +1562,7 @@ adminProductForm?.addEventListener('submit', (e) => {
       badge,
       isNewArrival,
       price,
+      discount,
       wash,
       garment,
       tags,
@@ -1577,6 +1616,7 @@ function renderAdminProductList() {
       adminTitle.value = piece.title;
       adminGarmentType.value = piece.garment;
       adminPrice.value = String(piece.price);
+      adminDiscount.value = String(discountOf(piece));
       adminWash.value = piece.wash;
       adminTheme.value = piece.theme;
       adminBadge.value = piece.badge;
@@ -1638,6 +1678,16 @@ const whatsappOrderBtn = document.getElementById('whatsappOrderBtn');
 const emailOrderBtn = document.getElementById('emailOrderBtn');
 const copyBriefBtn = document.getElementById('copyBriefBtn');
 const copyToast = document.getElementById('copyToast');
+const ORDER_TYPE_LABELS = {
+  'customize-own': 'Customize Our Piece (your own denim)',
+  'ready-made': 'Buy a New Ready-Made Piece',
+  'customize-new': 'Customize a New Piece'
+};
+let orderType = 'customize-own';
+const orderPieceSelect = document.getElementById('orderPiece');
+const orderPieceField = document.getElementById('orderPieceField');
+const priceBreakdown = document.getElementById('priceBreakdown');
+
 const resetFormBtn = document.getElementById('resetFormBtn');
 
 let selectedPayment = 'JazzCash';
@@ -1655,17 +1705,17 @@ function buildOrderPayload() {
   const name = sanitizeText(clientName.value, 60) || 'Guest';
   const email = sanitizeText(clientEmail.value, 80) || (currentSession.email || 'Not provided');
   const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
-  const priceText = sanitizeText(selectedArticlePrice.value, 40);
+  const priceText = `${sanitizeText(selectedArticlePrice.value, 40)} (${priceBreakdown ? priceBreakdown.textContent : ''})`;
   const garment = sanitizeText(garmentType.value, 40);
   const wash = sanitizeText(denimWash.value, 40);
   const themeMain = activeSelectedStyle || sanitizeText(primaryTheme.value, 50);
   const placement = sanitizeText(artworkPlacement.value, 50);
   const idea = sanitizeText(designIdea.value, 500) || 'Custom hand-painted artwork (details to follow)';
   const refNote = attachedOrderImages.length > 0
-    ? `${attachedOrderImages.length} image(s) attached (${attachedOrderImages.map((x) => x.name).join(', ')})`
+    ? `${attachedOrderImages.length} file(s) attached (${attachedOrderImages.map((x) => x.name).join(', ')})`
     : 'None';
 
-  return { name, email, city, priceText, garment, wash, themeMain, placement, idea, refNote };
+  return { orderTypeLabel: ORDER_TYPE_LABELS[orderType], name, email, city, priceText, garment, wash, themeMain, placement, idea, refNote };
 }
 
 function updateCommissionBrief() {
@@ -1674,7 +1724,8 @@ function updateCommissionBrief() {
     `Canvas & Clothes Order Brief`,
     `Name: ${p.name}`,
     `Email: ${p.email}`,
-    `Location: ${p.city}`,
+    `Order Type: ${p.orderTypeLabel}`,
+    `Delivery City: ${p.city}`,
     `Garment: ${p.garment} (${p.wash})`,
     `Price: ${p.priceText}`,
     `Theme: ${p.themeMain}`,
@@ -1706,7 +1757,7 @@ function recordDirectOrder(sourceLabel) {
     customerName: p.name,
     customerEmail: p.email,
     city: p.city,
-    itemsSummary: `${p.garment} (${p.themeMain})`,
+    itemsSummary: `${p.orderTypeLabel}: ${p.garment} (${p.themeMain})`,
     garment: p.garment,
     wash: p.wash,
     theme: p.themeMain,
@@ -1766,7 +1817,7 @@ resetFormBtn?.addEventListener('click', () => {
   clientName.value = '';
   clientEmail.value = currentSession.email || '';
   clientCity.value = 'Lahore, Pakistan';
-  selectedArticlePrice.selectedIndex = 0;
+  setOrderType('customize-own');
   garmentType.selectedIndex = 0;
   denimWash.selectedIndex = 0;
   primaryTheme.selectedIndex = 0;
@@ -1804,11 +1855,77 @@ setTimeout(() => {
   });
 });
 
+/* ---------- Order types + dynamic pricing ---------- */
+
+function customizationFee() {
+  return artworkPlacement.value === 'Single Leg / Pocket Motif' ? 500 : 1000;
+}
+function computeOrderPrice() {
+  const fee = customizationFee();
+  if (orderType === 'customize-own') return { total: fee, text: `custom painting ${fee} PKR` };
+  const piece = getArtworkById(orderPieceSelect.value);
+  if (!piece) return { total: 0, text: 'choose a piece' };
+  const base = finalPrice(piece);
+  if (orderType === 'ready-made') return { total: base, text: `${piece.title} ${base} PKR` };
+  return { total: base + fee, text: `${piece.title} ${base} + custom painting ${fee} PKR` };
+}
+function populateOrderPieces() {
+  if (!orderPieceSelect) return;
+  const keep = orderPieceSelect.value;
+  orderPieceSelect.textContent = '';
+  catalog.forEach((p) => {
+    const o = document.createElement('option');
+    o.value = p.id;
+    o.textContent = `${p.title} · ${finalPrice(p)} PKR`;
+    orderPieceSelect.appendChild(o);
+  });
+  if (keep && getArtworkById(keep)) orderPieceSelect.value = keep;
+}
+function refreshOrderPrice() {
+  const own = orderType === 'customize-own';
+  const ready = orderType === 'ready-made';
+  orderPieceField.hidden = own;
+  primaryTheme.closest('.form-row').hidden = ready;
+  if (!own) {
+    const piece = getArtworkById(orderPieceSelect.value);
+    if (piece) {
+      garmentType.value = piece.garment || garmentType.value;
+      Array.from(denimWash.options).forEach((o) => { if (o.value.toUpperCase() === (piece.wash || '').toUpperCase()) denimWash.value = o.value; });
+    }
+  }
+  garmentType.disabled = !own;
+  denimWash.disabled = !own;
+  const { total, text } = computeOrderPrice();
+  selectedArticlePrice.value = total ? `${total} PKR` : 'Choose a piece';
+  priceBreakdown.textContent = text;
+  updateCommissionBrief();
+}
+function setOrderType(type, pieceId) {
+  orderType = type;
+  document.querySelectorAll('[data-order-type]').forEach((b) => {
+    const on = b.dataset.orderType === type;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+  if (pieceId && getArtworkById(pieceId)) orderPieceSelect.value = pieceId;
+  refreshOrderPrice();
+}
+document.querySelectorAll('[data-order-type]').forEach((b) => b.addEventListener('click', () => setOrderType(b.dataset.orderType)));
+orderPieceSelect?.addEventListener('change', refreshOrderPrice);
+artworkPlacement?.addEventListener('change', refreshOrderPrice);
+window.addEventListener('cc:catalog', () => { populateOrderPieces(); refreshOrderPrice(); });
+populateOrderPieces();
+refreshOrderPrice();
+
 /* ---------- Bridge for the wardrobe rack (wardrobe.bundle.js) ---------- */
 window.CC = {
   getCatalog: () => catalog,
   getDenimColor,
+  finalPrice,
+  discountOf,
+  fillPrice,
   addToCart,
-  openPiece: openArtworkModal
+  openPiece: openArtworkModal,
+  startOrder: (piece) => { startOrderForPiece(piece); setOrderType('ready-made', piece.id); }
 };
 window.dispatchEvent(new Event('cc:ready'));

@@ -7,7 +7,7 @@
   <meta name="site-kind" content="other">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Canvas &amp; Clothes: Hand-Painted Denim Studio in Lahore</title>
+  <title>Canvas &amp; Clothes: Hand-Painted Denim Studio</title>
   <meta name="description" content="Custom hand-painted jeans and denim jackets painted to order in Lahore, Pakistan across Abstract, Cybersigilism, Landscape, Music, Floral, Pocket Paint, Characters, and Celestial themes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,7 @@
 
         <div class="hero-layout">
           <div class="hero-copy" data-enter>
-            <span class="hero-kicker">Lahore, Pakistan · Custom Hand-Painted Denim</span>
+            <span class="hero-kicker">Custom Hand-Painted Denim Studio</span>
             <h1 class="display-heading">Hand-painted jeans and jackets built to be worn.</h1>
             <p class="hero-subline">
               Send your denim jacket or jeans, or pick a new piece, and have your chosen artwork painted by hand with fabric and acrylic paints, then sealed with varnish and heat-cured for manual washing.
@@ -232,6 +232,38 @@
                 <a href="#commission" class="btn btn-order-bright" id="wrOrderBtn">Order This Piece</a>
               </div>
             </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="wr-chart" id="wrSizeChart" role="dialog" aria-modal="true" aria-labelledby="wrChartTitle" hidden data-lenis-prevent>
+        <div class="wr-chart-backdrop" data-wr-chart-close></div>
+        <div class="wr-chart-panel">
+          <div class="wr-drawer-bar"><h3 class="wr-title" id="wrChartTitle" style="margin:0;font-size:20px;">Size Chart</h3><button type="button" class="wr-close" id="wrChartClose">CLOSE &times;</button></div>
+          <div class="wr-chart-body">
+            <section id="wrChartPants" aria-labelledby="wrChartPantsT">
+              <h4 id="wrChartPantsT">Jeans / Pants</h4>
+              <table><thead><tr><th scope="col">Size</th><th scope="col">Waist</th><th scope="col">Length (inseam)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>26 in / 66 cm</td><td>30 in / 76 cm</td></tr>
+                <tr><th scope="row">S</th><td>28 in / 71 cm</td><td>30 in / 76 cm</td></tr>
+                <tr><th scope="row">M</th><td>30 in / 76 cm</td><td>32 in / 81 cm</td></tr>
+                <tr><th scope="row">L</th><td>32 in / 81 cm</td><td>32 in / 81 cm</td></tr>
+                <tr><th scope="row">XL</th><td>34 in / 86 cm</td><td>34 in / 86 cm</td></tr>
+              </tbody></table>
+            </section>
+            <section id="wrChartJackets" aria-labelledby="wrChartJacketsT">
+              <h4 id="wrChartJacketsT">Jackets</h4>
+              <table><thead><tr><th scope="col">Size</th><th scope="col">Shoulder width</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>15.5 in / 39 cm</td></tr>
+                <tr><th scope="row">S</th><td>16.5 in / 42 cm</td></tr>
+                <tr><th scope="row">M</th><td>17.5 in / 44 cm</td></tr>
+                <tr><th scope="row">L</th><td>18.5 in / 47 cm</td></tr>
+                <tr><th scope="row">XL</th><td>19.5 in / 50 cm</td></tr>
+              </tbody></table>
+            </section>
+            <p class="wr-chart-note">Measured flat, in inches and centimetres. If you are between sizes, choose the larger one.</p>
           </div>
         </div>
       </div>
@@ -471,7 +503,7 @@
             </div>
 
             <div class="field">
-              <span class="field-label">Payment Method</span>
+              <span class="field-label">Payment Method <small class="price-breakdown">(JazzCash or EasyPaisa)</small></span>
               <div class="payment-tabs" role="group" aria-label="Cart payment method">
                 <button type="button" class="payment-btn cart-pay-btn active" data-cart-payment="JazzCash">JazzCash</button>
                 <button type="button" class="payment-btn cart-pay-btn" data-cart-payment="EasyPaisa">EasyPaisa</button>
@@ -480,7 +512,7 @@
 
             <div class="field">
               <label for="cartNotes">Order Notes (Optional)</label>
-              <textarea id="cartNotes" rows="2" maxlength="300" placeholder="Size, delivery area in Lahore, or special notes..."></textarea>
+              <textarea id="cartNotes" rows="2" maxlength="300" placeholder="Size or special notes..."></textarea>
             </div>
 
             <button type="button" class="btn btn-order-bright" id="checkoutCartBtn" style="width: 100%;">Place Cart Order</button>
@@ -497,12 +529,25 @@
           <span class="eyebrow">Place Your Order</span>
           <h2 class="section-heading">Order &amp; Commission Builder</h2>
           <p class="body-copy">
-            Choose a ready article or build a custom piece, attach reference images in your description, select JazzCash or EasyPaisa, and place your order.
+            Choose a ready article or build a custom piece, attach artwork or inspiration, choose your payment method at checkout, and place your order.
           </p>
         </div>
 
         <div class="order-grid">
           <form class="form-card" id="commissionForm" novalidate>
+            <div class="field">
+              <span class="field-label" id="orderTypeLabel">Order Type</span>
+              <div class="order-type-grid" role="radiogroup" aria-labelledby="orderTypeLabel">
+                <button type="button" class="order-type active" role="radio" aria-checked="true" data-order-type="customize-own"><strong>Customize Our Piece</strong><small>Use your own denim item for custom artwork</small></button>
+                <button type="button" class="order-type" role="radio" aria-checked="false" data-order-type="ready-made"><strong>Buy a New Ready-Made Piece</strong><small>Purchase a finished catalog piece as it is</small></button>
+                <button type="button" class="order-type" role="radio" aria-checked="false" data-order-type="customize-new"><strong>Customize a New Piece</strong><small>A new store piece with your custom design work</small></button>
+              </div>
+            </div>
+            <div class="field" id="orderPieceField" hidden>
+              <label for="orderPiece">Choose a Piece</label>
+              <select id="orderPiece"></select>
+            </div>
+
             <div class="form-row">
               <div class="field">
                 <label for="clientName">Your Name</label>
@@ -516,16 +561,14 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="clientCity">City / Area</label>
-                <input type="text" id="clientCity" maxlength="60" value="Lahore, Pakistan">
+                <label for="clientCity">Delivery City</label>
+                <select id="clientCity"><option value="Lahore, Pakistan">Lahore, Pakistan</option></select>
+                <small class="price-breakdown">Delivery is currently available within Lahore only.</small>
               </div>
               <div class="field">
-                <label for="selectedArticlePrice">Estimated Article Price</label>
-                <select id="selectedArticlePrice">
-                  <option value="500 PKR">500 PKR</option>
-                  <option value="1000 PKR">1000 PKR</option>
-                  <option value="Quote Based on Custom Detail">Quote Based on Custom Detail</option>
-                </select>
+                <label for="selectedArticlePrice">Order Total (updates automatically)</label>
+                <input type="text" id="selectedArticlePrice" readonly value="500 PKR">
+                <small class="price-breakdown" id="priceBreakdown" aria-live="polite"></small>
               </div>
             </div>
 
@@ -592,8 +635,8 @@
               <textarea id="designIdea" rows="4" maxlength="500" placeholder="Describe your order or custom design idea..."></textarea>
 
               <div class="ref-upload-box">
-                <label for="designRefImages" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Attach Reference Images (Optional)</label>
-                <input type="file" id="designRefImages" accept="image/*" multiple style="height: auto; padding: 8px; background: var(--color-pure-white);">
+                <label for="designRefImages" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Attach Artwork / Inspiration: images or PDF (Optional)</label>
+                <input type="file" id="designRefImages" accept="image/*,application/pdf,.pdf" multiple style="height: auto; padding: 8px; background: var(--color-pure-white);">
                 <div class="ref-preview-strip" id="designRefPreviews"></div>
               </div>
             </div>
@@ -747,10 +790,18 @@
                   </div>
                   <div class="field">
                     <label for="adminPrice">Price (PKR)</label>
-                    <select id="adminPrice">
-                      <option value="500">500 PKR</option>
-                      <option value="1000">1000 PKR</option>
-                    </select>
+                    <input type="number" id="adminPrice" min="100" max="100000" step="50" value="500">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="adminDiscount">Public Discount (%)</label>
+                    <input type="number" id="adminDiscount" min="0" max="90" step="5" value="0">
+                  </div>
+                  <div class="field">
+                    <span class="field-label">Shown to clients</span>
+                    <p class="admin-hint" style="margin:0;font-size:12.5px;color:#525D6D;">Original price is struck through with a % badge.</p>
                   </div>
                 </div>
 
@@ -921,7 +972,7 @@
     <section id="how-it-works" class="section denim-ash seam-top">
       <div class="container">
         <div class="section-header centered">
-          <span class="eyebrow">Ordering From Lahore</span>
+          <span class="eyebrow">How Ordering Works</span>
           <h2 class="section-heading">How Commissions Work</h2>
         </div>
 
@@ -929,10 +980,10 @@
           <div class="step-cell">
             <div class="step-code">
               <span>Step 01</span>
-              <span class="signal-badge">LAHORE</span>
+              <span class="signal-badge">SEND</span>
             </div>
             <h3 class="step-title">Send Your Garment</h3>
-            <p class="step-desc">Send your denim jacket, jeans, or other paint-suitable clothing within Lahore, Pakistan.</p>
+            <p class="step-desc">Send your denim jacket, jeans, or other paint-suitable clothing, or choose a new piece from the store.</p>
           </div>
 
           <div class="step-cell">
@@ -944,10 +995,10 @@
           <div class="step-cell">
             <div class="step-code">
               <span>Step 03</span>
-              <span class="signal-badge">JAZZCASH / EASYPAISA</span>
+              <span class="signal-badge">PAY</span>
             </div>
             <h3 class="step-title">Confirm &amp; Get Timeline</h3>
-            <p class="step-desc">Pay via JazzCash or EasyPaisa and confirm your completion time by phone.</p>
+            <p class="step-desc">Pay securely at checkout and confirm your completion time by phone.</p>
           </div>
 
           <div class="step-cell">
@@ -1112,7 +1163,7 @@
             <li><a href="#login">Client &amp; Admin Login</a></li>
             <li><a href="#commission">Place Order</a></li>
             <li><a href="#faqs">Washing &amp; Heat-Set FAQs</a></li>
-            <li><span>JazzCash &amp; EasyPaisa Accepted</span></li>
+            <li><span>Painted to Order</span></li>
           </ul>
         </div>
 
@@ -1129,7 +1180,7 @@
 
       <div class="footer-bottom">
         <span>Canvas &amp; Clothes · Wear Your Imagination.</span>
-        <span>Hand-painted denim studio, Lahore.</span>
+        <span>Hand-painted denim studio.</span>
       </div>
     </div>
   </footer>

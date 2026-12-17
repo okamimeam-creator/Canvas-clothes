@@ -22,13 +22,46 @@ function initLenis() {
 }
 
 /* ---------- Data: everything comes from the site's catalog ---------- */
+const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+const sizeFor = {};
+const getSize = (p) => sizeFor[p.id] || 'M';
+
 function specsFor(piece) {
   const colorGroup = window.CC?.getDenimColor ? cap(window.CC.getDenimColor(piece)) : '';
   return [
     ['MATERIAL', `Denim · ${piece.medium || 'Hand-painted'}`],
-    ['COLOR', piece.wash ? `${piece.wash}${colorGroup ? ` (${colorGroup})` : ''}` : colorGroup || 'Denim'],
-    ['SIZE', piece.size || 'Painted to your size']
+    ['COLOR', piece.wash ? `${piece.wash}${colorGroup ? ` (${colorGroup})` : ''}` : colorGroup || 'Denim']
   ];
+}
+
+function syncSizeChips() {
+  document.querySelectorAll('.wr-size-chip').forEach((b) => {
+    const on = sizeFor[b.dataset.id] ? sizeFor[b.dataset.id] === b.dataset.size : b.dataset.size === 'M';
+    b.classList.toggle('is-selected', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+}
+
+function sizePicker(piece, openChart) {
+  const wrap = el('div', 'wr-size');
+  const group = el('div', 'wr-size-chips');
+  group.setAttribute('role', 'radiogroup');
+  group.setAttribute('aria-label', `Size for ${piece.title}`);
+  SIZES.forEach((s) => {
+    const b = el('button', 'wr-size-chip', s);
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.dataset.size = s;
+    b.dataset.id = piece.id;
+    b.addEventListener('click', () => { sizeFor[piece.id] = s; syncSizeChips(); });
+    group.appendChild(b);
+  });
+  const chart = el('button', 'wr-chart-link', 'Size chart');
+  chart.type = 'button';
+  chart.addEventListener('click', (e) => openChart(piece, e.currentTarget));
+  wrap.appendChild(group);
+  wrap.appendChild(chart);
+  return wrap;
 }
 
 function galleryFor(piece) {
@@ -139,6 +172,13 @@ function init() {
       row.appendChild(el('dd', null, v));
       dl.appendChild(row);
     });
+    const sz = el('div', 'wr-spec-row');
+    sz.appendChild(el('dt', null, 'SIZE'));
+    const dd = el('dd');
+    dd.appendChild(sizePicker(piece, openChart));
+    sz.appendChild(dd);
+    dl.appendChild(sz);
+    syncSizeChips();
   }
   function updateHud(i, animate) {
     const p = catalog[i];
@@ -204,7 +244,7 @@ function init() {
       btn.type = 'button';
       btn.setAttribute('role', 'option');
       btn.setAttribute('aria-selected', 'false');
-      btn.setAttribute('aria-label', `${p.title}, ${i + 1} of ${n}, ${p.price} PKR. Press Enter for details.`);
+      btn.setAttribute('aria-label', `${p.title}, ${i + 1} of ${n}, ${window.CC.finalPrice(p)} PKR. Press Enter for details.`);
       btn.tabIndex = -1;
       btn.appendChild(hookSvg());
 
@@ -219,7 +259,7 @@ function init() {
       img.draggable = false;
       frame.appendChild(img);
       btn.appendChild(frame);
-      btn.appendChild(el('span', 'wr-tag', `${p.title} · ${p.price} PKR`));
+      btn.appendChild(el('span', 'wr-tag', `${p.title} · ${window.CC.finalPrice(p)} PKR`));
 
       idle.appendChild(btn);
       shift.appendChild(idle);
@@ -328,7 +368,7 @@ function init() {
 
   /* ----- keyboard (while focus is inside the section) ----- */
   root.addEventListener('keydown', (e) => {
-    if (!drawer.hidden) return;
+    if (!drawer.hidden || !chart.hidden) return;
     if (e.target.closest('input, select, textarea')) return;
     const k = e.key;
     if (k === 'ArrowRight') step(1, true);
@@ -342,6 +382,33 @@ function init() {
   $('wrNext').addEventListener('click', () => step(1));
   $('wrDetailsBtn').addEventListener('click', (e) => openDrawer(active, e.currentTarget));
 
+  /* ----- size chart (opens only on click) ----- */
+  const chart = $('wrSizeChart');
+  let chartOpener = null;
+  function openChart(piece, from) {
+    chartOpener = from;
+    const jacket = /jacket/i.test(piece.garment || '') || (piece.tags || []).includes('jacket');
+    $('wrChartPants').hidden = false;
+    $('wrChartJackets').hidden = false;
+    chart.classList.toggle('jacket-first', jacket);
+    $('wrChartPants').classList.toggle('is-relevant', !jacket);
+    $('wrChartJackets').classList.toggle('is-relevant', jacket);
+    chart.hidden = false;
+    $('wrChartClose').focus();
+  }
+  function closeChart() {
+    if (chart.hidden) return;
+    chart.hidden = true;
+    if (chartOpener && chartOpener.isConnected) chartOpener.focus({ preventScroll: true });
+  }
+  $('wrChartClose').addEventListener('click', closeChart);
+  chart.querySelector('[data-wr-chart-close]').addEventListener('click', closeChart);
+  chart.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    $('wrChartClose').focus();
+  });
+
   /* ----- detail drawer ----- */
   let opener = null;
   const focusables = () => [...drawer.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((n) => !n.hidden && n.offsetParent !== null);
@@ -351,15 +418,15 @@ function init() {
     opener = from || document.activeElement;
     $('wrDrawerIndex').textContent = `${pad2(i + 1)} / ${pad2(catalog.length)}`;
     $('wrDrawerTitle').textContent = p.title;
-    $('wrDrawerPrice').textContent = `${p.price} PKR`;
+    window.CC.fillPrice($('wrDrawerPrice'), p);
     $('wrDrawerDesc').textContent = p.description || p.summary || '';
     fillSpecs($('wrDrawerSpecs'), p);
     const addBtn = $('wrAddCartBtn');
     addBtn.textContent = 'Add to Cart';
-    addBtn.onclick = () => { window.CC.addToCart(p.id); addBtn.textContent = 'Added to Cart ✓'; };
+    addBtn.onclick = () => { window.CC.addToCart(p.id, { size: getSize(p) }); addBtn.textContent = `Added: size ${getSize(p)} ✓`; };
     const gal = $('wrGallery');
     gal.textContent = '';
-    galleryFor(p).forEach(([src, alt, optional], k) => {
+    galleryFor(p).forEach(([src, alt, optional, caption], k) => {
       const fig = el('figure', 'wr-gallery-item');
       const im = new Image();
       im.src = src;
@@ -370,6 +437,7 @@ function init() {
       im.loading = k === 0 ? 'eager' : 'lazy';
       if (optional) im.addEventListener('error', () => fig.remove());
       fig.appendChild(im);
+      if (caption) fig.appendChild(el('figcaption', 'wr-caption', caption));
       gal.appendChild(fig);
     });
     drawer.hidden = false;
@@ -386,10 +454,14 @@ function init() {
     if (lenis) lenis.start();
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!chart.hidden) { closeChart(); return; }
+    if (!drawer.hidden) closeDrawer();
+  });
   $('wrCloseBtn').addEventListener('click', closeDrawer);
   drawer.querySelector('[data-wr-close]').addEventListener('click', closeDrawer);
-  $('wrOrderBtn').addEventListener('click', closeDrawer);
+  $('wrOrderBtn').addEventListener('click', () => { const p = catalog[active]; closeDrawer(); if (p) window.CC.startOrder(p); });
   drawer.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     const f = focusables();

@@ -2388,3 +2388,49 @@ body.wr-lock { overflow: hidden; }
   .wr-idle { animation: none; }
   .wr-item, .wr-garment, .wr-tag { transition: none; }
 }
+
+
+/* Discounts, PDF chips */
+.price-old { color: var(--color-muted); text-decoration: line-through; margin-right: 4px; font-weight: 400; }
+.discount-badge { display: inline-block; padding: 1px 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--color-pure-white); background: var(--color-signal-blue); }
+.wr-hud .price-old, .wr-drawer .price-old { color: rgba(255, 255, 255, 0.72); }
+.ref-pdf-chip { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 8px; font-size: 11.5px; font-weight: 600; text-align: center; word-break: break-word; color: var(--color-dark-denim); background: var(--color-ash-gray); border: 1px solid var(--color-dark-denim); text-decoration: none; }
+[hidden] { display: none !important; }
+
+
+/* Order types */
+.order-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.order-type { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; padding: 14px; min-height: 84px; font: inherit; color: var(--color-soft-black); background: var(--color-pure-white); border: 1px solid var(--color-hairline); cursor: pointer; transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-out); }
+.order-type strong { font-size: 13.5px; }
+.order-type small { font-size: 12px; color: var(--color-muted); line-height: 1.4; }
+.order-type:hover { border-color: var(--color-dark-denim); }
+.order-type:active { transform: scale(0.98); }
+.order-type.active { border-color: var(--color-signal-blue); box-shadow: inset 0 0 0 1px var(--color-signal-blue); background: var(--color-ash-gray); }
+.order-type:focus-visible { outline: 2px solid var(--color-signal-blue); outline-offset: 2px; }
+.price-breakdown { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--color-muted); }
+#selectedArticlePrice[readonly] { background: var(--color-ash-gray); font-weight: 600; }
+@media (max-width: 760px) { .order-type-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Wardrobe sizes + chart */
+.wr-size { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wr-size-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.wr-size-chip { min-width: 44px; min-height: 44px; padding: 6px 10px; font-family: var(--font-mono); font-size: 12.5px; color: var(--color-pure-white); background: transparent; border: 1px solid rgba(255, 255, 255, 0.6); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--ease-out); }
+.wr-size-chip:hover { border-color: var(--color-pure-white); }
+.wr-size-chip:active { transform: scale(0.94); }
+.wr-size-chip.is-selected { background: var(--color-pure-white); color: var(--color-raw-black); border-color: var(--color-pure-white); }
+.wr-chart-link { min-height: 44px; padding: 4px 6px; font-size: 13px; color: var(--color-pure-white); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wr-size-chip:focus-visible, .wr-chart-link:focus-visible { outline: 2px solid var(--color-signal-blue); outline-offset: 2px; }
+.wr-caption { padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-soft-black); background: var(--color-ash-gray); }
+.wr-chart { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.wr-chart[hidden] { display: none; }
+.wr-chart-backdrop { position: absolute; inset: 0; background: rgba(13, 16, 20, 0.78); }
+.wr-chart-panel { position: relative; width: min(560px, 100%); max-height: 90vh; overflow-y: auto; color: var(--color-pure-white); background: var(--color-raw-black); border: 1px solid var(--color-hairline-dark); }
+.wr-chart-body { padding: 16px 20px 20px; display: grid; gap: 18px; }
+.wr-chart.jacket-first .wr-chart-body { display: flex; flex-direction: column-reverse; }
+.wr-chart.jacket-first .wr-chart-note { order: 99; }
+.wr-chart-body h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 16px; }
+.wr-chart-body section.is-relevant h4::after { content: ' · this piece'; font-family: var(--font-mono); font-size: 11px; color: rgba(255, 255, 255, 0.78); }
+.wr-chart table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.wr-chart th, .wr-chart td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--color-hairline-dark); }
+.wr-chart thead th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.78); }
+.wr-chart-note { margin: 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
