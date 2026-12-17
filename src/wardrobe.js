@@ -125,7 +125,13 @@ function init() {
   let follow = false;
 
   /* ----- track motion ----- */
-  const bounds = () => ({ min: Math.min(0, vp.clientWidth - track.scrollWidth), max: 0 });
+  // Range lets every garment be centred on the rod, so the rack slides even when all pieces fit on screen.
+  const bounds = () => {
+    if (!items.length) return { min: 0, max: 0 };
+    const mid = vp.clientWidth / 2;
+    const c = (it) => it.offsetLeft + it.offsetWidth / 2;
+    return { min: mid - c(items[items.length - 1]), max: mid - c(items[0]) };
+  };
   const applyX = () => {
     gsap.set(track, { x: pos.x });
     if (follow) syncActiveToCenter();
@@ -313,7 +319,7 @@ function init() {
   let dragging = false;
   let suppressClick = false;
   vp.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || !bounds().min) return;
+    if (e.button !== 0 || items.length < 2) return;
     gsap.killTweensOf(pos);
     drag = { id: e.pointerId, x0: e.clientX, p0: pos.x, last: e.clientX, t: performance.now(), v: 0, moved: false };
   });
@@ -353,7 +359,7 @@ function init() {
   /* ----- wheel: vertical wheel scrubs the rack sideways while it can still move ----- */
   vp.addEventListener('wheel', (e) => {
     const b = bounds();
-    if (!b.min) return;
+    if (items.length < 2) return;
     const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     const base = gsap.isTweening(pos) ? targetX : pos.x;
     const next = clamp(base - d, b.min, b.max);
