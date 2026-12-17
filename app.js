@@ -205,6 +205,55 @@ function loadCatalog() {
 }
 
 let catalog = loadCatalog();
+
+// Refresh the storefront catalog from Supabase. The published-products RLS policy
+// permits public SELECT only; all order writes continue through server API routes.
+async function refreshCatalogFromDatabase() {
+  const client = window.ccSupabase;
+  if (!client) return;
+  try {
+    const { data, error } = await client
+      .from('products')
+      .select('id,slug,title,badge,is_new_arrival,price_pkr,garment,wash,tags,theme,placement,fit_detail,medium,care,summary,description,image_path,is_published,display_order')
+      .eq('is_published', true)
+      .order('display_order', { ascending: true });
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) return;
+    catalog = data.map((row) => {
+      const local = DEFAULT_ARTWORKS.find((item) => item.id === row.slug) || {};
+      return {
+        ...local,
+        id: row.slug || row.id,
+        databaseId: row.id,
+        title: row.title,
+        badge: row.badge || '',
+        isNewArrival: Boolean(row.is_new_arrival),
+        price: Number(row.price_pkr) || 0,
+        wash: row.wash || '',
+        garment: row.garment || '',
+        tags: Array.isArray(row.tags) ? row.tags : [],
+        theme: row.theme || '',
+        placement: row.placement || '',
+        fitDetail: row.fit_detail || '',
+        medium: row.medium || '',
+        care: row.care || '',
+        summary: row.summary || '',
+        description: row.description || '',
+        image: row.image_path || local.image || ''
+      };
+    });
+    writeJson(STORAGE_CATALOG_KEY, catalog);
+    renderNewArrivals();
+    renderCollectionGrid();
+    renderAdminProductList();
+    populateOrderPieces();
+    refreshOrderPrice();
+    window.dispatchEvent(new Event('cc:catalog'));
+  } catch (error) {
+    console.error('Supabase catalog refresh failed; using cached catalog:', error.message);
+  }
+}
+window.addEventListener('load', refreshCatalogFromDatabase, { once: true });
 let cart = readJson(STORAGE_CART_KEY, []);
 Object.defineProperty(window, 'ccCart', {
   configurable: false,
