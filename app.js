@@ -1622,7 +1622,7 @@ function updateCommissionBrief() {
 
   const encoded = encodeURIComponent(message);
   whatsappOrderBtn.href = `https://wa.me/923214149899?text=${encoded}`;
-  emailOrderBtn.href = `mailto:okamimeam@gmail.com?subject=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
+  emailOrderBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com&su=${encodeURIComponent(`Canvas & Clothes Order: ${p.garment} (${p.priceText})`)}&body=${encoded}`;
 }
 
 [clientName, clientEmail, clientPhone, clientCity, selectedArticlePrice, garmentType, denimWash, primaryTheme, artworkPlacement, designIdea].forEach((el) => {
