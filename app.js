@@ -209,7 +209,7 @@ let cart = readJson(STORAGE_CART_KEY, []);
 Object.defineProperty(window, 'ccCart', {
   configurable: false,
   get: () => cart,
-  set: value => { cart = Array.isArray(value) ? value : []; }
+  set: value => { cart = Array.isArray(value) ? value : []; writeJson(STORAGE_CART_KEY, cart); }
 });
 let cartStats = readJson(STORAGE_CART_STATS_KEY, {});
 let studioOrders = readJson(STORAGE_ORDERS_KEY, []);
