@@ -1721,7 +1721,7 @@ function buildOrderPayload() {
   const name = sanitizeText(clientName.value, 60);
   const email = sanitizeText(clientEmail.value, 120).toLowerCase();
   const phone = sanitizeText(clientPhone?.value, 24);
-  const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
+  const city = 'Lahore, Pakistan'; // delivery is Lahore-only
   const priceText = `${sanitizeText(selectedArticlePrice.value, 40)} (${priceBreakdown ? priceBreakdown.textContent : ''})`;
   const garment = sanitizeText(garmentType.value, 40);
   const wash = sanitizeText(denimWash.value, 40);
