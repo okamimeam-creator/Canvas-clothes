@@ -99,7 +99,37 @@ module.exports = async function handler(req, res) {
     }
     return reply(res, 503, { error: "We could not save your inquiry. Please try again shortly." });
   }
+
   if (!saved?.id) return reply(res, 503, { error: "Inquiry save could not be confirmed." });
+
+  let linkedOrder = null;
+  try {
+    const price = budget === null ? 0 : budget;
+    const orderRows = await db("orders", {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify([{
+        inquiry_id: saved.id, customer_name: name, customer_email: mail, customer_phone: "+" + phone,
+        city, source: "custom_inquiry", status: "new", subtotal_pkr: price, total_pkr: price,
+        payment_method: payment, customer_notes: brief
+      }])
+    });
+    const order = orderRows?.[0];
+    if (!order?.id || !order?.tracking_code) throw new Error("Linked order could not be created");
+    await db("order_items", {
+      method: "POST",
+      body: JSON.stringify([{
+        order_id: order.id, product_title: garment + " — " + theme,
+        garment, wash, quantity: 1, unit_price_pkr: price, line_total_pkr: price,
+        customization: { order_type: "custom", theme, placement, design_brief: brief,
+          reference_images: row.reference_images, budget_is_quote: budget === null }
+      }])
+    });
+    linkedOrder = { orderNumber: order.order_number, trackingCode: order.tracking_code, status: order.status };
+  } catch (error) {
+    console.error("Inquiry saved but linked order creation failed:", error.message);
+    return reply(res, 503, { error: "Your inquiry was saved, but order tracking could not be created. Please contact the studio with inquiry " + saved.inquiry_number + "." });
+  }
   const details = ["Canvas & Clothes — New customer inquiry", "Inquiry: " + saved.inquiry_number, "Name: " + name,
     "Email: " + mail, "Phone: +" + phone, "City: " + city, "Garment: " + garment + " (" + wash + ")",
     "Theme: " + theme, "Placement: " + placement, "Budget: " + (budget === null ? budgetText : budget + " PKR"),
@@ -123,5 +153,5 @@ module.exports = async function handler(req, res) {
       if (!ownerWhatsAppTemplate) throw new Error("Owner WhatsApp template is not configured");
       return sendWhatsApp(ownerWhatsApp, { customer_name: name, inquiry_number: saved.inquiry_number, garment, theme });
     }));
-  return reply(res, 201, { ok: true, inquiryNumber: saved.inquiry_number, notifications: outcomes });
+  return reply(res, 201, { ok: true, inquiryNumber: saved.inquiry_number, order: linkedOrder, notifications: outcomes });
 };
