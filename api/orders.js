@@ -3,7 +3,7 @@ const STATUSES = ["new", "confirmed", "in_progress", "ready_for_dispatch", "disp
 const clean = (v, n = 500) => String(v ?? "").replace(/[<>\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const base = () => (process.env.SUPABASE_URL || "").replace(/\/$/, "");
-const key = () => process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const key = () => process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 function reply(res, status, data) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -127,11 +127,22 @@ module.exports = async function handler(req, res) {
       const status = clean(req.body?.status, 40);
       const note = clean(req.body?.note, 500);
       if (!id || !STATUSES.includes(status)) return reply(res, 400, { error: "A valid order and status are required." });
-      const changed = await db("orders?id=eq." + encodeURIComponent(id), { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ status }) });
+      const currentRows = await db("orders?id=eq." + encodeURIComponent(id) + "&select=id,status&limit=1");
+      if (!currentRows?.[0]) return reply(res, 404, { error: "Order not found." });
+      if (currentRows[0].status === status) {
+        return reply(res, 200, { ok: true, unchanged: true, message: "Order is already at this status." });
+      }
+      const changed = await db("orders?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ status })
+      });
       if (!changed?.[0]) return reply(res, 404, { error: "Order not found." });
-      const history = await db("order_status_history?order_id=eq." + encodeURIComponent(id) + "&new_status=eq." + encodeURIComponent(status) + "&order=created_at.desc&limit=1");
+      // The database trigger inserts a fresh history row on every status transition.
+      const history = await db("order_status_history?order_id=eq." + encodeURIComponent(id) +
+        "&new_status=eq." + encodeURIComponent(status) + "&order=created_at.desc&limit=1");
       if (history?.[0]) {
-        await db("order_status_history?id=eq." + encodeURIComponent(history[0].id), { method: "PATCH", body: JSON.stringify({ changed_by: admin, note: note || null }) });
+        await db("order_status_history?id=eq." + encodeURIComponent(history[0].id), {
+          method: "PATCH", body: JSON.stringify({ changed_by: admin, note: note || null })
+        });
       }
       return reply(res, 200, { ok: true, order: changed[0] });
     }
