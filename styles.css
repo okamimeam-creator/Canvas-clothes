@@ -3554,3 +3554,29 @@ html[data-theme="dark"] .toast { color: #6AACFF; border-color: #6AACFF; }
 
 /* Mobile header: the later flex rule above re-showed the desktop actions; the drawer has its own copies. */
 @media (max-width: 768px) { .nav-links, .header-cta-group { display: none; } }
+
+
+/* ===== Interactive rack v2: independent hangers with pseudo-3D depth ===== */
+.wr-idle { animation: none !important; }
+.wr-item { will-change: transform; }
+.wr-hanger { transform-style: preserve-3d; backface-visibility: visible; }
+.wr-garment.is-cutout { position: relative; transform-style: preserve-3d; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+.wr-garment.is-cutout img { filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.5)); }
+.wr-garment.is-cutout .wr-back { position: absolute; inset: 0; transform: translateZ(-16px) scale(0.985); filter: brightness(0.42) saturate(0.8) blur(0.4px); opacity: 0.9; }
+.wr-garment.is-cutout::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateZ(1px);
+  background: linear-gradient(105deg, transparent calc(var(--sh, 50%) - 22%), rgba(255, 255, 255, 0.28) var(--sh, 50%), transparent calc(var(--sh, 50%) + 22%));
+  opacity: var(--sd, 0);
+  -webkit-mask: var(--cut) center / 100% 100% no-repeat; mask: var(--cut) center / 100% 100% no-repeat;
+}
+.wr-item.is-active .wr-garment.is-cutout { box-shadow: none; transform: none; }
+.wr-item.is-active .wr-garment.is-cutout img { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 18px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(0, 115, 255, 0.55)); }
+.wr-viewport { cursor: grab; }
+@media (max-width: 700px) {
+  .wr-track { padding: 0 6px; }
+  .wr-item { flex: 1 1 0; min-width: 0; padding: 0 2px; }
+  .wr-hanger { max-width: 100%; }
+  .wr-garment.is-cutout { height: auto; width: 100%; aspect-ratio: var(--ar, 0.5); }
+}
+@media (prefers-reduced-motion: reduce) { .wr-garment.is-cutout .wr-back { display: none; } }
+@media (max-width: 700px) { .wr-track { width: 100%; min-width: 0; } }

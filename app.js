@@ -38,7 +38,7 @@ const DEFAULT_ARTWORKS = [
     description:
       'Hand-painted on the center back panel of a classic washed-blue denim jacket. Built over an opaque white primer base with layered periwinkle, cyan, purple, and white rim highlights alongside "JELLY FISH / クラゲ KURAGE" typography.',
     image: 'assets/images/jellyfish-final.jpg',
-    rackImage: 'assets/images/rack/jellyfish.webp',
+    rackImage: 'assets/images/rack/jellyfish.png',
     rackFor: 'assets/images/jellyfish-final.jpg',
     rackFit: {kind: 'jacket', w: 683, h: 900, cx: 0.477, dip: 0.007}
   },
@@ -60,7 +60,7 @@ const DEFAULT_ARTWORKS = [
     description:
       'Hand-painted along the vertical front seam of mid-indigo flare jeans. Taped cleanly along the seam and executed in crisp white fabric pigment with radiating solar rays, cratered moons, ringed Saturn geometry, and fine starlight.',
     image: 'assets/images/celestial-final.jpg',
-    rackImage: 'assets/images/rack/celestial.webp',
+    rackImage: 'assets/images/rack/celestial.png',
     rackFor: 'assets/images/celestial-final.jpg',
     rackFit: { kind: 'jeans', w: 397, h: 900, l: 0.06, r: 0.824 }
   },
@@ -82,7 +82,7 @@ const DEFAULT_ARTWORKS = [
     description:
       'Custom graphic design anchored around the front pocket and belt loops of light grey wide-leg denim, combining freehand radial web lines, a crimson-highlighted spider, and "SPIDEY / ANANSI / عنكبوت" lettering.',
     image: 'assets/images/spidey-final.jpg',
-    rackImage: 'assets/images/rack/spidey.webp',
+    rackImage: 'assets/images/rack/spidey.png',
     rackFor: 'assets/images/spidey-final.jpg',
     rackFit: { kind: 'jeans', w: 421, h: 900, l: 0.09, r: 0.846 }
   },
@@ -104,7 +104,7 @@ const DEFAULT_ARTWORKS = [
     description:
       'Hand-painted botanical composition running down the left leg of jet-black flare jeans. Primed in opaque white so warm orange and golden yellow petals stay vivid against dark denim, finished with gloss picture varnish and heat curing.',
     image: 'assets/images/sunflower-final.jpg',
-    rackImage: 'assets/images/rack/sunflower.webp',
+    rackImage: 'assets/images/rack/sunflower.png',
     rackFor: 'assets/images/sunflower-final.jpg',
     rackFit: { kind: 'jeans', w: 383, h: 900, l: 0.097, r: 0.872 }
   }
