@@ -83,6 +83,43 @@ function el(tag, cls, text) {
   return n;
 }
 
+function cutoutHanger(fit) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const wrap = el('span', 'wr-hang is-' + fit.kind);
+  wrap.setAttribute('aria-hidden', 'true');
+  const left = fit.kind === 'jeans' ? fit.l : fit.cx;
+  const mid = fit.kind === 'jeans' ? (fit.l + fit.r) / 2 : fit.cx;
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 30 40');
+  svg.setAttribute('class', 'wr-hookpiece');
+  svg.setAttribute('focusable', 'false');
+  svg.style.left = (mid * 100) + '%';
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M15 40 V27 C15 20 22 19 22 12 C22 6 17 3 12.5 3 C8.5 3 6 6 6 9.5');
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '2.6');
+  path.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(path);
+  wrap.appendChild(svg);
+  if (fit.kind === 'jeans') {
+    const span = fit.r - fit.l;
+    const bar = el('span', 'wr-bar');
+    bar.style.left = ((fit.l + span * 0.04) * 100) + '%';
+    bar.style.width = (span * 0.92 * 100) + '%';
+    wrap.appendChild(bar);
+    [0.2, 0.8].forEach((t) => {
+      const c = el('span', 'wr-clip');
+      c.style.left = ((fit.l + span * t) * 100) + '%';
+      wrap.appendChild(c);
+    });
+    wrap.style.setProperty('--left', String(left));
+  } else {
+    wrap.style.setProperty('--dip', String(fit.dip || 0));
+  }
+  return wrap;
+}
+
 function hookSvg() {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -252,14 +289,22 @@ function init() {
       btn.setAttribute('aria-selected', 'false');
       btn.setAttribute('aria-label', `${p.title}, ${i + 1} of ${n}, ${window.CC.finalPrice(p)} PKR. Press Enter for details.`);
       btn.tabIndex = -1;
-      btn.appendChild(hookSvg());
+      const cut = !!(p.rackImage && p.rackFit && p.rackFor === p.image);
+      if (cut) {
+        btn.classList.add('is-cutout');
+        btn.dataset.kind = p.rackFit.kind;
+        btn.style.setProperty('--ar', String(p.rackFit.w / p.rackFit.h));
+        btn.appendChild(cutoutHanger(p.rackFit));
+      } else {
+        btn.appendChild(hookSvg());
+      }
 
-      const frame = el('span', 'wr-garment');
+      const frame = el('span', cut ? 'wr-garment is-cutout' : 'wr-garment');
       const img = new Image();
-      img.src = p.image;
+      img.src = cut ? p.rackImage : p.image;
       img.alt = `${p.title}: ${p.garment || 'denim'} in ${p.wash || 'denim'}, hand-painted`;
-      img.width = 900;
-      img.height = 1500;
+      img.width = cut ? p.rackFit.w : 900;
+      img.height = cut ? p.rackFit.h : 1500;
       img.decoding = 'async';
       img.loading = i < 4 ? 'eager' : 'lazy';
       img.draggable = false;

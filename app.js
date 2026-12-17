@@ -37,7 +37,10 @@ const DEFAULT_ARTWORKS = [
     summary: 'Classic washed-blue denim jacket featuring layered cobalt jellyfish brushwork, floating bubbles, and Japanese Kurage lettering.',
     description:
       'Hand-painted on the center back panel of a classic washed-blue denim jacket. Built over an opaque white primer base with layered periwinkle, cyan, purple, and white rim highlights alongside "JELLY FISH / クラゲ KURAGE" typography.',
-    image: 'assets/images/jellyfish-final.jpg'
+    image: 'assets/images/jellyfish-final.jpg',
+    rackImage: 'assets/images/rack/jellyfish.webp',
+    rackFor: 'assets/images/jellyfish-final.jpg',
+    rackFit: {kind: 'jacket', w: 683, h: 900, cx: 0.477, dip: 0.007}
   },
   {
     id: 'celestial',
@@ -56,7 +59,10 @@ const DEFAULT_ARTWORKS = [
     summary: 'Mid-indigo seamed flare jeans detailed along the front leg seam with crisp sunbursts, ringed planets, and stars.',
     description:
       'Hand-painted along the vertical front seam of mid-indigo flare jeans. Taped cleanly along the seam and executed in crisp white fabric pigment with radiating solar rays, cratered moons, ringed Saturn geometry, and fine starlight.',
-    image: 'assets/images/celestial-final.jpg'
+    image: 'assets/images/celestial-final.jpg',
+    rackImage: 'assets/images/rack/celestial.webp',
+    rackFor: 'assets/images/celestial-final.jpg',
+    rackFit: { kind: 'jeans', w: 397, h: 900, l: 0.06, r: 0.824 }
   },
   {
     id: 'spidey',
@@ -75,7 +81,10 @@ const DEFAULT_ARTWORKS = [
     summary: 'Light-wash wide-leg grey jeans with pocket-wrap spiderwebs, crimson-edged spider shading, and bilingual lettering.',
     description:
       'Custom graphic design anchored around the front pocket and belt loops of light grey wide-leg denim, combining freehand radial web lines, a crimson-highlighted spider, and "SPIDEY / ANANSI / عنكبوت" lettering.',
-    image: 'assets/images/spidey-final.jpg'
+    image: 'assets/images/spidey-final.jpg',
+    rackImage: 'assets/images/rack/spidey.webp',
+    rackFor: 'assets/images/spidey-final.jpg',
+    rackFit: { kind: 'jeans', w: 421, h: 900, l: 0.09, r: 0.846 }
   },
   {
     id: 'sunflower',
@@ -94,7 +103,10 @@ const DEFAULT_ARTWORKS = [
     summary: 'Jet-black raw-hem flare jeans primed in white and layered with warm amber sunflowers, green foliage, and gloss varnish.',
     description:
       'Hand-painted botanical composition running down the left leg of jet-black flare jeans. Primed in opaque white so warm orange and golden yellow petals stay vivid against dark denim, finished with gloss picture varnish and heat curing.',
-    image: 'assets/images/sunflower-final.jpg'
+    image: 'assets/images/sunflower-final.jpg',
+    rackImage: 'assets/images/rack/sunflower.webp',
+    rackFor: 'assets/images/sunflower-final.jpg',
+    rackFit: { kind: 'jeans', w: 383, h: 900, l: 0.097, r: 0.872 }
   }
 ];
 
@@ -175,6 +187,13 @@ function getVisitorId() {
 function loadCatalog() {
   const saved = readJson(STORAGE_CATALOG_KEY, null);
   if (Array.isArray(saved) && saved.length > 0) {
+    // Visitors with a saved catalog still get the wardrobe cut-outs for the built-in pieces.
+    saved.forEach((p) => {
+      const d = DEFAULT_ARTWORKS.find((x) => x.id === p.id);
+      if (d && d.rackImage && !p.rackImage && p.image === d.rackFor) {
+        p.rackImage = d.rackImage; p.rackFor = d.rackFor; p.rackFit = d.rackFit;
+      }
+    });
     return saved;
   }
   const initial = DEFAULT_ARTWORKS.map((item) => ({

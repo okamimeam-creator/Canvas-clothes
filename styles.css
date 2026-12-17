@@ -3533,3 +3533,24 @@ html:not([data-theme]) .site-header.scrolled .nav-order-btn { color: #fff !impor
 /* AA contrast: Signal Blue text on dark surfaces */
 html[data-theme="dark"] .toast { color: #6AACFF; border-color: #6AACFF; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) .toast { color: #6AACFF; border-color: #6AACFF; } }
+
+
+/* ---------- Wardrobe: cut-out garments hung on the animated hanger ---------- */
+.wr-hanger.is-cutout { --gh: calc(clamp(210px, 40vh, 400px) * var(--wr-scale, 1)); align-items: flex-start; }
+.wr-hanger.is-cutout[data-kind="jacket"] { --wr-scale: 0.74; }
+.wr-hang { position: relative; display: block; width: calc(var(--gh) * var(--ar)); height: 38px; color: var(--color-pure-white); }
+.wr-hang.is-jeans { z-index: 2; }
+.wr-hang.is-jacket { z-index: 0; height: 34px; margin-bottom: calc(-6px - var(--dip, 0) * var(--gh)); }
+.wr-hookpiece { position: absolute; top: 0; width: 28px; height: 38px; transform: translateX(-50%); overflow: visible; }
+.wr-hang.is-jacket .wr-hookpiece { height: 34px; }
+.wr-bar { position: absolute; top: 28px; height: 3px; background: currentColor; border-radius: 2px; }
+.wr-clip { position: absolute; top: 22px; width: 15px; height: 32px; transform: translateX(-50%); background: linear-gradient(90deg, #f2f5f9, #c9d1dc); border: 1px solid #8995a6; border-radius: 3px 3px 5px 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+.wr-clip::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 5px; height: 2px; background: #8995a6; border-radius: 1px; }
+.wr-garment.is-cutout { position: relative; z-index: 1; height: var(--gh); width: calc(var(--gh) * var(--ar)); aspect-ratio: auto; margin-top: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
+.wr-garment.is-cutout img { object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45)); transition: filter 0.3s ease; }
+.wr-item.is-active .wr-garment.is-cutout { box-shadow: none; transform: translate3d(0, -4px, 0); }
+.wr-item.is-active .wr-garment.is-cutout img { filter: drop-shadow(0 0 1px #5aa2ff) drop-shadow(0 0 6px rgba(0, 102, 230, 0.4)) drop-shadow(0 16px 20px rgba(0, 0, 0, 0.5)); }
+@media (max-width: 820px) { .wr-hanger.is-cutout { --gh: calc(clamp(220px, 36vh, 340px) * var(--wr-scale, 1)); } }
+
+/* Mobile header: the later flex rule above re-showed the desktop actions; the drawer has its own copies. */
+@media (max-width: 768px) { .nav-links, .header-cta-group { display: none; } }
