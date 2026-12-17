@@ -79,7 +79,8 @@ module.exports = async function handler(req, res) {
   const payment = clean(b.payment, 30), budgetText = clean(b.budget, 40), idem = clean(b.idempotencyKey, 80);
   const budgetMatch = /^(\d{1,7})(?:\s*PKR)?$/i.exec(budgetText);
   const budget = budgetMatch ? Number(budgetMatch[1]) : null;
-  if (!name || !emailOk(mail) || !phone || !city || !garment || !wash || !theme || !placement || !brief ||
+  const lahoreOnly = /^\s*lahore\b/i.test(city);
+  if (!name || !emailOk(mail) || !phone || !city || !lahoreOnly || !garment || !wash || !theme || !placement || !brief ||
     !["JazzCash", "EasyPaisa"].includes(payment) || !/^[a-f0-9-]{36}$/i.test(idem) ||
     (budgetText !== "Quote Based on Custom Detail" && budget === null))
     return reply(res, 400, { error: "Please complete all required fields with valid details." });

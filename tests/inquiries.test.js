@@ -39,6 +39,14 @@ test("rejects invalid required fields before touching providers", async () => {
   const res = response(); await handler(request("POST", { ...valid(), email: "bad-email" }), res);
   assert.equal(res.statusCode, 400);
 });
+test("rejects delivery cities outside Lahore", async () => {
+  const res = response(); await handler(request("POST", { ...valid(), city: "Karachi" }), res);
+  assert.equal(res.statusCode, 400);
+});
+test("accepts the storefront's Lahore delivery value", async () => {
+  const res = response(); await handler(request("POST", { ...valid(), city: "Lahore, Pakistan", website: "x" }), res);
+  assert.equal(res.statusCode, 200);
+});
 test("accepts honeypot submissions without storing them", async () => {
   const res = response(); await handler(request("POST", { ...valid(), website: "bot" }), res);
   assert.equal(res.statusCode, 200);

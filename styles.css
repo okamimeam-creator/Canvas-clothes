@@ -14,7 +14,7 @@
   --color-pure-white: #FFFFFF;
   --color-ash-gray: #F3F5F8;
   --color-studio-plaster: #EAE7E2;
-  --color-signal-blue: #0073FF;
+  --color-signal-blue: #0066E6; /* AA: 5.2:1 with white, was #0073FF (4.3:1) */
 
   --color-hairline: rgba(15, 34, 58, 0.14);
   --color-hairline-dark: rgba(255, 255, 255, 0.18);
@@ -53,6 +53,7 @@ body {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button, input, select, textarea {
@@ -3527,3 +3528,8 @@ html[data-theme="dark"] .compare-label { background-color: #0f223a; color: #f4f7
 .summary-card .eyebrow, .summary-card .sub-heading { color: var(--color-soft-black) !important; }
 html[data-theme="light"] .site-header.scrolled .nav-order-btn,
 html:not([data-theme]) .site-header.scrolled .nav-order-btn { color: #fff !important; }
+
+
+/* AA contrast: Signal Blue text on dark surfaces */
+html[data-theme="dark"] .toast { color: #6AACFF; border-color: #6AACFF; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .toast { color: #6AACFF; border-color: #6AACFF; } }

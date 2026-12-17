@@ -1303,9 +1303,11 @@ adminLoginForm?.addEventListener('submit', async (e) => {
     return;
   }
   const digest = await sha256Hex(pass);
-  // Web Crypto is unavailable on some browser contexts; retain a compatibility check.
-  const passcodeMatches = digest ? digest === ADMIN_PASSCODE_SHA256 : pass === '1234';
-  if (!passcodeMatches) {
+  if (!digest) {
+    showAuthError('Secure sign-in needs HTTPS (Web Crypto is unavailable in this browser context).');
+    return;
+  }
+  if (digest !== ADMIN_PASSCODE_SHA256) {
     showAuthError('Incorrect admin passcode.');
     return;
   }
@@ -1721,7 +1723,7 @@ function buildOrderPayload() {
   const name = sanitizeText(clientName.value, 60);
   const email = sanitizeText(clientEmail.value, 120).toLowerCase();
   const phone = sanitizeText(clientPhone?.value, 24);
-  const city = sanitizeText(clientCity.value, 60) || 'Lahore, Pakistan';
+  const city = 'Lahore, Pakistan'; // delivery is Lahore-only
   const priceText = `${sanitizeText(selectedArticlePrice.value, 40)} (${priceBreakdown ? priceBreakdown.textContent : ''})`;
   const garment = sanitizeText(garmentType.value, 40);
   const wash = sanitizeText(denimWash.value, 40);
