@@ -22,14 +22,14 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 begin
   update public.profiles
   set email = new.email, updated_at = now()
   where id = new.id and email is distinct from new.email;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists sync_auth_email_to_profile_trigger on auth.users;
 create trigger sync_auth_email_to_profile_trigger
@@ -91,7 +91,7 @@ on public.profiles for update to authenticated
 using (id = auth.uid() or public.is_studio_admin())
 with check (id = auth.uid() or public.is_studio_admin());
 
--- Orders are private: clients may submit their own orders, but only admins can read them.
+using (customer_id = auth.uid() or public.is_studio_admin());
 create table if not exists public.customer_orders (
   id uuid primary key default gen_random_uuid(),
   customer_id uuid not null references auth.users(id) on delete restrict,
