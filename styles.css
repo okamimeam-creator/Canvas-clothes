@@ -3153,3 +3153,23 @@ html:not([data-theme]) .site-header.scrolled .brand-title,
 html:not([data-theme]) .site-header.scrolled .brand-sub {
   color: #202020 !important;
 }
+
+ 
+/* Post-login section transition */
+#commission,
+#adminStudioPanel {
+  scroll-margin-top: 88px;
+}
+
+.auth-arrival {
+  animation: authSectionArrival 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes authSectionArrival {
+  from { opacity: .35; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-arrival { animation: none; }
+}
