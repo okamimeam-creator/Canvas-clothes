@@ -3580,3 +3580,64 @@ html[data-theme="dark"] .toast { color: #6AACFF; border-color: #6AACFF; }
 }
 @media (prefers-reduced-motion: reduce) { .wr-garment.is-cutout .wr-back { display: none; } }
 @media (max-width: 700px) { .wr-track { width: 100%; min-width: 0; } }
+
+
+/* ===== Main menu button + side panel (settings live here) ===== */
+.main-menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease; margin-left: 8px; flex: 0 0 auto; }
+.main-menu-btn:hover { background: #0F223A; color: #FFFFFF; border-color: #0F223A; }
+.main-menu-btn:active { transform: scale(0.97); }
+.main-menu-btn:focus-visible, .menu-close:focus-visible, .menu-seg button:focus-visible, .menu-switch:focus-visible, .menu-links a:focus-visible { outline: 2px solid var(--color-signal-blue); outline-offset: 2px; }
+html[data-theme="dark"] .main-menu-btn:hover { background: #FFFFFF; color: #0D1014; border-color: #FFFFFF; }
+body.menu-open { overflow: hidden; }
+
+.menu-panel { position: fixed; inset: 0; z-index: 400; display: flex; justify-content: flex-end; }
+.menu-panel[hidden] { display: none; }
+.menu-backdrop { position: absolute; inset: 0; background: rgba(13, 16, 20, 0.6); }
+.menu-sheet { position: relative; width: min(380px, 100%); height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; color: #0D1014; background: #FFFFFF; border-left: 1px solid #C9CED6; box-shadow: -18px 0 40px rgba(0, 0, 0, 0.28); animation: menu-in 0.26s ease-out; }
+html[data-theme="dark"] .menu-sheet { color: #FFFFFF; background: #0D1014; border-left-color: #3A4350; }
+@keyframes menu-in { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.menu-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #C9CED6; }
+html[data-theme="dark"] .menu-head, html[data-theme="dark"] .menu-settings, html[data-theme="dark"] .menu-setting { border-color: #3A4350; }
+.menu-head h2 { margin: 0; font-size: 22px; color: inherit; }
+.menu-close { min-height: 44px; padding: 8px 14px; font: inherit; font-size: 13px; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; }
+.menu-close:hover { background: #0F223A; color: #FFFFFF; }
+html[data-theme="dark"] .menu-close:hover { background: #FFFFFF; color: #0D1014; }
+.menu-links { display: grid; margin-top: 8px; }
+.menu-links a { display: flex; align-items: center; min-height: 48px; padding: 8px 2px; font-size: 15px; font-weight: 500; color: inherit; text-decoration: none; border-bottom: 1px solid #E3E6EB; }
+html[data-theme="dark"] .menu-links a { border-bottom-color: #232A33; }
+.menu-links a:hover { color: var(--color-signal-blue); }
+.menu-actions { display: grid; gap: 10px; margin-top: 18px; }
+.menu-actions .btn { width: 100%; justify-content: center; }
+.menu-settings { margin-top: 22px; padding-top: 16px; border-top: 1px solid #C9CED6; }
+.menu-settings h3 { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #525D6D; }
+html[data-theme="dark"] .menu-settings h3 { color: #C4CAD3; }
+.menu-setting { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-bottom: 1px solid #E3E6EB; font-size: 14.5px; }
+.menu-seg { display: inline-flex; border: 1px solid currentColor; }
+.menu-seg button { min-width: 72px; min-height: 44px; padding: 6px 14px; font: inherit; font-size: 13.5px; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.menu-seg button.is-on { color: #FFFFFF; background: #0F223A; }
+html[data-theme="dark"] .menu-seg button.is-on { color: #0D1014; background: #FFFFFF; }
+.menu-switch { position: relative; flex: 0 0 auto; width: 52px; height: 30px; padding: 0; background: #8A93A0; border: 0; border-radius: 15px; cursor: pointer; transition: background-color 0.18s ease; }
+.menu-switch[aria-checked="true"] { background: #0F223A; }
+html[data-theme="dark"] .menu-switch[aria-checked="true"] { background: #2F6FD6; }
+.menu-knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; background: #FFFFFF; border-radius: 50%; transition: transform 0.18s ease; }
+.menu-switch[aria-checked="true"] .menu-knob { transform: translateX(22px); }
+
+/* Settings that act on the whole site */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+html.large-text body { zoom: 1.1; }
+@media (max-width: 520px) { .main-menu-label { display: none; } .main-menu-btn { padding: 8px 12px; } }
+
+/* Menu panel: dark-mode contrast fixes */
+html[data-theme="dark"] .menu-sheet .menu-seg button.is-on { color: #0D1014; background: #FFFFFF; }
+html[data-theme="dark"] .menu-sheet .menu-actions .btn:not(.btn-primary) { color: #FFFFFF; background: transparent; border-color: #8A94A3; }
+html[data-theme="dark"] .menu-sheet .menu-actions .btn:not(.btn-primary):hover { background: #1A2230; }
+/* Beats the global dark text !important rule for inverted states */
+html[data-theme="dark"] .menu-sheet .menu-seg button.is-on,
+html[data-theme="dark"] .menu-sheet .menu-close:hover { color: #0D1014 !important; }
+
+/* Compact search: magnifier icon + underline (replaces large Search buttons) */
+.nav-search-btn, .btn-search-hero { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 4px; background: transparent !important; border: 0 !important; border-radius: 0; color: inherit; text-decoration: none; transform: none; }
+.nav-search-btn:hover, .btn-search-hero:hover { background: transparent !important; transform: none; }
+.nav-search-btn .search-line, .btn-search-hero .search-line { display: block; width: 56px; height: 0; border-bottom: 2px solid currentColor; opacity: 0.85; transition: width 0.2s ease; }
+.nav-search-btn:hover .search-line, .btn-search-hero:hover .search-line, .nav-search-btn:focus-visible .search-line { width: 72px; }
+html[data-theme="dark"] .nav-search-btn, html[data-theme="dark"] .btn-search-hero { color: #F4F7FC !important; }

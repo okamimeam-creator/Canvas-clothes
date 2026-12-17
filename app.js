@@ -255,7 +255,9 @@ function getArtworkImage(piece) {
 }
 
 /* ---------- Header & Mobile Drawer ---------- */
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOTION_KEY = 'cc_reduce_motion_v1';
+const TEXT_KEY = 'cc_large_text_v1';
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('cc_reduce_motion_v1') === '1';
 const siteHeader = document.getElementById('siteHeader');
 const headerLoginBtn = document.getElementById('headerLoginBtn');
 const mobileLoginBtn = document.getElementById('mobileLoginBtn');
@@ -1943,6 +1945,11 @@ function getThemePreference() {
 
 function renderThemePreference() {
   const preference = getThemePreference();
+  document.querySelectorAll('[data-theme-choice]').forEach((b) => {
+    const on = b.dataset.themeChoice === preference;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', String(on));
+  });
   const isDark = preference === 'dark';
   const labelText = isDark ? 'Dark' : 'Light';
   const titleText = isDark ? 'Dark appearance enabled' : 'Light appearance enabled';
@@ -1969,7 +1976,62 @@ function cycleThemePreference() {
 }
 
 themePreferenceButtons.forEach((button) => button.addEventListener('click', cycleThemePreference));
+document.querySelectorAll('[data-theme-choice]').forEach((b) => b.addEventListener('click', () => {
+  localStorage.setItem(THEME_STORAGE_KEY, b.dataset.themeChoice);
+  renderThemePreference();
+}));
 renderThemePreference();
+
+/* ---------- Main menu: side panel with navigation + settings ---------- */
+(function initMainMenu() {
+  const btn = document.getElementById('mainMenuBtn');
+  const panel = document.getElementById('mainMenuPanel');
+  const closeBtn = document.getElementById('mainMenuClose');
+  if (!btn || !panel) return;
+
+  const motion = document.getElementById('setReduceMotion');
+  const text = document.getElementById('setLargeText');
+  const flag = (key) => localStorage.getItem(key) === '1';
+  function applySettings() {
+    document.documentElement.classList.toggle('reduce-motion', flag(MOTION_KEY));
+    document.documentElement.classList.toggle('large-text', flag(TEXT_KEY));
+    motion.setAttribute('aria-checked', String(flag(MOTION_KEY)));
+    text.setAttribute('aria-checked', String(flag(TEXT_KEY)));
+  }
+  [[motion, MOTION_KEY], [text, TEXT_KEY]].forEach(([el, key]) => el.addEventListener('click', () => {
+    localStorage.setItem(key, flag(key) ? '0' : '1');
+    applySettings();
+  }));
+  applySettings();
+
+  const focusables = () => [...panel.querySelectorAll('a[href], button')].filter((n) => n.offsetParent !== null);
+  function open() {
+    panel.hidden = false;
+    document.body.classList.add('menu-open');
+    btn.setAttribute('aria-expanded', 'true');
+    closeBtn.focus();
+  }
+  function close(returnFocus = true) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    document.body.classList.remove('menu-open');
+    btn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', open);
+  closeBtn.addEventListener('click', () => close());
+  panel.querySelector('[data-menu-close]').addEventListener('click', () => close());
+  panel.querySelectorAll('.menu-links a, .menu-actions a').forEach((a) => a.addEventListener('click', () => close(false)));
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables();
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
 
 /* ---------- Initialize Storefront ---------- */
 loadStudioNotice();
