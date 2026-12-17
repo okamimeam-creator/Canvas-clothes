@@ -81,7 +81,7 @@ module.exports = async function handler(req, res) {
   const budget = budgetMatch ? Number(budgetMatch[1]) : null;
   const lahoreOnly = /^\s*lahore\b/i.test(city);
   if (!name || !emailOk(mail) || !phone || !city || !lahoreOnly || !garment || !wash || !theme || !placement || !brief ||
-    !["JazzCash", "EasyPaisa"].includes(payment) || !/^[a-f0-9-]{36}$/i.test(idem) ||
+    payment !== "Cash on Delivery (COD)" || !/^[a-f0-9-]{36}$/i.test(idem) ||
     (budgetText !== "Quote Based on Custom Detail" && budget === null))
     return reply(res, 400, { error: "Please complete all required fields with valid details." });
   const number = "INQ-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
