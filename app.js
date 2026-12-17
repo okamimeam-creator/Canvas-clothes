@@ -1780,26 +1780,9 @@ function updateCommissionBrief() {
   el?.addEventListener('change', updateCommissionBrief);
 });
 
-function recordDirectOrder(sourceLabel) {
-  const p = buildOrderPayload();
-  const ord = {
-    id: `ORD-${Date.now().toString().slice(-5)}`,
-    createdAt: new Date().toLocaleString(),
-    source: sourceLabel,
-    customerName: p.name,
-    customerEmail: p.email,
-    city: p.city,
-    itemsSummary: `${p.orderTypeLabel}: ${p.garment} (${p.themeMain})`,
-    garment: p.garment,
-    wash: p.wash,
-    theme: p.themeMain,
-    price: p.priceText,
-    payment: selectedPayment,
-    description: p.idea,
-    refImages: attachedOrderImages.map((img) => ({ ...img }))
-  };
-  saveStudioOrder(ord);
-  return ord;
+function recordDirectOrder() {
+  // Order records are created only after the server confirms a database save.
+  return null;
 }
 
 function shakeIfEmptyBrief() {
