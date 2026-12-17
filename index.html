@@ -716,40 +716,28 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Account Portal</span>
-          <h2 class="section-heading">Client &amp; Admin Login</h2>
+          <h2 class="section-heading">Login</h2>
           <p class="body-copy">
-            Clients sign in with their email address only. Studio Admin login unlocks the editable catalog, cart tracking, and customer order records.
+            Sign in with your email address to link your cart and orders.
           </p>
         </div>
 
         <div class="login-grid">
           <div class="login-card">
-            <div class="login-role-tabs" role="group" aria-label="Choose login type">
-              <button type="button" class="role-tab-btn active" id="clientRoleTab">Client Login (Email Only)</button>
-              <button type="button" class="role-tab-btn" id="adminRoleTab">Admin Login</button>
-            </div>
 
             <form id="clientLoginForm" novalidate>
               <div class="field">
                 <label for="clientLoginEmail">Email Address</label>
                 <input type="email" id="clientLoginEmail" placeholder="you@example.com" required>
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Continue with Email</button>
+              <div class="field" id="loginPasscodeField" hidden>
+                <label for="adminLoginPasscode">Passcode</label>
+                <input type="password" id="adminLoginPasscode" placeholder="Enter your passcode" autocomplete="current-password">
+              </div>
+              <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%;">Continue with Email</button>
               <p style="font-size: 13px; color: var(--color-muted); margin: 12px 0 0;">
-                Clients sign in using email only. Your email auto-fills into your cart and orders.
+                Your email auto-fills into your cart and orders.
               </p>
-            </form>
-
-            <form id="adminLoginForm" style="display: none;" novalidate>
-              <div class="field">
-                <label for="adminLoginEmail">Admin Email</label>
-                <input type="email" id="adminLoginEmail" placeholder="abc1234@gmail.com" required>
-              </div>
-              <div class="field">
-                <label for="adminLoginPasscode">Admin Passcode</label>
-                <input type="password" id="adminLoginPasscode" placeholder="Enter admin studio passcode" required>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Admin Studio</button>
             </form>
 
             <div class="auth-error" id="authErrorMsg" role="alert"></div>
@@ -759,7 +747,7 @@
             <span class="session-pill" id="sessionRoleBadge">NOT SIGNED IN</span>
             <h3 class="sub-heading" id="sessionHeading">Guest Mode</h3>
             <p class="body-copy" id="sessionDesc">
-              Sign in with your email to link your cart and orders, or sign in as Studio Admin to edit products and inspect cart analytics and customer orders.
+              Sign in with your email to link your cart and orders.
             </p>
             <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" class="btn btn-outline-dark btn-sm" id="logoutBtn" style="display: none;">Sign Out</button>
@@ -1190,7 +1178,7 @@
           <h2>Account &amp; Orders</h2>
           <ul class="footer-links">
             <li><a href="#cart">Shopping Cart</a></li>
-            <li><a href="#login">Client &amp; Admin Login</a></li>
+            <li><a href="#login">Login</a></li>
             <li><a href="#commission">Place Order</a></li>
             <li><a href="#faqs">Washing &amp; Heat-Set FAQs</a></li>
             <li><span>Thoughtfully Hand-Painted</span></li>

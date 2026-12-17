@@ -3674,3 +3674,10 @@ html[data-theme="dark"] .nav-search-btn, html[data-theme="dark"] .btn-search-her
 @media (min-width: 769px) and (max-width: 1279px) { .site-header .nav-links { display: none; } .site-header .header-cta-group { margin-left: auto; } }
 @media (min-width: 1280px) { .site-header .header-inner.container { max-width: min(1400px, 100%); } }
 @media (min-width: 1280px) and (max-width: 1439px) { .site-header .nav-links a { padding: 0 7px; } .site-header .header-inner { gap: 12px; } }
+
+/* Login card + session buttons: even grid alignment */
+.session-status-card > div[style*="flex-wrap"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; }
+.session-status-card > div[style*="flex-wrap"] .btn { width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-align: center; border-radius: 6px; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+.session-status-card > div[style*="flex-wrap"] .btn:active { transform: scale(0.97); }
+.login-card .btn { border-radius: 6px; min-height: 46px; }
+@media (max-width: 420px) { .session-status-card > div[style*="flex-wrap"] { grid-template-columns: 1fr; } }
