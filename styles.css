@@ -3712,3 +3712,49 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .compare-handle { border-radius: 999px; }
 img:not(.wr-back):not([class*="wr-"]):not(.brand-logo-image):not(.admin-dashboard-logo) { border-radius: var(--radius-md); }
 .wr-chart-panel img, .wr-back { border-radius: 0; }
+
+/* ===== WhatsApp buttons use the site's denim theme (no green) ===== */
+.btn-whatsapp-contact { background: var(--color-dark-denim); border-color: var(--color-dark-denim); color: #fff; }
+.btn-whatsapp-contact:hover { background: var(--color-indigo-mid); border-color: var(--color-indigo-mid); color: #fff; }
+.floating-contact-btn.whatsapp-contact { background: var(--color-signal-blue); border-color: var(--color-signal-blue); color: #fff; }
+html[data-theme="dark"] .btn-whatsapp-contact { background: #1D4F86; border-color: #1D4F86; }
+html[data-theme="dark"] .btn-whatsapp-contact:hover { background: #2A64A5; border-color: #2A64A5; }
+
+/* ===== Taskbar right side: text only, no boxes ===== */
+.site-header .nav-login-btn, .site-header .nav-order-btn, .site-header .main-menu-btn, .site-header .nav-search-btn {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; color: inherit;
+  padding: 0 12px; font-weight: 500; transform: none;
+}
+html[data-theme="dark"] .site-header .nav-login-btn, html[data-theme="dark"] .site-header .nav-order-btn,
+html[data-theme="dark"] .site-header .main-menu-btn { color: #F4F7FC !important; }
+.site-header .nav-order-btn { font-weight: 700; color: var(--color-signal-blue); }
+html[data-theme="dark"] .site-header .nav-order-btn { color: #7DB8FF !important; }
+.site-header .header-cta-group::after { display: none; }
+.site-header .header-cta-group { gap: 2px; }
+.site-header .nav-login-btn:hover, .site-header .nav-order-btn:hover, .site-header .main-menu-btn:hover, .site-header .nav-search-btn:hover {
+  background: rgba(127, 150, 180, 0.16) !important; transform: none; box-shadow: none !important;
+}
+.site-header .nav-login-btn:active, .site-header .nav-order-btn:active, .site-header .main-menu-btn:active { transform: scale(0.97); }
+
+/* ===== Hover reaction on everything clickable that opens something ===== */
+@media (hover: hover) {
+  :is(a[href], button, [role="button"], summary, .faq-item > button, label.chip):not(:disabled):not([class*="wr-"]):not(.site-header *):not(.menu-switch):not(.compare-handle) {
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  }
+  :is(.btn, .floating-contact-btn, .payment-btn, .cart-pay-btn, .filter-tab, .order-type, .role-tab-btn, .menu-close, .modal-close, .lightbox-close):not(:disabled):hover {
+    transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 34, 58, 0.22); filter: brightness(1.07);
+  }
+  :is(.btn, .floating-contact-btn, .payment-btn, .cart-pay-btn, .filter-tab, .order-type):not(:disabled):active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  :is(.hero-garment-tile, .split-tile, .art-card button, .arrival-card a, .channel-link, .size-chip, .chip, .wr-size-chip):not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 34, 58, 0.22); }
+  :is(.faq-item button, summary):hover { background-color: rgba(127, 150, 180, 0.14); }
+  :is(.footer-grid a, .menu-links a, .menu-actions a, .brand-lockup):hover { opacity: 0.8; }
+  .footer-grid a:hover, .menu-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(a, button) { transition: none !important; } :is(a, button):hover { transform: none !important; } }
+html:not([data-theme="dark"]) .site-header .nav-order-btn { color: #0057C2 !important; }
+html:not([data-theme="dark"]) .site-header .nav-login-btn, html:not([data-theme="dark"]) .site-header .main-menu-btn { color: #0F223A !important; }
+html[data-theme="light"] .site-header.scrolled .nav-order-btn, html:not([data-theme]) .site-header.scrolled .nav-order-btn,
+html:not([data-theme="dark"]) .site-header.scrolled .header-cta-group .nav-order-btn { color: #0057C2 !important; background: transparent !important; }
+html[data-theme="light"] .site-header.scrolled .nav-login-btn, html:not([data-theme]) .site-header.scrolled .nav-login-btn { color: #0F223A !important; background: transparent !important; }
+html[data-theme="dark"] .site-header.scrolled .nav-order-btn { color: #7DB8FF !important; background: transparent !important; }
