@@ -41,6 +41,8 @@
       loadCustomerOrders();
     } else {
       const current = JSON.parse(localStorage.getItem('cc_session_v3') || '{}');
+      // The studio admin uses the separate server-verified admin session; do not clear its UI.
+      if (current.role === 'admin') return;
       if (current.role === 'client') localStorage.setItem('cc_session_v3', JSON.stringify({ role: 'guest', email: '' }));
       if ($('sessionRoleBadge')) $('sessionRoleBadge').textContent = 'NOT SIGNED IN';
       if ($('sessionHeading')) $('sessionHeading').textContent = 'Guest Mode';
