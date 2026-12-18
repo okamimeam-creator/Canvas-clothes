@@ -34,7 +34,7 @@
     heading.textContent = (order.order_number || 'Order') + ' — ' + (STATUS_LABELS[order.status] || order.status);
     result.appendChild(heading);
     const p = document.createElement('p');
-    p.textContent = 'Last updated: ' + new Date(order.updated_at).toLocaleString() +
+    p.textContent = 'Last updated: ' + (order.updated_at || order.created_at ? new Date(order.updated_at || order.created_at).toLocaleString() : '—') +
       ' · Total: ' + Number(order.total_pkr || 0).toLocaleString() + ' PKR';
     result.appendChild(p);
     const list = document.createElement('ol');
