@@ -12,7 +12,6 @@ const STORAGE_VISITOR_ID_KEY = 'cc_visitor_id_v3';
 const THEME_STORAGE_KEY = 'cc_theme_preference_v1';
 
 const ADMIN_EMAIL = 'abc1234@gmail.com';
-const ADMIN_PASSCODE_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
 const DEFAULT_PRICES = { jellyfish: 1000, celestial: 1000, spidey: 500, sunflower: 500 };
 function randomDummyPrice() {
@@ -1309,24 +1308,9 @@ clientLoginForm?.addEventListener('submit', async (e) => {
       adminLoginPasscode.focus();
       return;
     }
-    const digest = await sha256Hex(pass);
-    if (!digest) {
-      showAuthError('Secure sign-in needs HTTPS (Web Crypto is unavailable in this browser context).');
-      return;
-    }
-    if (digest !== ADMIN_PASSCODE_SHA256) {
-      showAuthError('Incorrect passcode.');
-      return;
-    }
-    showAuthError('');
-    adminLoginPasscode.value = '';
-    currentSession = { role: 'admin', email };
-    writeJson(STORAGE_SESSION_KEY, currentSession);
-    document.getElementById('clientEmail').value = email;
-    if (cartCustomerEmail) cartCustomerEmail.value = email;
-    renderSessionUI();
-    updateCommissionBrief();
-    moveToPostLoginSection(adminStudioPanel);
+    // Admin sign-in is verified on the server by orders-integration.js (/api/admin-session).
+    // If that script did not take over this submit, never fall back to a browser-side check.
+    showAuthError('Admin sign-in is unavailable right now. Please reload the page and try again.');
     return;
   }
   showAuthError('');
