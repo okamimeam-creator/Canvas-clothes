@@ -17,7 +17,7 @@ const valid = () => ({
   name: "Test Customer", email: "customer@example.com", phone: "+923001234567",
   city: "Lahore", garment: "Denim Jacket", wash: "Classic Blue", theme: "Floral",
   placement: "Back panel", designBrief: "Paint a flower on the back.",
-  payment: "JazzCash", budget: "1000", idempotencyKey: "123e4567-e89b-42d3-a456-426614174000"
+  payment: "Cash on Delivery (COD)", budget: "1000", idempotencyKey: "123e4567-e89b-42d3-a456-426614174000"
 });
 
 test("rejects methods other than POST", async () => {
