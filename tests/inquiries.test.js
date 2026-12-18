@@ -61,8 +61,15 @@ test("persists inquiry before recording failed notifications", async () => {
   global.fetch = async (url, options = {}) => {
     calls.push({ url, options });
     if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
-      id: "inquiry-id", inquiry_number: "INQ-TEST", customer_name: "Test Customer"
+      id: "inquiry-id", inquiry_number: "INQ-TEST", customer_name: "Test Customer",
+      customer_email: "customer@example.com", customer_phone: "923001234567", city: "Lahore",
+      garment: "Denim Jacket", wash: "Classic Blue", theme: "Floral", placement: "Back panel",
+      budget_pkr: 1000, payment_preference: "Cash on Delivery (COD)", design_brief: "Paint a flower on the back."
     }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/orders") && options.method === "POST") return new Response(JSON.stringify([{
+      id: "order-id", order_number: "CC-TEST", tracking_code: "TRACK-TEST", status: "new"
+    }]), { status: 201 });
+    if (url.includes("/rest/v1/order_items") && options.method === "POST") return new Response(null, { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "POST") return new Response(JSON.stringify([{ id: "notification-id" }]), { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "PATCH") return new Response(null, { status: 204 });
     throw new Error("Unexpected provider request: " + url);
@@ -98,8 +105,15 @@ test("sends the WhatsApp inquiry alert to the configured studio owner", async ()
   let whatsappRequest;
   global.fetch = async (url, options = {}) => {
     if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
-      id: "owner-alert-inquiry", inquiry_number: "INQ-OWNER-TEST"
+      id: "owner-alert-inquiry", inquiry_number: "INQ-OWNER-TEST", customer_name: "Test Customer",
+      customer_email: "customer@example.com", customer_phone: "923001234567", city: "Lahore",
+      garment: "Denim Jacket", wash: "Classic Blue", theme: "Floral", placement: "Back panel",
+      budget_pkr: 1000, payment_preference: "Cash on Delivery (COD)", design_brief: "Paint a flower on the back."
     }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/orders") && options.method === "POST") return new Response(JSON.stringify([{
+      id: "owner-alert-order", order_number: "CC-OWNER", tracking_code: "TRACK-OWNER", status: "new"
+    }]), { status: 201 });
+    if (url.includes("/rest/v1/order_items") && options.method === "POST") return new Response(null, { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "POST") {
       const row = JSON.parse(options.body)[0];
       notificationRows.push(row);
