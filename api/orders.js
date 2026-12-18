@@ -18,6 +18,23 @@ function allowedOrigin(req) {
   const allowed = process.env.APP_ORIGIN;
   return allowed ? origin === allowed : origin === proto + "://" + host || origin === "http://" + host;
 }
+async function getSupabaseUser(req) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  if (!token) return null;
+  const response = await fetch(base() + "/auth/v1/user", {
+    headers: {
+      apikey: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "sb_publishable_D6t-hN_Wslur4r0YX5zZkw_kec092xM",
+      Authorization: "Bearer " + token
+    }
+  });
+  if (!response.ok) {
+    const error = new Error("Your customer session has expired. Please sign in again.");
+    error.status = 401;
+    throw error;
+  }
+  const user = await response.json();
+  return user && user.id ? user : null;
+}
 async function db(path, options = {}) {
   if (!base() || !key()) throw new Error("Supabase server credentials are missing.");
   const response = await fetch(base() + "/rest/v1/" + path, {
@@ -55,7 +72,7 @@ function normalizePhone(value) {
   if (phone.startsWith("92")) phone = "+" + phone;
   return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : null;
 }
-async function createOrder(body) {
+async function createOrder(body, authUserId = null) {
   const name = clean(body.customerName, 80);
   const email = clean(body.customerEmail, 120).toLowerCase();
   const phone = normalizePhone(body.customerPhone);
@@ -87,7 +104,8 @@ async function createOrder(body) {
     customer_name: name, customer_email: email, customer_phone: phone,
     city, source, status: "new", subtotal_pkr: subtotal, total_pkr: subtotal,
     payment_method: payment, customer_notes: notes,
-    inquiry_id: body.inquiryId || null
+    inquiry_id: body.inquiryId || null,
+    auth_user_id: authUserId
   };
   const inserted = await db("orders", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify([orderPayload]) });
   const order = inserted?.[0];
@@ -104,7 +122,8 @@ module.exports = async function handler(req, res) {
   if (!allowedOrigin(req)) return reply(res, 403, { error: "Origin not allowed." });
   try {
     if (req.method === "POST") {
-      const order = await createOrder(req.body && typeof req.body === "object" ? req.body : {});
+      const customer = await getSupabaseUser(req);
+      const order = await createOrder(req.body && typeof req.body === "object" ? req.body : {}, customer?.id || null);
       return reply(res, 201, { ok: true, order });
     }
     if (req.method === "GET") {
@@ -115,8 +134,14 @@ module.exports = async function handler(req, res) {
         if (!rows?.[0]) return reply(res, 404, { error: "No order matches that tracking code and email." });
         return reply(res, 200, { ok: true, order: rows[0] });
       }
+      const customer = await getSupabaseUser(req);
+      if (customer?.id) {
+        const rows = await db("orders?auth_user_id=eq." + encodeURIComponent(customer.id) +
+          "&select=*,order_items(*),order_status_history(*)&order=created_at.desc");
+        return reply(res, 200, { ok: true, orders: rows || [] });
+      }
       const admin = verifyAdmin(req);
-      if (!admin) return reply(res, 401, { error: "Admin session expired. Please sign in again." });
+      if (!admin) return reply(res, 401, { error: "Please sign in to view your orders." });
       const rows = await db("orders?select=*,order_items(*),order_status_history(*)&order=created_at.desc");
       return reply(res, 200, { ok: true, orders: rows || [] });
     }
