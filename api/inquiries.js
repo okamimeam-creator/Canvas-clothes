@@ -1,6 +1,6 @@
 const OWNER = "okamimeam@gmail.com";
 const base = () => (process.env.SUPABASE_URL || "").replace(/\/$/, "");
-const key = () => process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const key = () => process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const clean = (v, n = 500) => String(v || "").replace(/[<>{}\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const phoneOk = v => {
@@ -12,6 +12,23 @@ const phoneOk = v => {
 function reply(res, code, data) {
   res.statusCode = code; res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(data));
+}
+async function getSupabaseUser(req) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  if (!token) return null;
+  const response = await fetch(base() + "/auth/v1/user", {
+    headers: {
+      apikey: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "sb_publishable_D6t-hN_Wslur4r0YX5zZkw_kec092xM",
+      Authorization: "Bearer " + token
+    }
+  });
+  if (!response.ok) {
+    const error = new Error("Your customer session has expired. Please sign in again.");
+    error.status = 401;
+    throw error;
+  }
+  const user = await response.json();
+  return user && user.id ? user : null;
 }
 async function db(path, options = {}) {
   if (!base() || !key()) throw new Error("Supabase server credentials missing");
@@ -71,6 +88,7 @@ module.exports = async function handler(req, res) {
   if (origin && (allowed ? origin !== allowed : origin !== proto + "://" + host && origin !== "http://" + host))
     return reply(res, 403, { error: "Origin not allowed" });
   if (!String(req.headers["content-type"] || "").includes("application/json")) return reply(res, 415, { error: "JSON required" });
+  const customer = await getSupabaseUser(req);
   const b = req.body && typeof req.body === "object" ? req.body : {};
   if (clean(b.website, 120)) return reply(res, 200, { ok: true });
   const name = clean(b.name, 60), mail = clean(b.email, 120).toLowerCase(), phone = phoneOk(b.phone);
@@ -85,7 +103,7 @@ module.exports = async function handler(req, res) {
     (budgetText !== "Quote Based on Custom Detail" && budget === null))
     return reply(res, 400, { error: "Please complete all required fields with valid details." });
   const number = "INQ-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const row = { inquiry_number: number, idempotency_key: idem, customer_name: name, customer_email: mail, customer_phone: phone,
+  const row = { inquiry_number: number, idempotency_key: idem, clerk_user_id: customer?.id || null, customer_name: name, customer_email: mail, customer_phone: phone,
     city, garment, wash, theme, placement, budget_pkr: budget, payment_preference: payment, design_brief: brief,
     reference_images: Array.isArray(b.referenceImages) ? b.referenceImages.slice(0, 4).map(x => ({ name: clean(x?.name, 80) })) : [], status: "new" };
   let saved;
@@ -109,7 +127,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: { Prefer: "return=representation" },
       body: JSON.stringify([{
-        inquiry_id: saved.id, customer_name: name, customer_email: mail, customer_phone: "+" + phone,
+        inquiry_id: saved.id, auth_user_id: customer?.id || null, customer_name: name, customer_email: mail, customer_phone: "+" + phone,
         city, source: "custom_inquiry", status: "new", subtotal_pkr: price, total_pkr: price,
         payment_method: payment, customer_notes: brief
       }])
