@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://poopkwdswwyzfpvocmpr.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Canvas &amp; Clothes | Wear Your Imagination</title>
   <meta name="description" content="One-of-a-kind clothing, thoughtfully painted by hand. Bring your imagination to life with wearable art made with care by Canvas &amp; Clothes.">
@@ -719,15 +719,20 @@
             <form id="clientLoginForm" novalidate>
               <div class="field">
                 <label for="clientLoginEmail">Email Address</label>
-                <input type="email" id="clientLoginEmail" placeholder="you@example.com" required>
+                <input type="email" id="clientLoginEmail" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <div class="field" id="customerPasswordField">
+                <label for="customerPassword">Password</label>
+                <input type="password" id="customerPassword" placeholder="At least 8 characters" autocomplete="current-password" minlength="8">
               </div>
               <div class="field" id="loginPasscodeField" hidden>
-                <label for="adminLoginPasscode">Passcode</label>
-                <input type="password" id="adminLoginPasscode" placeholder="Enter your passcode" autocomplete="current-password">
+                <label for="adminLoginPasscode">Admin Passcode</label>
+                <input type="password" id="adminLoginPasscode" placeholder="Enter your admin passcode" autocomplete="current-password">
               </div>
-              <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%;">Continue with Email</button>
-              <p style="font-size: 13px; color: var(--color-muted); margin: 12px 0 0;">
-                Your email auto-fills into your cart and orders.
+              <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width: 100%;">Sign In</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="toggleCustomerSignup" style="width:100%;margin-top:10px;">Create a customer account</button>
+              <p id="customerAuthHint" style="font-size: 13px; color: var(--color-muted); margin: 12px 0 0;">
+                Sign in to save your profile and see your orders in one place.
               </p>
             </form>
 
@@ -750,6 +755,11 @@
           </div>
         </div>
 
+          <div class="session-status-card" id="customerOrderHistoryPanel" style="margin-top:20px;">
+            <h3 class="sub-heading">My Orders</h3>
+            <p class="body-copy">Orders placed while signed in to this account will appear here.</p>
+            <div id="customerOrderHistory" aria-live="polite">Sign in to view your orders.</div>
+          </div>
         <!-- ADMIN ONLY EDITABLE AREA -->
         <div class="admin-studio-panel" id="adminStudioPanel">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--color-hairline); padding-bottom: 18px;">
@@ -1238,8 +1248,10 @@
   </div>
 
   <script src="supabase-config.js"></script>
-  <script src="app.js?v=orders-integration-20261217"></script>
-  <script src="orders-integration.js?v=1"></script>
+  <script src="app.js?v=supabase-auth-20261218"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+  <script src="supabase-auth.js?v=1"></script>
+  <script src="orders-integration.js?v=supabase-auth-20261218"></script>
   <script src="wardrobe.bundle.js"></script>
 </body>
 </html>
