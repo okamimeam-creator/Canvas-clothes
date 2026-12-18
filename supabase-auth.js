@@ -5,7 +5,7 @@
   const config = window.CANVAS_CLOTHES_SUPABASE || {};
   const clientFactory = window.supabase && window.supabase.createClient;
   const $ = id => document.getElementById(id);
-  const emailValid = value => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(String(value || '').trim());
+  const emailValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
   if (!config.url || !config.publishableKey || !clientFactory) {
     console.error('Supabase customer authentication could not start: public configuration or client library is missing.');
     return;
