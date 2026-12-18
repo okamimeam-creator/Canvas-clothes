@@ -19,7 +19,7 @@ function allowedOrigin(req) {
   return allowed ? origin === allowed : origin === proto + "://" + host || origin === "http://" + host;
 }
 async function getSupabaseUser(req) {
-  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
   if (!token) return null;
   const response = await fetch(base() + "/auth/v1/user", {
     headers: {
