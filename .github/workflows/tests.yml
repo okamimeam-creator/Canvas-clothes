@@ -28,7 +28,7 @@ jobs:
     steps:
       - name: Call the production notification retry endpoint
         env:
-          CRON_SECRET: \${{ secrets.CRON_SECRET }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           test -n "$CRON_SECRET" || (echo "CRON_SECRET GitHub Actions secret is not configured." >&2; exit 1)
           curl --fail --silent --show-error --retry 2 --retry-all-errors \
