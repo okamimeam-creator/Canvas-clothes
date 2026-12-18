@@ -124,7 +124,7 @@
     }
   }
   async function createCartOrder() {
-    const cart = Array.isArray(window.cart) ? window.cart : [];
+    const cart = Array.isArray(window.ccCart) ? window.ccCart : [];
     if (!cart.length) return notice($('cartCheckoutToast'), 'Please add at least one item first.', true);
     const name = clean($('cartCustomerName')?.value);
     const email = clean($('cartCustomerEmail')?.value).toLowerCase();
@@ -149,7 +149,7 @@
           }))
         })
       });
-      window.cart = [];
+      window.ccCart = [];
       localStorage.setItem('cc_cart_v3', '[]');
       if (typeof window.renderCart === 'function') window.renderCart();
       notice($('cartCheckoutToast'), 'Order ' + result.order.orderNumber + ' saved in the database. Tracking code: ' + result.order.trackingCode + '. Save this code to follow progress.');
