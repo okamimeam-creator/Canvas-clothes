@@ -17,7 +17,7 @@ const valid = () => ({
   name: "Test Customer", email: "customer@example.com", phone: "+923001234567",
   city: "Lahore", garment: "Denim Jacket", wash: "Classic Blue", theme: "Floral",
   placement: "Back panel", designBrief: "Paint a flower on the back.",
-  payment: "JazzCash", budget: "1000", idempotencyKey: "123e4567-e89b-42d3-a456-426614174000"
+  payment: "Cash on Delivery (COD)", budget: "1000", idempotencyKey: "123e4567-e89b-42d3-a456-426614174000"
 });
 
 test("rejects methods other than POST", async () => {
@@ -63,6 +63,8 @@ test("persists inquiry before recording failed notifications", async () => {
     if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
       id: "inquiry-id", inquiry_number: "INQ-TEST", customer_name: "Test Customer"
     }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/orders") && options.method === "POST") return new Response(JSON.stringify([{ id: "order-id", order_number: "ORD-TEST", tracking_code: "TRACK-TEST", status: "new" }]), { status: 201 });
+    if (url.includes("/rest/v1/order_items") && options.method === "POST") return new Response(null, { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "POST") return new Response(JSON.stringify([{ id: "notification-id" }]), { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "PATCH") return new Response(null, { status: 204 });
     throw new Error("Unexpected provider request: " + url);
@@ -100,6 +102,8 @@ test("sends the WhatsApp inquiry alert to the configured studio owner", async ()
     if (url.includes("/rest/v1/inquiries")) return new Response(JSON.stringify([{
       id: "owner-alert-inquiry", inquiry_number: "INQ-OWNER-TEST"
     }]), { status: 201, headers: { "Content-Type": "application/json" } });
+    if (url.includes("/rest/v1/orders") && options.method === "POST") return new Response(JSON.stringify([{ id: "owner-alert-order", order_number: "ORD-OWNER", tracking_code: "TRACK-OWNER", status: "new" }]), { status: 201 });
+    if (url.includes("/rest/v1/order_items") && options.method === "POST") return new Response(null, { status: 201 });
     if (url.includes("/rest/v1/notifications") && options.method === "POST") {
       const row = JSON.parse(options.body)[0];
       notificationRows.push(row);
