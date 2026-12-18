@@ -1,7 +1,7 @@
 const OWNER = "okamimeam@gmail.com";
-const base = () => (process.env.SUPABASE_URL || "").replace(/\\/$/, "");
+const base = () => (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const key = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "";
-const clean = (v, n = 500) => String(v ?? "").replace(/[<>\\u0000-\\u001f\\u007f]/g, " ").trim().slice(0, n);
+const clean = (v, n = 500) => String(v ?? "").replace(/[<>\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 function reply(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -21,7 +21,7 @@ async function db(path, options = {}) {
   return data;
 }
 function encode64url(value) {
-  return Buffer.from(value, "utf8").toString("base64").replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return Buffer.from(value, "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 async function gmailToken() {
   const form = new URLSearchParams({
@@ -48,7 +48,7 @@ async function sendMail(to, subject, text) {
     "Content-Type: text/plain; charset=UTF-8",
     "",
     text
-  ].join("\\r\\n");
+  ].join("\r\n");
   const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
@@ -59,10 +59,10 @@ async function sendMail(to, subject, text) {
   return data;
 }
 function normalizePhone(value) {
-  let phone = String(value || "").replace(/[^\\d+]/g, "");
+  let phone = String(value || "").replace(/[^\d+]/g, "");
   if (phone.startsWith("03") && phone.length === 11) phone = "+92" + phone.slice(1);
   if (phone.startsWith("92")) phone = "+" + phone;
-  return /^\\+[1-9]\\d{7,14}$/.test(phone) ? phone.slice(1) : "";
+  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone.slice(1) : "";
 }
 async function sendWhatsApp(phone, inquiry) {
   const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || "";
@@ -105,7 +105,7 @@ function inquiryDetails(inquiry) {
     "Budget: " + (inquiry.budget_pkr == null ? "Quote based on custom detail" : inquiry.budget_pkr + " PKR"),
     "Payment: " + (inquiry.payment_preference || ""),
     "Design brief: " + (inquiry.design_brief || "")
-  ].join("\\n");
+  ].join("\n");
 }
 async function deliver(row, inquiry) {
   if (row.channel === "gmail") {
@@ -116,10 +116,10 @@ async function deliver(row, inquiry) {
     if (row.template_key === "customer_inquiry_confirmation") {
       const name = clean(inquiry.customer_name, 80);
       return sendMail(row.recipient, "We received your Canvas & Clothes inquiry " + inquiry.inquiry_number,
-        "Hi " + name + ",\\n\\nThank you for contacting Canvas & Clothes. We received your inquiry " +
-        inquiry.inquiry_number + ".\\n\\n" + details +
-        "\\n\\nOur Lahore studio will review your request and confirm availability, final pricing and timeline. Please wait for confirmation before sending payment.\\n\\n" +
-        "WhatsApp: +92 321 4149899\\nInstagram: @okamimeam\\nCanvas & Clothes — Wear Your Imagination.");
+        "Hi " + name + ",\n\nThank you for contacting Canvas & Clothes. We received your inquiry " +
+        inquiry.inquiry_number + ".\n\n" + details +
+        "\n\nOur Lahore studio will review your request and confirm availability, final pricing and timeline. Please wait for confirmation before sending payment.\n\n" +
+        "WhatsApp: +92 321 4149899\nInstagram: @okamimeam\nCanvas & Clothes — Wear Your Imagination.");
     }
     throw new Error("Unknown Gmail notification template.");
   }
@@ -144,7 +144,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({ p_limit: 20 })
     });
     const rows = Array.isArray(claimed) ? claimed : [];
-    let sent = 0, failed = 0, skipped = 0;
+    let sent = 0, failed = 0;
     for (const row of rows) {
       try {
         if (!row.inquiry_id) throw new Error("Notification has no linked inquiry.");
@@ -183,7 +183,7 @@ module.exports = async function handler(req, res) {
         failed++;
       }
     }
-    return reply(res, 200, { ok: true, processed: rows.length, sent, failed, skipped });
+    return reply(res, 200, { ok: true, processed: rows.length, sent, failed });
   } catch (error) {
     console.error("Notification retry worker failed:", error.message);
     return reply(res, 503, { error: "Notification retry worker could not complete." });
