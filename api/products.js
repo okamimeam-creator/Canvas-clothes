@@ -133,8 +133,11 @@ module.exports = async function handler(req, res) {
     if (req.method === "DELETE") {
       const slug = clean(req.query?.slug || req.body?.slug, 80);
       if (!slug) return reply(res, 400, { error: "Product slug is required." });
-      await db("products?slug=eq." + encodeURIComponent(slug), { method: "DELETE" });
-      return reply(res, 200, { ok: true });
+      const archived = await db("products?slug=eq." + encodeURIComponent(slug), {
+        method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ is_published: false })
+      });
+      if (!archived?.[0]) return reply(res, 404, { error: "Product not found." });
+      return reply(res, 200, { ok: true, archived: true });
     }
     res.setHeader("Allow", "GET, POST, PATCH, DELETE");
     return reply(res, 405, { error: "Method not allowed." });
