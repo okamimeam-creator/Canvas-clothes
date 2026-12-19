@@ -42,6 +42,11 @@
       "schedule": "*/15 * * * *",
       "path": "/api/cron/retry-notifications",
       "requestMethod": "GET"
+    },
+    "daily-analytics": {
+      "schedule": "0 19 * * *",
+      "path": "/api/cron/daily-analytics",
+      "requestMethod": "GET"
     }
   }
 }
