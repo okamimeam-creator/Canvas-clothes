@@ -1,6 +1,6 @@
 const base=()=> (process.env.SUPABASE_URL||"").replace(/\/$/,"");
 const key=()=>process.env.SUPABASE_SECRET_KEY||process.env.SUPABASE_SERVICE_ROLE_KEY||"";
-const publicKey=()=>process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY||"";
+const publicKey=()=>process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY||"sb_publishable_D6t-hN_Wslur4r0YX5zZkw_kec092xM";
 const clean=(v,n=180)=>String(v??"").replace(/[<>\u0000-\u001f\u007f]/g," ").trim().slice(0,n);
 function reply(res,status,data){res.statusCode=status;res.setHeader("Content-Type","application/json; charset=utf-8");res.setHeader("Cache-Control","no-store");res.end(JSON.stringify(data));}
 function allowedOrigin(req){const origin=req.headers.origin;if(!origin)return true;const host=req.headers["x-forwarded-host"]||req.headers.host;const proto=req.headers["x-forwarded-proto"]||"https";return process.env.APP_ORIGIN?origin===process.env.APP_ORIGIN:origin===proto+"://"+host||origin==="http://"+host;}
