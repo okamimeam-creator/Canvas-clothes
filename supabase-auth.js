@@ -23,6 +23,31 @@
     node.style.color = isError ? '#b42318' : '';
     node.classList.add('visible');
   }
+  let syncedProfileUserId = '';
+  async function syncProfile(user) {
+    if (!user?.id || syncedProfileUserId === user.id) return;
+    syncedProfileUserId = user.id;
+    try {
+      const { data: { session } } = await client.auth.getSession();
+      if (!session?.access_token) return;
+      const response = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
+        body: JSON.stringify({
+          full_name: user.user_metadata?.full_name || '',
+          phone: user.user_metadata?.phone || '',
+          city: user.user_metadata?.city || 'Lahore',
+          country: user.user_metadata?.country || 'Pakistan',
+          area_locality: user.user_metadata?.area_locality || '',
+          postal_address: user.user_metadata?.postal_address || ''
+        })
+      });
+      if (!response.ok) throw new Error('Profile sync failed');
+    } catch (error) {
+      syncedProfileUserId = '';
+      console.warn('Customer profile could not be synced:', error.message);
+    }
+  }
   function setSessionUi(user) {
     const email = user?.email || '';
     const isAdmin = false;
@@ -39,6 +64,7 @@
       if ($('cartCustomerEmail') && !$('cartCustomerEmail').value) $('cartCustomerEmail').value = email;
       if ($('cartCustomerName') && user.user_metadata?.full_name && !$('cartCustomerName').value) $('cartCustomerName').value = user.user_metadata.full_name;
       loadCustomerOrders();
+      syncProfile(user);
     } else {
       const current = JSON.parse(localStorage.getItem('cc_session_v3') || '{}');
       // The studio admin uses the separate server-verified admin session; do not clear its UI.
@@ -149,4 +175,5 @@
   });
   client.auth.getSession().then(({ data }) => setSessionUi(data.session?.user || null));
   window.ccLoadCustomerOrders = loadCustomerOrders;
+  window.ccSyncProfile = syncProfile;
 })();
