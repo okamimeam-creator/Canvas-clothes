@@ -482,6 +482,19 @@ function init() {
   $('wrPrev').addEventListener('click', () => step(-1));
   $('wrNext').addEventListener('click', () => step(1));
   $('wrDetailsBtn').addEventListener('click', (e) => openDrawer(active, e.currentTarget));
+  const drawerIndex = $('wrDrawerIndex');
+  drawerIndex.addEventListener('change', () => {
+    const requested = Number(drawerIndex.value);
+    if (Number.isInteger(requested) && requested >= 1 && requested <= catalog.length) {
+      openDrawer(requested - 1, drawerIndex);
+      drawerIndex.focus();
+    } else {
+      drawerIndex.value = pad2(active + 1);
+    }
+  });
+  drawerIndex.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); drawerIndex.blur(); }
+  });
 
   /* ----- size chart (opens only on click) ----- */
   const chart = $('wrSizeChart');
