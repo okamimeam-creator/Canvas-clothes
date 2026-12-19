@@ -760,6 +760,25 @@
             <button type="button" class="btn btn-outline-dark btn-sm" id="adminResetCatalogBtn">Reset Default Products</button>
           </div>
 
+          <section class="admin-orders-section analytics-dashboard" aria-labelledby="analyticsDashboardTitle">
+            <div class="analytics-heading-row">
+              <div><span class="eyebrow">Private studio reporting</span><h4 class="sub-heading" id="analyticsDashboardTitle">Website Analytics &amp; Daily Summary</h4></div>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="analyticsRefreshBtn">Refresh analytics</button>
+            </div>
+            <p id="analyticsDashboardStatus" role="status">Analytics load after secure admin sign-in.</p>
+            <div id="analyticsKpis" class="analytics-kpis"></div>
+            <div class="analytics-chart-grid">
+              <div class="admin-subbox"><div id="analyticsVisitsChart"></div></div>
+              <div class="admin-subbox"><div id="analyticsEventsChart"></div></div>
+            </div>
+            <h5 class="sub-heading">Daily summary history</h5><div id="analyticsDailyTable"></div>
+            <h5 class="sub-heading">Website visitors · approximate location</h5><div id="analyticsVisitorsTable"></div>
+            <h5 class="sub-heading">Customer logins</h5><div id="analyticsLoginsTable"></div>
+            <h5 class="sub-heading">Orders &amp; tracking activity</h5><div id="analyticsOrdersTable"></div>
+            <h5 class="sub-heading">Registered customer details</h5><div id="analyticsCustomersTable"></div>
+            <p class="admin-hint" id="analyticsSummaryNote"></p>
+          </section>
+
           <!-- Cart Analytics & Customer Orders Section (Admin Only) -->
           <div class="admin-orders-section">
             <h4 class="sub-heading" style="margin-bottom: 12px;">Product Cart Counts (How Many People Carted Each Piece)</h4>
@@ -1205,6 +1224,11 @@
   </footer>
 
 
+  <aside id="analyticsConsentNotice" class="analytics-consent" hidden aria-label="Website analytics notice">
+    <div><strong>Help us improve Canvas &amp; Clothes</strong><p>With your permission, we count website visits and record approximate city/country, device type and pages viewed. Signed-in account activity is linked to your account. We do not store IP addresses or precise GPS location. You can decline.</p></div>
+    <div class="analytics-consent-actions"><button type="button" class="btn btn-primary btn-sm" id="analyticsAcceptBtn">Allow analytics</button><button type="button" class="btn btn-outline-dark btn-sm" id="analyticsDeclineBtn">Decline</button></div>
+  </aside>
+
   <div class="floating-contact-actions" role="group" aria-label="Quick contact options">
     <a class="floating-contact-btn whatsapp-contact" href="https://wa.me/923214149899?text=Hello%20Canvas%20%26%20Clothes%2C%20I%20would%20like%20to%20ask%20about%20a%20custom%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat or place an order on WhatsApp"><span aria-hidden="true">✆</span><span>Chat / Order</span></a>
     <a class="floating-contact-btn email-contact" href="https://mail.google.com/mail/?view=cm&fs=1&to=okamimeam%40gmail.com&su=Canvas%20%26%20Clothes%20Inquiry" aria-label="Email the Canvas and Clothes studio" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✉</span><span>Email Studio</span></a>
@@ -1256,6 +1280,8 @@
   <script src="catalog-integration.js?v=supabase-db-sync-1"></script>
   <script src="settings-integration.js?v=supabase-settings-1"></script>
   <script src="admin-data-integration.js?v=supabase-admin-data-1"></script>
+  <script src="analytics-tracking.js?v=private-analytics-1"></script>
+  <script src="admin-analytics.js?v=private-analytics-1"></script>
   <script src="wardrobe.bundle.js?v=wardrobe-number-entry-20261219-2"></script>
 </body>
 </html>
