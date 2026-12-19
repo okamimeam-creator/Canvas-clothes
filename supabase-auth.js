@@ -57,6 +57,7 @@
       $('sessionHeading') && ($('sessionHeading').textContent = 'Signed in: ' + email);
       $('sessionDesc') && ($('sessionDesc').textContent = 'Your customer account is connected. Your saved orders appear below.');
       $('logoutBtn') && ($('logoutBtn').style.display = 'inline-flex');
+      if ($('menuLogoutBtn')) $('menuLogoutBtn').hidden = false;
       $('adminStudioPanel')?.classList.remove('unlocked');
       if ($('headerLoginBtn')) $('headerLoginBtn').textContent = 'Account';
       if ($('mobileLoginBtn')) $('mobileLoginBtn').textContent = 'Account';
@@ -74,6 +75,7 @@
       if ($('sessionHeading')) $('sessionHeading').textContent = 'Guest Mode';
       if ($('sessionDesc')) $('sessionDesc').textContent = 'Sign in with your customer account to see your orders.';
       if ($('logoutBtn')) $('logoutBtn').style.display = 'none';
+      if ($('menuLogoutBtn')) $('menuLogoutBtn').hidden = true;
       $('adminStudioPanel')?.classList.remove('unlocked');
       if ($('headerLoginBtn')) $('headerLoginBtn').textContent = 'Login';
       if ($('mobileLoginBtn')) $('mobileLoginBtn').textContent = 'Login';
