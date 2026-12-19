@@ -1232,7 +1232,8 @@ function showAuthError(msg) {
 
 
 function isAdminAuthenticated() {
-  return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL;
+  // A browser-editable localStorage role is never sufficient to reveal admin controls.
+  return currentSession.role === 'admin' && currentSession.email === ADMIN_EMAIL && Boolean(sessionStorage.getItem('cc_admin_session'));
 }
 
 function moveToPostLoginSection(target) {
