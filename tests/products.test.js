@@ -53,7 +53,7 @@ test("admin product image uploads are stored in Supabase Storage", async t=>{
   request.headers.authorization="Bearer "+adminToken();
   const response=res();await handler(request,response);
   assert.equal(response.statusCode,201);
-  assert.match(storageUrl,/product-images\\/products\\/painted-cap-/);
-  assert.match(inserted.image_path,/storage\\/v1\\/object\\/public\\/product-images/);
+  assert.ok(storageUrl.includes("/storage/v1/object/product-images/products/painted-cap-"));
+  assert.ok(inserted.image_path.includes("/storage/v1/object/public/product-images/"));
   t.after(()=>{global.fetch=oldFetch;for(const k of envKeys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}});
 });
