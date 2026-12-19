@@ -234,6 +234,7 @@
       $('adminStudioPanel').classList.add('unlocked');
       await loadAdminOrders();
       window.ccLoadAdminData?.();
+      window.ccLoadAnalytics?.();
       $('adminStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       $('authErrorMsg').textContent = error.message;
@@ -245,6 +246,6 @@
   });
 
   window.addEventListener('load', () => {
-    if (adminToken && localStorage.getItem('cc_session_v3')?.includes('"role":"admin"')) loadAdminOrders();
+    if (adminToken && localStorage.getItem('cc_session_v3')?.includes('"role":"admin"')) { loadAdminOrders(); window.ccLoadAnalytics?.(); }
   });
 })();
