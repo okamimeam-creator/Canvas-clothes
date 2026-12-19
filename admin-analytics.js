@@ -16,6 +16,7 @@
  }
  function render(d){
   const events=d.events||[],daily=(d.daily||[]).slice().reverse(),orders=d.orders||[],profiles=d.profiles||[];
+  const profileById=new Map(profiles.filter(p=>p.auth_user_id).map(p=>[p.auth_user_id,p]));
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date());
   const todayEvents=events.filter(e=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date(e.created_at))===today);
   const pageViews=todayEvents.filter(e=>e.event_type==='page_view').length;
@@ -33,10 +34,10 @@
   const counts={page_view:0,login:0,order_placed:0,order_status_changed:0};events.forEach(e=>{if(counts[e.event_type]!==undefined)counts[e.event_type]++;});
   renderBars($('analyticsEventsChart'),Object.entries(counts).map(([label,value])=>({label:label.replaceAll('_',' '),value})),'Event activity · last 30 days');
   renderTable($('analyticsVisitorsTable'),events.filter(e=>e.event_type==='page_view').slice(0,100),[
-   ['When',e=>new Date(e.created_at).toLocaleString()],['Visitor',e=>e.email||('Visitor '+String(e.visitor_id||'').slice(0,8))],['Page',e=>e.page_path||'—'],['Approx. location',e=>[e.city,e.region,e.country].filter(Boolean).join(', ')||'Unavailable'],['Device',e=>e.device_type||'—'],['Referrer',e=>e.referrer_host||'Direct']
+   ['When',e=>new Date(e.created_at).toLocaleString()],['Visitor',e=>{const p=profileById.get(e.auth_user_id);return p?.full_name?(p.full_name+' · '+(e.email||p.email||'')):(e.email||('Visitor '+String(e.visitor_id||'').slice(0,8)));}],['Page',e=>e.page_path||'—'],['Approx. location',e=>[e.city,e.region,e.country].filter(Boolean).join(', ')||'Unavailable'],['Device',e=>e.device_type||'—'],['Referrer',e=>e.referrer_host||'Direct']
   ]);
   renderTable($('analyticsLoginsTable'),events.filter(e=>e.event_type==='login').slice(0,100),[
-   ['When',e=>new Date(e.created_at).toLocaleString()],['Customer',e=>e.email||'Signed-in customer'],['Location',e=>[e.city,e.region,e.country].filter(Boolean).join(', ')||'Unavailable'],['Device',e=>e.device_type||'—']
+   ['When',e=>new Date(e.created_at).toLocaleString()],['Customer',e=>{const p=profileById.get(e.auth_user_id);return p?.full_name?(p.full_name+' · '+(e.email||p.email||'')):(e.email||'Signed-in customer');}],['Location',e=>[e.city,e.region,e.country].filter(Boolean).join(', ')||'Unavailable'],['Device',e=>e.device_type||'—']
   ]);
   renderTable($('analyticsOrdersTable'),orders.slice(0,100),[
    ['Order',e=>e.order_number||e.id],['Customer',e=>[e.customer_name,e.customer_email,e.customer_phone].filter(Boolean).join(' · ')],['Location',e=>e.city||'—'],['Status',e=>String(e.status||'').replaceAll('_',' ')],['Total',e=>fmt(e.total_pkr)+' PKR'],['Placed',e=>new Date(e.created_at).toLocaleString()]
