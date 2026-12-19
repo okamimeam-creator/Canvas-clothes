@@ -81,7 +81,7 @@ async function createOrder(body, authUserId = null) {
   const source = clean(body.source || "website_cart", 40);
   const payment = clean(body.paymentMethod || "Cash on Delivery (COD)", 40);
   const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
-  if (!name || !emailOk(email) || !phone || !/^\\s*lahore\\b/i.test(city) || !items.length || payment !== "Cash on Delivery (COD)") {
+  if (!name || !emailOk(email) || !phone || !/^\s*lahore\b/i.test(city) || !items.length || payment !== "Cash on Delivery (COD)") {
     const error = new Error("Please provide a valid name, email, delivery city and at least one item. Payment is Cash on Delivery only.");
     error.status = 400; throw error;
   }
