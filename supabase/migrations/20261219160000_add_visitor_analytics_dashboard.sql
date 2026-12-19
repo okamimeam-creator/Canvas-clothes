@@ -31,7 +31,7 @@ alter table public.visitor_events enable row level security;
 -- and admin-verified API routes may read or write visitor analytics.
 
 create or replace function public.record_order_analytics_event()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql set search_path = pg_catalog, public as $
 begin
   insert into public.visitor_events(event_type, auth_user_id, email, city, order_id, order_status)
   values ('order_placed', new.auth_user_id, lower(new.customer_email), new.city, new.id, new.status);
@@ -44,7 +44,7 @@ create trigger orders_analytics_insert after insert on public.orders
 for each row execute function public.record_order_analytics_event();
 
 create or replace function public.record_order_status_analytics_event()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql security definer set search_path = pg_catalog, public as $
 declare
   v_order public.orders%rowtype;
 begin
@@ -99,6 +99,11 @@ begin
 end;
 $$;
 
-revoke all on public.visitor_events from anon, authenticated;
+revoke all on public.visitor_events from public, anon, authenticated;
+grant select, insert, update, delete on public.visitor_events to service_role;
+revoke all on sequence public.visitor_events_id_seq from public, anon, authenticated;
+grant usage, select on sequence public.visitor_events_id_seq to service_role;
+revoke all on function public.record_order_analytics_event() from public, anon, authenticated;
+revoke all on function public.record_order_status_analytics_event() from public, anon, authenticated;
 revoke all on function public.refresh_daily_store_summary(date) from public, anon, authenticated;
 grant execute on function public.refresh_daily_store_summary(date) to service_role;
