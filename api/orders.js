@@ -121,6 +121,17 @@ async function createOrder(body, authUserId = null) {
     await db("orders?id=eq." + encodeURIComponent(order.id), { method: "DELETE" });
     throw error;
   }
+  try {
+    const ownerPhone = normalizePhone(process.env.OWNER_WHATSAPP_NUMBER);
+    const notifications = [
+      { order_id: order.id, channel: "gmail", recipient: process.env.OWNER_NOTIFICATION_EMAIL || "okamimeam@gmail.com", template_key: "owner_order", status: "pending", attempts: 0 },
+      { order_id: order.id, channel: "gmail", recipient: email, template_key: "customer_order_confirmation", status: "pending", attempts: 0 }
+    ];
+    if (ownerPhone) notifications.push({ order_id: order.id, channel: "whatsapp", recipient: "+" + ownerPhone, template_key: process.env.OWNER_WHATSAPP_TEMPLATE_NAME || "owner_inquiry", status: "pending", attempts: 0 });
+    await db("notifications", { method: "POST", body: JSON.stringify(notifications) });
+  } catch (error) {
+    console.error("Order saved but notification queueing failed:", error.message);
+  }
   return { id: order.id, orderNumber: order.order_number, trackingCode: order.tracking_code, status: order.status, totalPkr: order.total_pkr, createdAt: order.created_at };
 }
 module.exports = async function handler(req, res) {
