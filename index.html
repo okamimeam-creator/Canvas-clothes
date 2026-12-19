@@ -69,6 +69,7 @@
       <div class="menu-actions">
         <a href="#cart" class="btn btn-outline-dark btn-sm" id="mobileCartBtn">Cart (0)</a>
         <a href="#login" class="btn btn-outline-dark btn-sm" id="mobileLoginBtn">Login</a>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="menuLogoutBtn" hidden>Log Out</button>
         <a href="#commission" class="btn btn-order-bright btn-sm">Place Order</a>
       </div>
       <section class="menu-settings" aria-labelledby="menuSettingsTitle">
@@ -699,16 +700,6 @@
           </p>
         </div>
 
-        <div class="session-status-card" style="margin-bottom:20px;">
-          <h3 class="sub-heading">Track Your Order</h3>
-          <p class="body-copy">Enter your tracking code and the email address used at checkout to view the latest progress.</p>
-          <div class="form-row">
-            <div class="field"><label for="trackingCodeInput">Tracking Code</label><input id="trackingCodeInput" autocomplete="off" placeholder="Tracking code"></div>
-            <div class="field"><label for="trackingEmailInput">Order Email</label><input id="trackingEmailInput" type="email" placeholder="you@example.com"></div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="trackOrderBtn">Track Order</button>
-          <div id="customerOrderTrackingResult" role="status" style="margin-top:12px;"></div>
-        </div>
         <div class="login-grid">
           <div class="login-card">
 
