@@ -200,7 +200,7 @@
           <div class="wr-hud-actions">
             <div class="wr-steps">
               <button type="button" class="wr-step" id="wrPrev" aria-label="Previous garment">&larr;</button>
-              <span class="wr-step-count" id="wrStepCount" aria-hidden="true">01 / 01</span>
+              <span class="wr-step-count"><input class="wr-step-input" id="wrStepCount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="01" aria-label="Enter garment number" autocomplete="off" /> <span aria-hidden="true">/ <span id="wrStepTotal">01</span></span></span>
               <button type="button" class="wr-step" id="wrNext" aria-label="Next garment">&rarr;</button>
             </div>
             <button type="button" class="btn btn-order-bright" id="wrDetailsBtn">VIEW DETAILS &#8599;</button>
