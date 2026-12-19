@@ -38,6 +38,7 @@
     }
   }
   function formPayload() {
+    if (typeof uploadedDataUrl !== 'undefined' && uploadedDataUrl) throw new Error('Direct image uploads are not connected to Supabase Storage yet. Please choose an existing image preset.');
     const title = $('adminTitle').value.trim();
     const garment = $('adminGarmentType').value;
     const desc = $('adminDesc').value.trim() || 'Custom hand-painted ' + garment.toLowerCase() + '.';
@@ -111,6 +112,7 @@
     }, 0);
   }, true);
   $('logoutBtn')?.addEventListener('click', () => { adminToken = ''; });
+  window.ccLoadProducts = load;
   window.addEventListener('load', () => {
     adminToken = sessionStorage.getItem('cc_admin_session') || '';
     load();
