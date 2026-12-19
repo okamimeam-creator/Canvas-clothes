@@ -31,20 +31,20 @@ alter table public.visitor_events enable row level security;
 -- and admin-verified API routes may read or write visitor analytics.
 
 create or replace function public.record_order_analytics_event()
-returns trigger language plpgsql set search_path = pg_catalog, public as $
+returns trigger language plpgsql set search_path = pg_catalog, public as $function$
 begin
   insert into public.visitor_events(event_type, auth_user_id, email, city, order_id, order_status)
   values ('order_placed', new.auth_user_id, lower(new.customer_email), new.city, new.id, new.status);
   return new;
 end;
-$$;
+$function$;
 
 drop trigger if exists orders_analytics_insert on public.orders;
 create trigger orders_analytics_insert after insert on public.orders
 for each row execute function public.record_order_analytics_event();
 
 create or replace function public.record_order_status_analytics_event()
-returns trigger language plpgsql set search_path = pg_catalog, public as $
+returns trigger language plpgsql set search_path = pg_catalog, public as $function$
 declare
   v_order public.orders%rowtype;
 begin
@@ -53,7 +53,7 @@ begin
   values ('order_status_changed', v_order.auth_user_id, lower(v_order.customer_email), v_order.city, new.order_id, new.new_status);
   return new;
 end;
-$$;
+$function$;
 
 drop trigger if exists order_status_analytics_insert on public.order_status_history;
 create trigger order_status_analytics_insert after insert on public.order_status_history
@@ -61,7 +61,7 @@ for each row execute function public.record_order_status_analytics_event();
 
 create or replace function public.refresh_daily_store_summary(target_date date default (now() at time zone 'Asia/Karachi')::date)
 returns public.daily_store_summaries
-language plpgsql security definer set search_path = pg_catalog, public as $
+language plpgsql security definer set search_path = pg_catalog, public as $function$
 declare
   start_at timestamptz := target_date::timestamp at time zone 'Asia/Karachi';
   end_at timestamptz := (target_date + 1)::timestamp at time zone 'Asia/Karachi';
@@ -97,7 +97,7 @@ begin
   returning * into result;
   return result;
 end;
-$$;
+$function$;
 
 revoke all on public.visitor_events from public, anon, authenticated;
 grant select, insert, update, delete on public.visitor_events to service_role;
