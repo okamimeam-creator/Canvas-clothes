@@ -191,6 +191,7 @@
         '. Tracking code: ' + (result.order?.trackingCode || 'not returned') + '. Save it to follow progress.');
       if ($('trackingCodeInput') && result.order?.trackingCode) $('trackingCodeInput').value = result.order.trackingCode;
       if ($('trackingEmailInput')) $('trackingEmailInput').value = email;
+      if (typeof attachedOrderImages !== 'undefined') { attachedOrderImages = []; if (typeof renderAttachedOrderImages === 'function') renderAttachedOrderImages(); }
     } catch (error) { notice(toast, error.message, true); }
     finally { button.disabled = false; button.textContent = 'Save & Record Order in Studio'; }
   }
