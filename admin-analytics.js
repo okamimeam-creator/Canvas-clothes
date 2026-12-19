@@ -26,6 +26,9 @@
   const kpis=$('analyticsKpis');if(kpis){kpis.textContent='';[
    ['Page views today',pageViews],['Unique visitors today',visitors],['Customer logins today',logins],['Orders today',todaysOrders.length],['Delivered revenue today',fmt(revenue)+' PKR']
   ].forEach(([label,value])=>{const card=el('article',undefined,'analytics-kpi');card.append(el('span',label),el('strong',String(value)));kpis.append(card);});}
+  renderTable($('analyticsDailyTable'),daily.slice().reverse(),[
+   ['Date',e=>e.summary_date],['Page views',e=>fmt(e.page_views)],['Unique visitors',e=>fmt(e.unique_visitors)],['Logins',e=>fmt(e.login_count)],['Orders',e=>fmt(e.orders_placed)],['Delivered',e=>fmt(e.delivered_orders)],['Revenue',e=>fmt(e.revenue_pkr)+' PKR']
+  ]);
   renderBars($('analyticsVisitsChart'),daily.slice(-14).map(x=>({label:String(x.summary_date).slice(5),value:Number(x.page_views||0)})),'Page views per day');
   const counts={page_view:0,login:0,order_placed:0,order_status_changed:0};events.forEach(e=>{if(counts[e.event_type]!==undefined)counts[e.event_type]++;});
   renderBars($('analyticsEventsChart'),Object.entries(counts).map(([label,value])=>({label:label.replaceAll('_',' '),value})),'Event activity · last 30 days');
@@ -56,5 +59,6 @@
   rows.forEach(row=>{const line=el('tr');columns.forEach(([,value])=>line.append(el('td',String(value(row)||'—'))));tbody.append(line);});
   table.append(thead,tbody);wrap.append(table);root.append(wrap);
  }
+ $('analyticsRefreshBtn')?.addEventListener('click',load);
  window.ccLoadAnalytics=load;
 })();
