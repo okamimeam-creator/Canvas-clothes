@@ -1953,18 +1953,15 @@ renderThemePreference();
   if (!btn || !panel) return;
 
   const motion = document.getElementById('setReduceMotion');
-  const text = document.getElementById('setLargeText');
   const flag = (key) => localStorage.getItem(key) === '1';
   function applySettings() {
     document.documentElement.classList.toggle('reduce-motion', flag(MOTION_KEY));
-    document.documentElement.classList.toggle('large-text', flag(TEXT_KEY));
-    motion.setAttribute('aria-checked', String(flag(MOTION_KEY)));
-    text.setAttribute('aria-checked', String(flag(TEXT_KEY)));
+    if (motion) motion.setAttribute('aria-checked', String(flag(MOTION_KEY)));
   }
-  [[motion, MOTION_KEY], [text, TEXT_KEY]].forEach(([el, key]) => el.addEventListener('click', () => {
-    localStorage.setItem(key, flag(key) ? '0' : '1');
+  if (motion) motion.addEventListener('click', () => {
+    localStorage.setItem(MOTION_KEY, flag(MOTION_KEY) ? '0' : '1');
     applySettings();
-  }));
+  });
   applySettings();
 
   const focusables = () => [...panel.querySelectorAll('a[href], button')].filter((n) => n.offsetParent !== null);
