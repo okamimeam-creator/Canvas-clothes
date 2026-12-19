@@ -30,7 +30,10 @@ module.exports=async function handler(req,res){
    area_locality:clean(b.area_locality??metadata.area_locality,120),
    postal_address:clean(b.postal_address??metadata.postal_address,300),role:"client"
   };
-  const rows=await db("profiles?on_conflict=auth_user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify([values])});
-  return reply(res,200,{ok:true,profile:rows?.[0]||null});
+  const existing=await db("profiles?auth_user_id=eq."+id+"&select=clerk_user_id&limit=1");
+  const rows=existing?.[0]
+   ? await db("profiles?auth_user_id=eq."+id,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(values)})
+   : await db("profiles",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify([values])});
+  return reply(res,200,{ok:true,profile:Array.isArray(rows)?rows[0]||null:rows});
  }catch(e){console.error("Profile API:",e.message);return reply(res,e.status||503,{error:"We could not sync your profile. Please try again."});}
 };
