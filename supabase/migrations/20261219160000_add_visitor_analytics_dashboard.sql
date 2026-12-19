@@ -44,7 +44,7 @@ create trigger orders_analytics_insert after insert on public.orders
 for each row execute function public.record_order_analytics_event();
 
 create or replace function public.record_order_status_analytics_event()
-returns trigger language plpgsql security definer set search_path = pg_catalog, public as $
+returns trigger language plpgsql set search_path = pg_catalog, public as $
 declare
   v_order public.orders%rowtype;
 begin
