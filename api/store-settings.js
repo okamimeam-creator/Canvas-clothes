@@ -21,7 +21,7 @@ module.exports=async function handler(req,res){
    if(!verify(req))return reply(res,401,{error:"Admin session expired. Please sign in again."});
    const keyName=String(req.body?.key||"");if(!ALLOWED.has(keyName))return reply(res,400,{error:"Unsupported store setting."});
    let value=req.body?.value;
-   if(keyName==="studio_notice"){value=String(value??"").replace(/[<>\\u0000-\\u001f\\u007f]/g," ").trim().slice(0,140);if(!value)return reply(res,400,{error:"Enter a store notice."});}
+   if(keyName==="studio_notice"){value=String(value??"").replace(/[<>\u0000-\u001f\u007f]/g," ").trim().slice(0,140);if(!value)return reply(res,400,{error:"Enter a store notice."});}
    if(keyName==="service_prices"&&(!value||typeof value!=="object"||Array.isArray(value)))return reply(res,400,{error:"Prices must be an object."});
    if(keyName==="storefront_config"&&(!value||typeof value!=="object"||Array.isArray(value)))return reply(res,400,{error:"Storefront settings must be an object."});
    const rows=await db("store_settings?on_conflict=setting_key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify([{setting_key:keyName,setting_value:value,updated_at:new Date().toISOString()}])});
