@@ -44,7 +44,8 @@
       "requestMethod": "GET"
     },
     "daily-analytics": {
-      "schedule": "0 19 * * *",
+      "schedule": "0 0 * * *",
+      "timezone": "Asia/Karachi",
       "path": "/api/cron/daily-analytics",
       "requestMethod": "GET"
     }
