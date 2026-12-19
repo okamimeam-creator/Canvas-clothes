@@ -483,17 +483,23 @@ function init() {
   $('wrNext').addEventListener('click', () => step(1));
   $('wrDetailsBtn').addEventListener('click', (e) => openDrawer(active, e.currentTarget));
   const drawerIndex = $('wrDrawerIndex');
-  drawerIndex.addEventListener('change', () => {
+  function applyDrawerIndex() {
     const requested = Number(drawerIndex.value);
-    if (Number.isInteger(requested) && requested >= 1 && requested <= catalog.length) {
+    const maxProduct = Math.min(4, catalog.length);
+    if (drawerIndex.value.trim() !== '' && Number.isInteger(requested) && requested >= 1 && requested <= maxProduct) {
+      setActive(requested - 1, { center: true, sway: false });
       openDrawer(requested - 1, drawerIndex);
       drawerIndex.focus();
-    } else {
-      drawerIndex.value = pad2(active + 1);
+      return true;
     }
-  });
+    drawerIndex.value = pad2(Math.max(1, active + 1));
+    return false;
+  }
+  drawerIndex.min = '1';
+  drawerIndex.max = '4';
+  drawerIndex.addEventListener('change', applyDrawerIndex);
   drawerIndex.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); drawerIndex.blur(); }
+    if (e.key === 'Enter') { e.preventDefault(); applyDrawerIndex(); }
   });
 
   /* ----- size chart (opens only on click) ----- */
