@@ -1222,6 +1222,7 @@ const sessionRoleBadge = document.getElementById('sessionRoleBadge');
 const sessionHeading = document.getElementById('sessionHeading');
 const sessionDesc = document.getElementById('sessionDesc');
 const logoutBtn = document.getElementById('logoutBtn');
+const menuLogoutBtn = document.getElementById('menuLogoutBtn');
 const adminStudioPanel = document.getElementById('adminStudioPanel');
 
 function showAuthError(msg) {
@@ -1252,6 +1253,7 @@ function renderSessionUI() {
     sessionHeading.textContent = 'Signed in as Admin';
     sessionDesc.textContent = 'Admin controls unlocked. Manage products, check how many people carted each item, and review customer orders with reference images.';
     logoutBtn.style.display = 'inline-flex';
+    if (menuLogoutBtn) menuLogoutBtn.hidden = false;
     adminStudioPanel.classList.add('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Account';
     if (mobileLoginBtn) mobileLoginBtn.textContent = 'Account';
@@ -1263,6 +1265,7 @@ function renderSessionUI() {
     sessionHeading.textContent = `Signed in: ${currentSession.email}`;
     sessionDesc.textContent = 'Your email is linked to your cart and commission orders.';
     logoutBtn.style.display = 'inline-flex';
+    if (menuLogoutBtn) menuLogoutBtn.hidden = false;
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Account';
     if (mobileLoginBtn) mobileLoginBtn.textContent = 'Account';
@@ -1279,6 +1282,7 @@ function renderSessionUI() {
     sessionHeading.textContent = 'Guest Mode';
     sessionDesc.textContent = 'Sign in with your email to link your cart and orders.';
     logoutBtn.style.display = 'none';
+    if (menuLogoutBtn) menuLogoutBtn.hidden = true;
     adminStudioPanel.classList.remove('unlocked');
     if (headerLoginBtn) headerLoginBtn.textContent = 'Login';
     if (mobileLoginBtn) mobileLoginBtn.textContent = 'Login';
@@ -1346,6 +1350,10 @@ function signOut() {
 }
 
 logoutBtn?.addEventListener('click', signOut);
+menuLogoutBtn?.addEventListener('click', () => {
+  document.getElementById('mainMenuClose')?.click();
+  logoutBtn?.click();
+});
 
 // Keep every open tab in sync when another tab signs in or out.
 window.addEventListener('storage', (e) => {
