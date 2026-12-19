@@ -47,6 +47,27 @@ async function db(path, options = {}) {
   }
   return data;
 }
+async function uploadProductImage(dataUrl, slug) {
+  if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) return dataUrl || "";
+  const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+  if (!match) { const error = new Error("Use a PNG, JPG or WebP image."); error.status = 400; throw error; }
+  const buffer = Buffer.from(match[2], "base64");
+  if (!buffer.length || buffer.length > 3 * 1024 * 1024) {
+    const error = new Error("Product images must be 3 MB or smaller."); error.status = 400; throw error;
+  }
+  const ext = match[1] === "jpeg" ? "jpg" : match[1];
+  const path = "products/" + slug + "-" + Date.now() + "." + ext;
+  const response = await fetch(base() + "/storage/v1/object/product-images/" + path, {
+    method: "POST",
+    headers: { apikey: key(), Authorization: "Bearer " + key(), "Content-Type": "image/" + match[1], "x-upsert": "true" },
+    body: buffer
+  });
+  if (!response.ok) {
+    const error = new Error("Supabase Storage could not save the product image.");
+    error.status = 503; throw error;
+  }
+  return base() + "/storage/v1/object/public/product-images/" + path;
+}
 function fromRow(row) {
   return {
     id: row.slug || row.id, dbId: row.id, title: row.title, badge: row.badge || "",
@@ -67,10 +88,6 @@ function toRow(body, existing = {}) {
     error.status = 400; throw error;
   }
   const image = clean(body.image, 500);
-  if (/^data:/i.test(image)) {
-    const error = new Error("Image uploads are not yet connected to Supabase Storage. Choose an existing image preset instead.");
-    error.status = 400; throw error;
-  }
   return {
     slug, title, badge: clean(body.badge, 30) || "CUSTOM",
     is_new_arrival: Boolean(body.isNewArrival), price_pkr: price, garment,
@@ -97,6 +114,7 @@ module.exports = async function handler(req, res) {
     if (!admin) return reply(res, 401, { error: "Admin session expired. Please sign in again." });
     if (req.method === "POST") {
       const row = toRow(req.body || {});
+      if (String(req.body?.image || "").startsWith("data:")) row.image_path = await uploadProductImage(req.body.image, row.slug);
       const inserted = await db("products", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify([row]) });
       return reply(res, 201, { ok: true, product: fromRow(inserted[0]) });
     }
@@ -106,6 +124,7 @@ module.exports = async function handler(req, res) {
       const existing = await db("products?slug=eq." + encodeURIComponent(slug) + "&select=*&limit=1");
       if (!existing?.[0]) return reply(res, 404, { error: "Product not found." });
       const row = toRow({ ...req.body, slug }, existing[0]);
+      if (String(req.body?.image || "").startsWith("data:")) row.image_path = await uploadProductImage(req.body.image, row.slug);
       const updated = await db("products?slug=eq." + encodeURIComponent(slug), {
         method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(row)
       });
