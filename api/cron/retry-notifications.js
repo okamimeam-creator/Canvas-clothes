@@ -10,15 +10,36 @@ async function sendMail(to,subject,body){const token=await gmailToken(),from=pro
 async function sendWhatsApp(notification,inquiry){const phone=String(notification.recipient||"").replace(/\D/g,"");const id=process.env.WHATSAPP_PHONE_NUMBER_ID||"",token=process.env.WHATSAPP_ACCESS_TOKEN||"",template=process.env.OWNER_WHATSAPP_TEMPLATE_NAME||notification.template_key||"";if(!phone||!id||!token||!template)throw new Error("WhatsApp credentials or template are not configured");const version=process.env.META_GRAPH_API_VERSION||"v22.0";const r=await fetch("https://graph.facebook.com/"+version+"/"+id+"/messages",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to:phone,type:"template",template:{name:template,language:{code:process.env.WHATSAPP_TEMPLATE_LANGUAGE||"en"},components:[{type:"body",parameters:[{type:"text",text:clean(inquiry.customer_name,60)},{type:"text",text:clean(inquiry.inquiry_number,50)},{type:"text",text:clean(inquiry.garment,60)},{type:"text",text:clean(inquiry.theme,80)}]}]}})});const d=await r.json();if(!r.ok)throw new Error("WhatsApp Cloud API send failed");return d;}
 async function deliver(n){
  const inquiry=n.inquiry_id?(await db("inquiries?id=eq."+encodeURIComponent(n.inquiry_id)+"&select=*&limit=1"))?.[0]:null;
+ const order=n.order_id?(await db("orders?id=eq."+encodeURIComponent(n.order_id)+"&select=*,order_items(*)&limit=1"))?.[0]:null;
+ const record=inquiry||order;
+ if(!record)throw new Error("Linked inquiry or order record is missing");
+ const number=inquiry?.inquiry_number||order?.order_number||"";
+ const garment=inquiry?.garment||(order?.order_items||[]).map(x=>x.garment||x.product_title).join(", ");
+ const theme=inquiry?.theme||(order?.order_items||[]).map(x=>x.customization?.theme||"Cart order").join(", ");
  if(n.channel==="gmail"){
-  if(!n.recipient||!inquiry)throw new Error("Notification recipient or inquiry is missing");
-  const summary=["Canvas & Clothes — Inquiry "+inquiry.inquiry_number,"Customer: "+inquiry.customer_name,"Email: "+inquiry.customer_email,"Phone: "+inquiry.customer_phone,"Garment: "+inquiry.garment+" ("+inquiry.wash+")","Theme: "+inquiry.theme,"Placement: "+inquiry.placement,"Design brief: "+inquiry.design_brief].join("\n");
+  if(!n.recipient)throw new Error("Notification recipient is missing");
+  const summary=[
+   "Canvas & Clothes — "+(inquiry?"Inquiry ":"Order ")+number,
+   "Customer: "+record.customer_name,
+   "Email: "+record.customer_email,
+   "Phone: "+record.customer_phone,
+   "City: "+record.city,
+   "Garment: "+garment,
+   "Theme: "+theme,
+   "Details: "+(inquiry?.design_brief||record.customer_notes||"")
+  ].join("\n");
   if(n.template_key==="customer_inquiry_confirmation"){
-   return sendMail(n.recipient,"We received your Canvas & Clothes inquiry "+inquiry.inquiry_number,"Hi "+inquiry.customer_name+",\n\nThank you for contacting Canvas & Clothes. We received your inquiry "+inquiry.inquiry_number+".\n\nOur Lahore studio will review your request and confirm availability, final pricing and timeline.\n\n"+summary+"\n\nCanvas & Clothes — Wear Your Imagination.");
+   return sendMail(n.recipient,"We received your Canvas & Clothes inquiry "+number,"Hi "+record.customer_name+",\n\nThank you for contacting Canvas & Clothes. We received your inquiry "+number+". Our Lahore studio will review your request and confirm pricing and timeline.\n\n"+summary+"\n\nCanvas & Clothes — Wear Your Imagination.");
   }
-  return sendMail(n.recipient,"New Canvas & Clothes inquiry "+inquiry.inquiry_number,summary);
+  if(n.template_key==="customer_order_confirmation"){
+   return sendMail(n.recipient,"Your Canvas & Clothes order "+number+" is recorded","Hi "+record.customer_name+",\n\nYour Cash on Delivery order has been saved. Tracking code: "+record.tracking_code+". Total: "+record.total_pkr+" PKR.\n\n"+summary+"\n\nThank you, Canvas & Clothes.");
+  }
+  return sendMail(n.recipient,(inquiry?"New inquiry ":"New order ")+number,summary);
  }
- if(n.channel==="whatsapp"){if(!inquiry)throw new Error("Inquiry record is missing");return sendWhatsApp(n,inquiry);}
+ if(n.channel==="whatsapp"){
+  const messageRecord={customer_name:record.customer_name,inquiry_number:number,garment,theme};
+  return sendWhatsApp(n,messageRecord);
+ }
  throw new Error("Unsupported notification channel");
 }
 module.exports=async function handler(req,res){
