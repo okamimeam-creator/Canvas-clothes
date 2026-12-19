@@ -2230,10 +2230,7 @@ body.wr-lock { overflow: hidden; }
 .wr-spec-row dd { margin: 0; font-size: 13.5px; color: var(--color-pure-white); }
 .wr-hud-actions { display: grid; gap: 12px; justify-items: stretch; }
 .wr-steps { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wr-step-count { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
-.wr-step-input { width: 22px; padding: 2px 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; outline: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: center; font-variant-numeric: tabular-nums; }
-.wr-step-input:focus { border-bottom-color: currentColor; }
-.wr-step-input::-webkit-inner-spin-button, .wr-step-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.wr-step-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
 .wr-step {
   width: 44px; height: 44px;
   font-size: 18px;
