@@ -495,8 +495,9 @@ function init() {
     drawerIndex.value = pad2(Math.max(1, active + 1));
     return false;
   }
-  drawerIndex.min = '1';
-  drawerIndex.max = '4';
+  drawerIndex.maxLength = 1;
+  drawerIndex.addEventListener('input', () => { if (drawerIndex.value && !/^[1-4]$/.test(drawerIndex.value)) drawerIndex.value = ''; });
+  drawerIndex.addEventListener('focus', () => drawerIndex.select());
   drawerIndex.addEventListener('change', applyDrawerIndex);
   drawerIndex.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); applyDrawerIndex(); }
@@ -531,12 +532,12 @@ function init() {
 
   /* ----- detail drawer ----- */
   let opener = null;
-  const focusables = () => [...drawer.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((n) => !n.hidden && n.offsetParent !== null);
+  const focusables = () => [...drawer.querySelectorAll('input:not([disabled]), button, a[href], [tabindex]:not([tabindex="-1"])')].filter((n) => !n.hidden && n.offsetParent !== null);
   function openDrawer(i, from) {
     const p = catalog[i];
     if (!p) return;
     opener = from || document.activeElement;
-    $('wrDrawerIndex').value = pad2(i + 1);
+    $('wrDrawerIndex').value = String(i + 1);
     $('wrDrawerTotal').textContent = pad2(catalog.length);
     $('wrDrawerTitle').textContent = p.title;
     window.CC.fillPrice($('wrDrawerPrice'), p);
