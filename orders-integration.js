@@ -230,6 +230,7 @@
       $('sessionHeading').textContent = 'Signed in as Admin (' + email + ')';
       $('sessionDesc').textContent = 'Database-backed order management is active.';
       $('logoutBtn').style.display = 'inline-flex';
+      if ($('menuLogoutBtn')) $('menuLogoutBtn').hidden = false;
       $('adminStudioPanel').classList.add('unlocked');
       await loadAdminOrders();
       window.ccLoadAdminData?.();
