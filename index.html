@@ -763,7 +763,7 @@
           <section class="admin-orders-section analytics-dashboard" aria-labelledby="analyticsDashboardTitle">
             <div class="analytics-heading-row">
               <div><span class="eyebrow">Private studio reporting</span><h4 class="sub-heading" id="analyticsDashboardTitle">Website Analytics &amp; Daily Summary</h4></div>
-              <button type="button" class="btn btn-outline-dark btn-sm" id="analyticsRefreshBtn" onclick="window.ccLoadAnalytics?.()">Refresh analytics</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="analyticsRefreshBtn">Refresh analytics</button>
             </div>
             <p id="analyticsDashboardStatus" role="status">Analytics load after secure admin sign-in.</p>
             <div id="analyticsKpis" class="analytics-kpis"></div>
@@ -771,6 +771,7 @@
               <div class="admin-subbox"><div id="analyticsVisitsChart"></div></div>
               <div class="admin-subbox"><div id="analyticsEventsChart"></div></div>
             </div>
+            <h5 class="sub-heading">Daily summary history</h5><div id="analyticsDailyTable"></div>
             <h5 class="sub-heading">Website visitors · approximate location</h5><div id="analyticsVisitorsTable"></div>
             <h5 class="sub-heading">Customer logins</h5><div id="analyticsLoginsTable"></div>
             <h5 class="sub-heading">Orders &amp; tracking activity</h5><div id="analyticsOrdersTable"></div>
