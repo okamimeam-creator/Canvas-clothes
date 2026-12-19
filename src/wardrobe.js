@@ -179,7 +179,7 @@ function init() {
     const n = catalog.length;
     const idx = `${pad2(i + 1)} / ${pad2(n)}`;
     hud.index.textContent = idx;
-    hud.count.textContent = idx;
+    hud.count.value = pad2(i + 1);
     hud.title.textContent = p.title;
     hud.desc.textContent = p.summary || '';
     fillSpecs(hud.specs, p);
@@ -481,6 +481,15 @@ function init() {
   });
   $('wrPrev').addEventListener('click', () => step(-1));
   $('wrNext').addEventListener('click', () => step(1));
+  const countInput = $('wrStepCount');
+  countInput.addEventListener('change', () => {
+    const requested = Number(countInput.value);
+    if (Number.isInteger(requested) && requested >= 1 && requested <= items.length) setActive(requested - 1);
+    else countInput.value = pad2(active + 1);
+  });
+  countInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); countInput.blur(); }
+  });
   $('wrDetailsBtn').addEventListener('click', (e) => openDrawer(active, e.currentTarget));
 
   /* ----- size chart (opens only on click) ----- */
