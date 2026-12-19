@@ -6,6 +6,7 @@
   let adminToken = sessionStorage.getItem('cc_admin_session') || '';
   const $ = id => document.getElementById(id);
   async function api(method, body, slug) {
+    adminToken = sessionStorage.getItem('cc_admin_session') || '';
     const headers = { 'Content-Type': 'application/json' };
     if (adminToken) headers.Authorization = 'Bearer ' + adminToken;
     const url = '/api/products' + (slug ? '?slug=' + encodeURIComponent(slug) : '');
