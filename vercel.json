@@ -36,5 +36,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/retry-notifications",
+      "schedule": "*/5 * * * *"
+    }
   ]
 }
