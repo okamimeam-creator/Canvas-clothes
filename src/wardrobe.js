@@ -180,6 +180,7 @@ function init() {
     const idx = `${pad2(i + 1)} / ${pad2(n)}`;
     hud.index.textContent = idx;
     hud.count.value = pad2(i + 1);
+    $('wrStepTotal').textContent = pad2(n);
     hud.title.textContent = p.title;
     hud.desc.textContent = p.summary || '';
     fillSpecs(hud.specs, p);
