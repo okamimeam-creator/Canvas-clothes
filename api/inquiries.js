@@ -41,6 +41,7 @@ async function db(path, options = {}) {
 }
 async function uploadReferenceFile(file, inquiryKey, index) {
   const dataUrl = String(file?.dataUrl || "");
+  if (!dataUrl) return { name: clean(file?.name, 80) || "reference file", path: null, content_type: null };
   const match = /^data:(image\/(?:png|jpeg|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
   if (!match) { const error = new Error("A reference file has an unsupported format."); error.status = 400; throw error; }
   const contentType = match[1], buffer = Buffer.from(match[2], "base64");
