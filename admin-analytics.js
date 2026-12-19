@@ -21,14 +21,16 @@
   const todayEvents=events.filter(e=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date(e.created_at))===today);
   const pageViews=todayEvents.filter(e=>e.event_type==='page_view').length;
   const visitors=new Set(todayEvents.filter(e=>e.event_type==='page_view').map(e=>e.visitor_id).filter(Boolean)).size;
-  const logins=todayEvents.filter(e=>e.event_type==='login').length;
+  const loginEvents=todayEvents.filter(e=>e.event_type==='login');
+  const logins=loginEvents.length;
+  const uniqueLogins=new Set(loginEvents.map(e=>e.auth_user_id).filter(Boolean)).size;
   const todaysOrders=orders.filter(o=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi'}).format(new Date(o.created_at))===today);
   const revenue=todaysOrders.filter(o=>o.status==='delivered').reduce((s,o)=>s+Number(o.total_pkr||0),0);
   const kpis=$('analyticsKpis');if(kpis){kpis.textContent='';[
-   ['Page views today',pageViews],['Unique visitors today',visitors],['Customer logins today',logins],['Orders today',todaysOrders.length],['Delivered revenue today',fmt(revenue)+' PKR']
+   ['Page views today',pageViews],['Unique visitors today',visitors],['Unique customers logged in',uniqueLogins],['Login events today',logins],['Orders today',todaysOrders.length],['Delivered revenue today',fmt(revenue)+' PKR']
   ].forEach(([label,value])=>{const card=el('article',undefined,'analytics-kpi');card.append(el('span',label),el('strong',String(value)));kpis.append(card);});}
   renderTable($('analyticsDailyTable'),daily.slice().reverse(),[
-   ['Date',e=>e.summary_date],['Page views',e=>fmt(e.page_views)],['Unique visitors',e=>fmt(e.unique_visitors)],['Logins',e=>fmt(e.login_count)],['Orders',e=>fmt(e.orders_placed)],['Delivered',e=>fmt(e.delivered_orders)],['Revenue',e=>fmt(e.revenue_pkr)+' PKR']
+   ['Date',e=>e.summary_date],['Page views',e=>fmt(e.page_views)],['Unique visitors',e=>fmt(e.unique_visitors)],['Login events',e=>fmt(e.login_count)],['Unique logins',e=>fmt(e.unique_login_count)],['Orders',e=>fmt(e.orders_placed)],['Delivered',e=>fmt(e.delivered_orders)],['Revenue',e=>fmt(e.revenue_pkr)+' PKR']
   ]);
   renderBars($('analyticsVisitsChart'),daily.slice(-14).map(x=>({label:String(x.summary_date).slice(5),value:Number(x.page_views||0)})),'Page views per day');
   const counts={page_view:0,login:0,order_placed:0,order_status_changed:0};events.forEach(e=>{if(counts[e.event_type]!==undefined)counts[e.event_type]++;});
