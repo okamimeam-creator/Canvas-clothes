@@ -40,3 +40,20 @@ test("admin creates products in Supabase", async t=>{
   assert.equal(res.statusCode,201); assert.equal(inserted.price_pkr,1200); assert.equal(res.json().product.id,"new-shirt");
   t.after(()=>{global.fetch=oldFetch; for(const k of envKeys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}});
 });
+
+test("admin product image uploads are stored in Supabase Storage", async t=>{
+  process.env.SUPABASE_URL="https://project.example"; process.env.SUPABASE_SERVICE_ROLE_KEY="test";
+  process.env.ADMIN_EMAIL="admin@example.com"; process.env.ADMIN_SESSION_SECRET="a-secret-at-least-32-characters-long";
+  let storageUrl="",inserted;
+  global.fetch=async (url,options)=>{
+    if(String(url).includes("/storage/v1/object/product-images/")){storageUrl=String(url);return new Response(JSON.stringify({Key:"products/test.png"}),{status:200});}
+    inserted=JSON.parse(options.body)[0];return new Response(JSON.stringify([{...inserted,id:"db-image-id"}]),{status:201});
+  };
+  const request=req("POST",{id:"painted-cap",title:"Painted Cap",garment:"Other Clothing",price:1500,image:"data:image/png;base64,aGVsbG8="});
+  request.headers.authorization="Bearer "+adminToken();
+  const response=res();await handler(request,response);
+  assert.equal(response.statusCode,201);
+  assert.match(storageUrl,/product-images\\/products\\/painted-cap-/);
+  assert.match(inserted.image_path,/storage\\/v1\\/object\\/public\\/product-images/);
+  t.after(()=>{global.fetch=oldFetch;for(const k of envKeys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}});
+});
