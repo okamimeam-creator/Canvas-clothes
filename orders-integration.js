@@ -183,7 +183,7 @@
         body: JSON.stringify({
           name, email, phone, city, garment, wash, theme, placement,
           budget, payment: 'Cash on Delivery (COD)',
-          designBrief: brief, referenceImages: [],
+          designBrief: brief, referenceImages: (typeof attachedOrderImages !== 'undefined' ? attachedOrderImages : []).map(img => ({ name: img.name, dataUrl: img.dataUrl })),
           idempotencyKey, website: $('website')?.value || ''
         })
       });
