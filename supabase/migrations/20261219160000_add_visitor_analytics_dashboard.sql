@@ -61,7 +61,7 @@ for each row execute function public.record_order_status_analytics_event();
 
 create or replace function public.refresh_daily_store_summary(target_date date default (now() at time zone 'Asia/Karachi')::date)
 returns public.daily_store_summaries
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = pg_catalog, public as $
 declare
   start_at timestamptz := target_date::timestamp at time zone 'Asia/Karachi';
   end_at timestamptz := (target_date + 1)::timestamp at time zone 'Asia/Karachi';
