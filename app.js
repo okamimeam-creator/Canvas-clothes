@@ -1249,7 +1249,7 @@ function renderSessionUI() {
 
   if (isAdmin) {
     sessionRoleBadge.textContent = 'STUDIO ADMIN';
-    sessionHeading.textContent = `Signed in as Admin (${currentSession.email})`;
+    sessionHeading.textContent = 'Signed in as Admin';
     sessionDesc.textContent = 'Admin controls unlocked. Manage products, check how many people carted each item, and review customer orders with reference images.';
     logoutBtn.style.display = 'inline-flex';
     adminStudioPanel.classList.add('unlocked');
