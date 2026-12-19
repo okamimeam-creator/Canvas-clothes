@@ -81,7 +81,7 @@ async function createOrder(body, authUserId = null) {
   const source = clean(body.source || "website_cart", 40);
   const payment = clean(body.paymentMethod || "Cash on Delivery (COD)", 40);
   const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
-  if (!name || !emailOk(email) || !city || !items.length || payment !== "Cash on Delivery (COD)") {
+  if (!name || !emailOk(email) || !phone || !/^\\s*lahore\\b/i.test(city) || !items.length || payment !== "Cash on Delivery (COD)") {
     const error = new Error("Please provide a valid name, email, delivery city and at least one item. Payment is Cash on Delivery only.");
     error.status = 400; throw error;
   }
@@ -89,9 +89,10 @@ async function createOrder(body, authUserId = null) {
     const title = clean(item.title, 120);
     const quantity = Math.max(0, Math.min(20, Math.floor(Number(item.quantity) || 0)));
     const customization = item.customization && typeof item.customization === "object" ? item.customization : {};
-    let price = Math.max(0, Math.min(1000000, Math.round(Number(item.unitPricePkr) || 0)));
-    let productId = null, productTitle = title, garment = clean(item.garment, 60) || null, wash = clean(item.wash, 60) || null;
+    let price = 0;
+    let productId = null, productTitle = title, garment = null, wash = null;
     const slug = clean(customization.catalogPieceId, 80);
+    if (!slug || !/^[a-z0-9-]+$/i.test(slug)) { const error = new Error("Each cart item must be a valid published catalogue product."); error.status = 400; throw error; }
     if (slug) {
       if (!/^[a-z0-9-]+$/i.test(slug)) { const error = new Error("One of the selected catalogue items is invalid."); error.status = 400; throw error; }
       const products = await db("products?slug=eq." + encodeURIComponent(slug) + "&is_published=eq.true&select=id,title,price_pkr,garment,wash&limit=1");
@@ -100,7 +101,7 @@ async function createOrder(body, authUserId = null) {
       productTitle = products[0].title + (customization.size ? " (Size " + clean(customization.size, 8) + ")" : "");
       garment = products[0].garment; wash = products[0].wash;
     }
-    if (!title || quantity < 1 || !Number.isFinite(price) || price < 0) { const error = new Error("One of the order items is invalid."); error.status = 400; throw error; }
+    if (!title || quantity < 1 || !Number.isFinite(price) || price < 100) { const error = new Error("One of the order items is invalid."); error.status = 400; throw error; }
     return { product_id: productId, product_title: productTitle, garment, wash, quantity, unit_price_pkr: price, line_total_pkr: price * quantity, customization };
   }));
   const subtotal = normalized.reduce((sum, item) => sum + item.line_total_pkr, 0);
