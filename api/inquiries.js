@@ -39,6 +39,21 @@ async function db(path, options = {}) {
   if (!r.ok) { const e = new Error(d?.message || "Database request failed"); e.status = r.status; e.code = d?.code; throw e; }
   return d;
 }
+async function uploadReferenceFile(file, inquiryKey, index) {
+  const dataUrl = String(file?.dataUrl || "");
+  const match = /^data:(image\/(?:png|jpeg|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+  if (!match) { const error = new Error("A reference file has an unsupported format."); error.status = 400; throw error; }
+  const contentType = match[1], buffer = Buffer.from(match[2], "base64");
+  const max = contentType === "application/pdf" ? 1.5 * 1024 * 1024 : 3 * 1024 * 1024;
+  if (!buffer.length || buffer.length > max) { const error = new Error("A reference file exceeds its upload size limit."); error.status = 413; throw error; }
+  const ext = contentType === "application/pdf" ? "pdf" : contentType === "image/jpeg" ? "jpg" : contentType.split("/")[1];
+  const path = "inquiries/" + inquiryKey + "/" + index + "-" + Date.now() + "." + ext;
+  const response = await fetch(base() + "/storage/v1/object/order-reference-uploads/" + path, {
+    method: "POST", headers: { apikey: key(), Authorization: "Bearer " + key(), "Content-Type": contentType, "x-upsert": "false" }, body: buffer
+  });
+  if (!response.ok) { const error = new Error("Supabase Storage could not save a reference file."); error.status = 503; throw error; }
+  return { name: clean(file.name, 80) || ("reference." + ext), path, content_type: contentType };
+}
 async function notify(inquiryId, channel, recipient, template, send) {
   const rows = await db("notifications", { method: "POST", headers: { Prefer: "return=representation" },
     body: JSON.stringify([{ inquiry_id: inquiryId, channel, recipient, template_key: template, status: "pending", attempts: 0 }]) });
@@ -103,9 +118,18 @@ module.exports = async function handler(req, res) {
     (budgetText !== "Quote Based on Custom Detail" && budget === null))
     return reply(res, 400, { error: "Please complete all required fields with valid details." });
   const number = "INQ-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  let referenceImages = [];
+  try {
+    const incoming = Array.isArray(b.referenceImages) ? b.referenceImages.slice(0, 4) : [];
+    const totalBytes = incoming.reduce((sum, file) => sum + Math.ceil(String(file?.dataUrl || "").length * 0.75), 0);
+    if (totalBytes > 3.5 * 1024 * 1024) return reply(res, 413, { error: "Please keep the combined reference uploads below 3.5 MB." });
+    referenceImages = await Promise.all(incoming.map((file, index) => uploadReferenceFile(file, number.toLowerCase(), index + 1)));
+  } catch (error) {
+    return reply(res, error.status || 503, { error: error.status === 400 || error.status === 413 ? error.message : "Reference files could not be uploaded. Please try again." });
+  }
   const row = { inquiry_number: number, idempotency_key: idem, clerk_user_id: customer?.id || null, customer_name: name, customer_email: mail, customer_phone: phone,
     city, garment, wash, theme, placement, budget_pkr: budget, payment_preference: payment, design_brief: brief,
-    reference_images: Array.isArray(b.referenceImages) ? b.referenceImages.slice(0, 4).map(x => ({ name: clean(x?.name, 80) })) : [], status: "new" };
+    reference_images: referenceImages, status: "new" };
   let saved;
   try {
     const rows = await db("inquiries", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify([row]) });
