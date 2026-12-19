@@ -38,7 +38,6 @@
     }
   }
   function formPayload() {
-    if (typeof uploadedDataUrl !== 'undefined' && uploadedDataUrl) throw new Error('Direct image uploads are not connected to Supabase Storage yet. Please choose an existing image preset.');
     const title = $('adminTitle').value.trim();
     const garment = $('adminGarmentType').value;
     const desc = $('adminDesc').value.trim() || 'Custom hand-painted ' + garment.toLowerCase() + '.';
@@ -53,8 +52,9 @@
       medium: existing?.medium || 'Fabric and acrylic paints, heat-set varnish',
       care: existing?.care || 'Gentle manual cold wash; do not iron directly',
       summary: desc, description: desc,
-      image: (existing && !$('adminImagePreset').value && !$('adminImageFile').value)
-        ? existing.image : ($('adminImagePreset').value || existing?.image || ''),
+      image: (typeof uploadedDataUrl !== 'undefined' && uploadedDataUrl) ? uploadedDataUrl :
+        ((existing && !$('adminImagePreset').value && !$('adminImageFile').value)
+          ? existing.image : ($('adminImagePreset').value || existing?.image || '')),
       tags: [garment === 'Denim Jacket' ? 'jacket' : 'jeans', 'graphic'],
       isPublished: true, displayOrder: existing?.displayOrder ?? catalog.length + 1
     };
