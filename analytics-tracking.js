@@ -9,7 +9,7 @@
   return id;
  }
  async function send(eventType,session){
-  if(localStorage.getItem(CONSENT)!=='yes')return;
+  if(localStorage.getItem(CONSENT)!=='yes'||sessionStorage.getItem('cc_admin_session'))return;
   const headers={'Content-Type':'application/json'};
   if(session?.access_token)headers.Authorization='Bearer '+session.access_token;
   try{await fetch('/api/analytics',{method:'POST',headers,keepalive:true,body:JSON.stringify({
