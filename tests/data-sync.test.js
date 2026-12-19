@@ -26,6 +26,7 @@ test("profile API syncs only the authenticated Supabase user's profile",async t=
   let stored;
   global.fetch=async (url,options)=>{
     if(String(url).includes("/auth/v1/user"))return new Response(JSON.stringify({id:"user-1",email:"client@example.com",user_metadata:{full_name:"Client",city:"Lahore"}}),{status:200});
+    if(!options.method || options.method==="GET")return new Response("[]",{status:200});
     stored=JSON.parse(options.body)[0];return new Response(JSON.stringify([stored]),{status:200});
   };
   const request={method:"PATCH",headers:{authorization:"Bearer valid-user-token"}};
