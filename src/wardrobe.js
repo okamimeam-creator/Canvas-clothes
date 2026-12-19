@@ -517,7 +517,8 @@ function init() {
     const p = catalog[i];
     if (!p) return;
     opener = from || document.activeElement;
-    $('wrDrawerIndex').textContent = `${pad2(i + 1)} / ${pad2(catalog.length)}`;
+    $('wrDrawerIndex').value = pad2(i + 1);
+    $('wrDrawerTotal').textContent = pad2(catalog.length);
     $('wrDrawerTitle').textContent = p.title;
     window.CC.fillPrice($('wrDrawerPrice'), p);
     $('wrDrawerDesc').textContent = p.description || p.summary || '';
