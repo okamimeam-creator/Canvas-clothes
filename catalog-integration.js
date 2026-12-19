@@ -30,7 +30,7 @@
   async function load() {
     try {
       const data = await api('GET');
-      if (!Array.isArray(data.products) || !data.products.length) return;
+      if (!Array.isArray(data.products)) throw new Error('The catalogue response was invalid.');
       catalog = data.products.map(hydrate);
       try { localStorage.setItem('cc_catalog_v3', JSON.stringify(catalog)); } catch {}
       refresh();
