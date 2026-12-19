@@ -8,6 +8,9 @@ module.exports=async function handler(req,res){
  if(req.method!=="GET"){res.setHeader("Allow","GET");return reply(res,405,{error:"Method not allowed"});}
  if(!admin(req))return reply(res,401,{error:"Admin session expired. Please sign in again."});
  try{
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Karachi",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const refresh=await fetch(base()+"/rest/v1/rpc/refresh_daily_store_summary",{method:"POST",headers:{apikey:key(),Authorization:"Bearer "+key(),"Content-Type":"application/json"},body:JSON.stringify({target_date:today})});
+  if(!refresh.ok)throw new Error("Daily summary refresh failed.");
   const since=new Date(Date.now()-30*86400000).toISOString();
   const [events,daily,orders,profiles]=await Promise.all([
    db("visitor_events?select=id,event_type,visitor_id,auth_user_id,email,page_path,referrer_host,country,region,city,device_type,order_id,order_status,created_at&created_at=gte."+encodeURIComponent(since)+"&order=created_at.desc&limit=1500"),
