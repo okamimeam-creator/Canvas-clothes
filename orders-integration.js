@@ -221,6 +221,7 @@
       const result = await request('/api/admin-session', { method: 'POST', body: JSON.stringify({ email, passcode }) });
       adminToken = result.token;
       sessionStorage.setItem('cc_admin_session', adminToken);
+      window.ccLoadProducts?.();
       localStorage.setItem('cc_session_v3', JSON.stringify({ role: 'admin', email }));
       $('adminLoginPasscode').value = '';
       $('authErrorMsg').textContent = '';
