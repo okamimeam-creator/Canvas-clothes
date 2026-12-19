@@ -231,6 +231,7 @@
       $('logoutBtn').style.display = 'inline-flex';
       $('adminStudioPanel').classList.add('unlocked');
       await loadAdminOrders();
+      window.ccLoadAdminData?.();
       $('adminStudioPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) {
       $('authErrorMsg').textContent = error.message;
