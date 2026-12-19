@@ -48,11 +48,9 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare
   v_order public.orders%rowtype;
 begin
-  if new.new_status is distinct from old.new_status then
-    select * into v_order from public.orders where id = new.order_id;
-    insert into public.visitor_events(event_type, auth_user_id, email, city, order_id, order_status)
-    values ('order_status_changed', v_order.auth_user_id, lower(v_order.customer_email), v_order.city, new.order_id, new.new_status);
-  end if;
+  select * into v_order from public.orders where id = new.order_id;
+  insert into public.visitor_events(event_type, auth_user_id, email, city, order_id, order_status)
+  values ('order_status_changed', v_order.auth_user_id, lower(v_order.customer_email), v_order.city, new.order_id, new.new_status);
   return new;
 end;
 $$;
