@@ -172,8 +172,9 @@
     const { data: { session } } = await client.auth.getSession();
     if (session) await client.auth.signOut();
   }, true);
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
     setSessionUi(session?.user || null);
+    if (event === 'SIGNED_IN' && session) window.ccRecordCustomerLogin?.(session);
   });
   client.auth.getSession().then(({ data }) => setSessionUi(data.session?.user || null));
   window.ccLoadCustomerOrders = loadCustomerOrders;
