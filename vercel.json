@@ -37,10 +37,11 @@
       ]
     }
   ],
-  "crons": [
-    {
+  "schedules": {
+    "notification-retries": {
+      "schedule": "*/15 * * * *",
       "path": "/api/cron/retry-notifications",
-      "schedule": "*/5 * * * *"
+      "requestMethod": "GET"
     }
-  ]
+  }
 }
