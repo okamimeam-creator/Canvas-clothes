@@ -29,3 +29,15 @@ test("daily summary automation rejects requests without CRON_SECRET",async t=>{
  const keys=["CRON_SECRET"];restore(t,keys);delete process.env.CRON_SECRET;
  const res=response();await daily({method:"GET",headers:{}},res);assert.equal(res.statusCode,401);
 });
+test("login analytics records identity only from Supabase-verified user data",async t=>{
+ const keys=["SUPABASE_URL","SUPABASE_SECRET_KEY","SUPABASE_PUBLISHABLE_KEY"];restore(t,keys);
+ process.env.SUPABASE_URL="https://project.example";process.env.SUPABASE_SECRET_KEY="server-secret";process.env.SUPABASE_PUBLISHABLE_KEY="public-key";
+ let saved;
+ global.fetch=async(url,options)=>{
+  if(String(url).includes("/auth/v1/user"))return new Response(JSON.stringify({id:"auth-user-1",email:"verified@example.com"}),{status:200});
+  saved=JSON.parse(options.body)[0];return new Response("",{status:201});
+ };
+ const req={method:"POST",headers:{origin:"https://store.example",host:"store.example",authorization:"Bearer valid"},body:{event_type:"login",visitor_id:"123e4567-e89b-12d3-a456-426614174000",email:"forged@example.com"}};
+ const res=response();await analytics(req,res);
+ assert.equal(res.statusCode,202);assert.equal(saved.auth_user_id,"auth-user-1");assert.equal(saved.email,"verified@example.com");
+});
